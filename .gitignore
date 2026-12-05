@@ -13,3 +13,9 @@ build/
 *.swp
 *.swo
 *~
+
+# Generated data: runs write to $LAB_DATA (default results/)
+results/
+
+# Local copies of readings (see readings/README.md)
+readings/*.pdf

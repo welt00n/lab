@@ -36,8 +36,6 @@ _lab_experiment_dispatch() {
     case "$script" in
         main.py)
             _lab_main_completions ;;
-        experiments/drop_*.py|*/drop_*.py)
-            _lab_main_completions ;;
     esac
 }
 

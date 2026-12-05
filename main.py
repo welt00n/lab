@@ -56,20 +56,17 @@ def _load_experiment(name):
 
 
 def _make_output_dir(shape, mode):
-    """Create a dated output folder under results/."""
-    from pathlib import Path
-    from datetime import datetime
-    stamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    """Create a dated output folder under the data dir ($LAB_DATA or results/)."""
+    from lab.runs import run_dir
     suffix = f"_{mode}" if mode else ""
-    path = Path("results") / f"{stamp}_{shape}{suffix}"
-    path.mkdir(parents=True, exist_ok=True)
-    return path
+    return run_dir(f"{shape}{suffix}")
 
 
 def _save_parameters(output_dir, args, elapsed):
     """Write run parameters to JSON for reproducibility."""
     import json
     from pathlib import Path
+    from lab.runs import provenance
     params = {
         "experiment": args.experiment,
         "nh": args.nh,
@@ -81,6 +78,7 @@ def _save_parameters(output_dir, args, elapsed):
         "save_video": args.save_video,
         "video_fast": args.video_fast,
         "elapsed_seconds": round(elapsed, 2),
+        "provenance": provenance(),
     }
     (Path(output_dir) / "parameters.json").write_text(
         json.dumps(params, indent=2) + "\n")

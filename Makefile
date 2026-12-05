@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────
-#  lab — Hamiltonian Physics Lab
+#  lab — a scientific computing lab
 # ──────────────────────────────────────────────────────────────
 
 SHELL   := /bin/bash
@@ -8,12 +8,8 @@ PIP     := .venv/bin/pip
 PYTEST  := .venv/bin/pytest
 VENV    := .venv
 
-# NVIDIA pip packages install libs under site-packages/nvidia/*/lib*.
-# Export paths so numba's CUDA JIT compiler finds libcudart, libnvvm, etc.
-SITE    := $(VENV)/lib/python3.12/site-packages
-NV_LIBS := $(SITE)/nvidia/cuda_runtime/lib:$(SITE)/nvidia/cuda_nvcc/nvvm/lib64:$(SITE)/nvidia/cuda_nvrtc/lib
-export LD_LIBRARY_PATH := $(NV_LIBS):$(LD_LIBRARY_PATH)
-export CUDA_HOME       := $(SITE)/nvidia/cuda_nvcc
+# CUDA: main.py and lab/experiments/drop_gpu.py find pip-installed NVIDIA
+# libraries themselves, so no LD_LIBRARY_PATH setup is needed here.
 
 NH      ?= 40
 NA      ?= 60
@@ -32,8 +28,16 @@ $(VENV)/bin/activate:
 	$(PIP) install --upgrade pip
 
 .PHONY: install
-install: $(VENV)/bin/activate ## Install all dependencies into .venv
-	$(PIP) install -r requirements.txt
+install: $(VENV)/bin/activate ## Install lab (editable) with test tools into .venv
+	$(PIP) install -e ".[dev]"
+
+.PHONY: install-viz
+install-viz: install ## Add 3D rendering and video export (pyvista, ffmpeg)
+	$(PIP) install -e ".[viz]"
+
+.PHONY: install-gpu
+install-gpu: install ## Add the pip CUDA toolkit (only without a system toolkit)
+	$(PIP) install -e ".[gpu]"
 
 # ── Experiments ──────────────────────────────────────────────
 
@@ -87,20 +91,31 @@ demo-coin: install ## Quick coin demo (10×15 grid + video)
 demo-cube: install ## Quick cube demo (10×15 grid + video)
 	$(PYTHON) main.py cube --nh 10 --na 15 --save-video
 
+# ── Studies ──────────────────────────────────────────────────
+
+.PHONY: study
+study: ## Run one study: make study S=mechanics/04-normal-modes
+	@test -n "$(S)" || { echo "usage: make study S=<field>/<study>"; exit 1; }
+	$(PYTHON) studies/$(S)/run.py
+
 # ── Testing ──────────────────────────────────────────────────
 
-.PHONY: test
-test: install ## Run full test suite
-	$(PYTEST) tests/ -v
+.PHONY: check
+check: ## Check everything: engine tests + every study against its theory
+	$(PYTEST) -q
 
-.PHONY: test-fast
-test-fast: install ## Run tests (fail-fast, short output)
-	$(PYTEST) tests/ -x -q
+.PHONY: test
+test: ## Engine tests only
+	$(PYTEST) tests/ -q
+
+.PHONY: check-studies
+check-studies: ## Studies only: does each simulation match its prediction?
+	$(PYTEST) studies/ -v
 
 # ── Housekeeping ─────────────────────────────────────────────
 
 .PHONY: clean
-clean: ## Remove results, __pycache__, and .pyc files
+clean: ## Remove results/, __pycache__, and .pyc files (not LAB_DATA)
 	find . -type d -name __pycache__ -not -path './.venv/*' -exec rm -rf {} + 2>/dev/null || true
 	find . -name '*.pyc' -not -path './.venv/*' -delete 2>/dev/null || true
 	rm -rf results/
@@ -116,7 +131,7 @@ clean-all: clean clean-venv ## Remove everything (results + venv)
 
 .PHONY: help
 help: ## Show this help message
-	@printf '\n  \033[1m\033[36mlab — Hamiltonian Physics Lab\033[0m\n\n'
+	@printf '\n  \033[1m\033[36mlab — a scientific computing lab\033[0m\n\n'
 	@grep -E '^[a-zA-Z_-]+:.*##' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*## "}; {printf "  \033[32m%-18s\033[0m %s\n", $$1, $$2}'
 	@printf '\n  \033[2mOverride grid params: make coin NH=20 NA=30 HMIN=0.5 HMAX=3.0 AXIS=y\033[0m\n\n'

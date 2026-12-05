@@ -1,0 +1,943 @@
+<meta charset="utf-8">
+<title>Guia da Substitutiva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: notebook-style study guide; sticky tab bar, one view per category, single reading column */
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --surface2:#eef2f8; --fg:#151c28; --muted:#566176; --line:#d9dfe9;
+  --accent:#2c5fc4; --accent-bg:#e7eefc;
+  --math:#6747c2; --math-bg:#efeafb;
+  --phys:#1f7a55; --phys-bg:#e5f3ec;
+  --warn:#9c5a08; --warn-bg:#fbf0de;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f131b; --surface:#161c27; --surface2:#1c2431; --fg:#e5e9f1; --muted:#9aa5b8; --line:#2a3344;
+  --accent:#7ea4ff; --accent-bg:#1b2742; --math:#b39bff; --math-bg:#241d3e;
+  --phys:#5fcf98; --phys-bg:#13291f; --warn:#f0b35a; --warn-bg:#2d2212; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f131b; --surface:#161c27; --surface2:#1c2431; --fg:#e5e9f1; --muted:#9aa5b8; --line:#2a3344;
+  --accent:#7ea4ff; --accent-bg:#1b2742; --math:#b39bff; --math-bg:#241d3e;
+  --phys:#5fcf98; --phys-bg:#13291f; --warn:#f0b35a; --warn-bg:#2d2212; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:860px;margin:0 auto}
+header.top{padding-block:28px 10px}
+header.top .inner{display:flex;flex-direction:column;gap:8px}
+h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:2rem;line-height:1.15}
+h2{font-size:1.4rem;line-height:1.25}
+h3{font-size:1.12rem;line-height:1.3}
+h4{font-size:1rem;line-height:1.35}
+p{margin:0}
+a{color:var(--accent)}
+.sub{color:var(--muted);max-width:68ch}
+.label{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .inner{display:flex;flex-wrap:wrap;gap:4px;padding-block:8px}
+@media (max-width:480px){.tabs a{padding:5px 9px}}
+.tabs a{flex:none;font-family:var(--mono);font-size:.8rem;text-decoration:none;color:var(--muted);padding:6px 12px;border-radius:999px;border:1px solid transparent}
+.tabs a:hover{color:var(--fg)}
+.tabs a[aria-current="page"]{color:var(--fg);background:var(--surface);border-color:var(--line)}
+.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-block:28px 90px}
+.view{display:flex;flex-direction:column;gap:38px}
+.view [id]{scroll-margin-top:72px}
+.block{display:flex;flex-direction:column;gap:14px;min-width:0}
+.block>p,.card>p,.inner-text{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.stmt{background:var(--surface2)}
+.concept{border-left:3px solid var(--line)}
+.concept.m{border-left-color:var(--math)}
+.concept.f{border-left-color:var(--phys)}
+.chead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.tag.m{color:var(--math);background:var(--math-bg)}
+.tag.f{color:var(--phys);background:var(--phys-bg)}
+.k{font-weight:600}
+ul,ol{margin:0;padding-left:22px}
+li+li{margin-top:5px}
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+.ref{font-family:var(--mono);font-size:.74rem;padding:3px 9px;border-radius:6px;background:var(--surface2);border:1px solid var(--line);color:var(--fg)}
+.result{background:var(--accent-bg);border-left:3px solid var(--accent);padding:10px 14px;border-radius:4px;min-width:0}
+.warn{background:var(--warn-bg);border-left:3px solid var(--warn);padding:10px 14px;border-radius:4px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.warn .h{color:var(--warn);font-weight:600}
+.note{background:var(--phys-bg);border-left:3px solid var(--phys);padding:10px 14px;border-radius:4px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.note .h{color:var(--phys);font-weight:600}
+.goals{background:var(--surface);border:1px dashed var(--accent);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.goals .h{color:var(--accent);font-weight:600}
+details{border:1px solid var(--line);border-radius:8px;background:var(--surface2);padding:0 14px;min-width:0}
+details>summary{cursor:pointer;padding:9px 0;font-weight:600;font-size:.92rem;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+";font-family:var(--mono);display:inline-block;width:1.3em;color:var(--accent)}
+details[open]>summary::before{content:"−"}
+details>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details>.in{padding:0 0 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:st;display:flex;flex-direction:column}
+.steps>li{display:grid;grid-template-columns:2em minmax(0,1.35fr) minmax(0,1fr);gap:2px 16px;padding:10px 0;border-top:1px dashed var(--line);counter-increment:st;align-items:start;margin:0}
+.steps>li:first-child{border-top:none}
+.steps>li::before{content:counter(st);font-family:var(--mono);font-size:.78rem;color:var(--muted);padding-top:.5em}
+.steps .w{min-width:0;overflow-x:auto;overflow-y:hidden;padding:4px 0 12px}
+.steps .y{font-size:.88rem;color:var(--muted);min-width:0;padding-top:.25em}
+.shead{display:grid;grid-template-columns:2em minmax(0,1.35fr) minmax(0,1fr);gap:16px;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px}
+.shead span:first-child{grid-column:2}
+@media (max-width:640px){
+  .steps>li{grid-template-columns:1.6em minmax(0,1fr)}
+  .steps .y{grid-column:2}
+  .shead{display:none}
+}
+[hidden]{display:none!important}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3em 0!important;padding:2px 0}
+mjx-container.mjx-wide{display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:4px 0}
+mjx-container.mjx-wide>svg{vertical-align:middle!important}
+.table-box{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500;background:var(--surface2)}
+tr:last-child td{border-bottom:none}
+td.nw{white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:720px){.figs,.figs.three{grid-template-columns:1fr}}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.panel>svg{width:100%;height:auto;display:block;max-width:100%}
+.cap,figcaption{font-size:.84rem;color:var(--muted)}
+.panel>svg text{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+.panel>svg text.fg{fill:var(--fg)}
+svg .ax{stroke:var(--muted);stroke-width:1;fill:none}
+svg .c{stroke:var(--accent);stroke-width:2;fill:none}
+svg .c2{stroke:var(--phys);stroke-width:2;fill:none}
+svg .thin{stroke:var(--accent);stroke-width:1.2;fill:none}
+svg .old{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3;fill:none}
+svg .new{stroke:var(--accent);stroke-width:1.8;fill:var(--accent-bg)}
+svg .dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;fill:none}
+svg .dot{fill:var(--accent)}
+svg .dot2{fill:var(--phys)}
+svg .mk{fill:var(--accent)}
+svg .mk2{fill:var(--muted)}
+svg .ax,svg .c,svg .c2,svg .thin,svg .old,svg .new,svg .dash{vector-effect:non-scaling-stroke}
+.panel>svg.sm text{font-size:8px}
+.story{list-style:none;padding:0;margin:0}
+.story li{position:relative;padding:0 0 18px 32px;margin:0}
+.story li::before{content:"";position:absolute;left:7px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.story li::after{content:"";position:absolute;left:12px;top:20px;bottom:2px;width:2px;background:var(--line)}
+.story li:last-child::after{display:none}
+.story .where{font-family:var(--mono);font-size:.74rem;color:var(--accent);margin-left:6px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.pager a{text-decoration:none;font-weight:500}
+.pager a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.qa{display:flex;flex-direction:column;gap:8px}
+.check{list-style:none;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start}
+.check input{margin-top:5px;width:17px;height:17px;accent-color:var(--phys);flex:none}
+.check input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tight li+li{margin-top:2px}
+#resumo ol.tight li+li{margin-top:8px}
+</style>
+<script>
+if(!(window.MathJax&&window.MathJax.version))window.MathJax={
+  tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],
+    macros:{pd:['\\frac{\\partial #1}{\\partial #2}',2],dd:['\\frac{d #1}{d #2}',2],PB:['\\left\\{#1,#2\\right\\}',2]}},
+  svg:{fontCache:'global'},
+  startup:{typeset:false,ready:function(){MathJax.startup.defaultReady();MathJax.startup.promise.then(function(){if(window.__mjxReady)window.__mjxReady();});}}
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+
+<header class="top gut"><div class="inner">
+  <div class="label">Mecânica I 2026 · Guia de estudo</div>
+  <h1>Guia da Substitutiva</h1>
+  <p class="sub">O semestre inteiro (P1, P2 e as Listas 1 a 4) agrupado pelo movimento que você faz na prova: montar L e H, achar o que se conserva, reduzir a 1D, estudar equilíbrio e estabilidade, trocar de variáveis no espaço de fase. As rotações entram como complemento.</p>
+  <p class="sub">Para a categoria 5 e a entrega da Lista 4: <a href="guia-lista04.html" target="_blank" rel="noopener">Guia da Lista 04</a>.</p>
+</div></header>
+
+<nav class="tabs gut" aria-label="Partes do guia"><div class="inner">
+  <a href="#inicio">Início</a><a href="#c1">1 · L e H</a><a href="#c2">2 · Conservação</a><a href="#c3">3 · 1D</a><a href="#c4">4 · Estabilidade</a><a href="#c5">5 · Espaço de fase</a><a href="#rot">R · Rotações</a><a href="#resumo">Resumo</a>
+</div></nav>
+
+<main class="gut"><div class="inner">
+
+<section class="view" id="inicio">
+
+  <div class="block">
+    <div class="label">Início · como usar este guia</div>
+    <h2>O semestre inteiro em cinco movimentos</h2>
+    <p>A substitutiva cobre o semestre todo: o lado lagrangiano (P1, Listas 1 a 3) e o lado hamiltoniano (P2, Lista 4). Este guia não segue a ordem das provas nem das listas. Ele agrupa tudo pelo <span class="k">movimento que você faz na prova</span>. São cinco categorias, mais um complemento para rotações.</p>
+    <p>A P2 é a continuação da P1: a mesma física, escrita com \(H\) em vez de \(L\). Até as rotações usam os mesmos movimentos. A única coisa nova nelas é a cinemática: ângulos de Euler, velocidade angular e equações de Euler.</p>
+  </div>
+
+  <div class="block">
+    <div class="label">O mapa</div>
+    <h3>Cada item das provas e das listas, por categoria</h3>
+    <div class="table-box"><table>
+      <thead><tr><th>Categoria</th><th>O que você faz</th><th>Nas provas</th><th>Nas listas</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#c1">1 · Montar L e H</a></td><td>\(T\), \(V\), \(L\); \(p=\partial L/\partial\dot q\); \(H=p\dot q-L\); equações de movimento; conferir com Newton</td><td>P1 Q1a, Q5a, Q6a<br>P2 Ex1 a–c, Ex2 a</td><td>L1 Ex 3, Lemos 1.12 e 1.15<br>L3 Ex 2a, 3a, 4a, 5a</td></tr>
+        <tr><td><a href="#c2">2 · Simetria e conservação</a></td><td>Coordenada cíclica, função energia \(h\), quando \(H=E\), \(\PB{F}{H}=0\), derivada total</td><td>P1 Q1 b–d, Q2a, Q3a<br>P2 Ex1 d, Ex2 b</td><td>L1 Ex 1c, Ex 2<br>L2 Ex 4, 5a, 6, 7 a–b</td></tr>
+        <tr><td><a href="#c3">3 · Reduzir a 1D</a></td><td>Trocar as velocidades cíclicas pelos momentos constantes na energia: \(V_{\text{ef}}\)</td><td>P1 Q2b, Q4a<br>P2 Ex2 c</td><td>L2 Ex 7c<br>Lemos 1.20</td></tr>
+        <tr><td><a href="#c4">4 · Equilíbrio e estabilidade</a></td><td>\(V'=0\), \(V''&gt;0\), \(\omega^2=V''/m\); modos normais; linearizar</td><td>P1 Q2 c–d, Q3 b–c, Q4 b–d, Q5 b–d, Q6 b–d<br>P2 Ex2 d</td><td>Lista 3 inteira<br>L2 Ex 8c</td></tr>
+        <tr><td><a href="#c5">5 · Espaço de fase</a></td><td>Parênteses de Poisson, transformações canônicas, função geratriz, Hamilton–Jacobi</td><td>P2 Ex3</td><td>Lista 4 inteira</td></tr>
+        <tr><td><a href="#rot">R · Rotações</a></td><td>Ângulos de Euler, \(\vec\omega\) no corpo, \(T_{\text{rot}}\), equações de Euler</td><td>P1 Q3 (equações), Q3d, Q4 (a lagrangiana)</td><td>L2 Ex 1–3, 8, 9</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><span class="h">Onde estão os pontos</span><p>A categoria 4 aparece em 14 dos 24 itens da P1. É sempre a mesma ideia: achar o equilíbrio, tomar a segunda derivada e ler uma frequência (ou uma taxa de crescimento). Se o tempo apertar, proteja essa categoria.</p></div>
+  </div>
+
+  <div class="block" id="plano">
+    <div class="label">O plano até terça</div>
+    <h3>Fim de semana e segunda à noite</h3>
+    <div class="table-box"><table>
+      <thead><tr><th>Quando</th><th>O quê</th><th>Onde</th><th>Tempo</th></tr></thead>
+      <tbody>
+        <tr><td>Sábado</td><td>Categorias 1 a 3 pelo fio da força central: P2 Ex1, P2 Ex2 e P1 Q2. É quase tudo revisão.</td><td><a href="#c1">1</a>, <a href="#c2">2</a>, <a href="#c3">3</a></td><td class="nw">2h30</td></tr>
+        <tr><td>Sábado</td><td>Lista 4 no papel, Ex 1 a 3. É a categoria 5.</td><td><a href="#c5">5</a></td><td class="nw">2h30</td></tr>
+        <tr><td>Domingo</td><td>Rotações: Lista 2 Ex 2, 3 e 4.</td><td><a href="#rot">R</a></td><td class="nw">2h30</td></tr>
+        <tr><td>Domingo</td><td>Modos normais (P1 Q6, depois Q5) e linearização das equações de Euler (P1 Q3), e o pião (P1 Q4).</td><td><a href="#c4">4</a></td><td class="nw">3h</td></tr>
+        <tr><td>Domingo</td><td>Lista 4 no papel, Ex 4 a 6.</td><td><a href="#c5">5</a></td><td class="nw">2h30</td></tr>
+        <tr><td>Segunda</td><td>Revisar a Lista 4. Um problema por categoria em papel em branco. Ler o resumo.</td><td><a href="#resumo">Resumo</a></td><td class="nw">3h</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid2">
+      <div class="card"><h4>Em cada categoria</h4>
+        <ul class="tight">
+          <li>Leia o método (um cartão no topo).</li>
+          <li>Tente o primeiro item resolvido sozinho, em papel. Só depois abra a resolução.</li>
+          <li>A coluna da esquerda é o que vai no papel; a da direita é o porquê.</li>
+        </ul></div>
+      <div class="card"><h4>Se o tempo apertar</h4>
+        <ul class="tight">
+          <li>Primeiro a Lista 4 completa: é entrega, vale nota certa.</li>
+          <li>Depois a categoria 4, onde estão mais pontos.</li>
+          <li>As rotações por último, mas não zere: a lagrangiana do pião (P1 Q4a) é a categoria 3 com outras letras.</li>
+        </ul></div>
+    </div>
+    <div class="warn"><span class="h">Pergunte ao professor</span><p>Confirme a data, e se a prova vai deixar escolher entre questões, como a P1 fez (um problema de cada par). Se deixar, você pode se apoiar nas suas categorias mais fortes.</p></div>
+  </div>
+
+  <div class="pager"><span></span><a href="#c1">1 · Montar L e H →</a></div>
+</section>
+
+<section class="view" id="c1" hidden>
+
+  <div class="block">
+    <div class="label">Categoria 1</div>
+    <h2>Montar L e H</h2>
+    <p>Todo problema começa aqui, e quase todo item (a) é só isso. É também a parte mais segura da prova: não exige ideia, só cuidado.</p>
+    <div class="refs"><span class="ref">Lemos 1.4 p. 17</span><span class="ref">Lemos 1.6 p. 28</span><span class="ref">Lemos 7.1 p. 218</span><span class="ref">Landau §5, §40</span></div>
+  </div>
+
+  <div class="block">
+    <div class="card"><h4>O método</h4>
+      <ol class="tight">
+        <li>Escolha as coordenadas generalizadas: as que a simetria sugere (polares para força central, ângulos para pêndulos).</li>
+        <li>Escreva \(T\) em termos de \(\dot q\), e \(V(q)\) (ou um potencial generalizado \(U(q,\dot q)\)).</li>
+        <li>\(L=T-V\).</li>
+        <li>Equações de Euler–Lagrange: \(\dd{}{t}\pd{L}{\dot q_k}-\pd{L}{q_k}=0\).</li>
+        <li>Para \(H\): \(p_k=\pd{L}{\dot q_k}\), inverta para obter \(\dot q(p)\), e faça a transformação de Legendre \(H=\sum_kp_k\dot q_k-L\), escrita em \(q\) e \(p\).</li>
+        <li>Equações de Hamilton \(\dot q=\pd Hp\), \(\dot p=-\pd Hq\). Junte as duas: tem que sair Newton.</li>
+      </ol></div>
+  </div>
+
+  <div class="block">
+    <div class="concept f card"><div class="chead"><span class="tag f">Física</span><h4>Potencial generalizado (dependente da velocidade)</h4></div>
+      <p>Algumas forças não são \(-\nabla V\), mas podem ser escritas como</p>
+      \[Q_k=-\pd{U}{q_k}+\dd{}{t}\pd{U}{\dot q_k}.\]
+      <p>Então \(L=T-U\) satisfaz as equações de Lagrange (Lista 1, Ex 3). Basta pôr essa \(Q_k\) em \(\dd{}{t}\pd{T}{\dot q_k}-\pd{T}{q_k}=Q_k\) e passar tudo para o lado esquerdo. O exemplo principal é a força de Lorentz, com \(U=q\phi-q\vec A\cdot\dot{\vec r}\).</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">Item resolvido · P1 Q1a</div>
+    <div class="card stmt"><p>Partícula de massa \(m\) e carga \(q\) no plano \(xy\), campo \(\vec B=B\hat z\), \(\vec A=\tfrac B2(-y,x,0)\), \(U=-q\vec A\cdot\dot{\vec r}\). Escreva \(\mathcal L\) e as equações de movimento; verifique que elas dão a força de Lorentz \(q\dot{\vec r}\times\vec B\).</p></div>
+    <div class="shead"><span>O que escrever</span><span>Por quê</span></div>
+    <div class="item card">
+      <ol class="steps">
+        <li><div class="w">\(\vec A\cdot\dot{\vec r}=\tfrac B2(x\dot y-y\dot x)\)</div><div class="y">Produto escalar de \(\tfrac B2(-y,x,0)\) com \((\dot x,\dot y,0)\).</div></li>
+        <li><div class="w">\(\mathcal L=\tfrac12m(\dot x^2+\dot y^2)+\tfrac{qB}{2}(x\dot y-y\dot x)\)</div><div class="y">\(\mathcal L=T-U\) e \(-U=+q\vec A\cdot\dot{\vec r}\). Aqui \(q\) é a carga, não uma coordenada.</div></li>
+        <li><div class="w">\(\pd{\mathcal L}{\dot x}=m\dot x-\tfrac{qB}{2}y,\qquad \pd{\mathcal L}{x}=\tfrac{qB}{2}\dot y\)</div><div class="y">Derive cada termo; \(-y\dot x\) dá \(-y\) na derivada em \(\dot x\).</div></li>
+        <li><div class="w">\(m\ddot x-\tfrac{qB}{2}\dot y-\tfrac{qB}{2}\dot y=0\ \Rightarrow\ m\ddot x=qB\dot y\)</div><div class="y">Euler–Lagrange. A derivada no tempo de \(-\tfrac{qB}2y\) dá o primeiro \(\dot y\).</div></li>
+        <li><div class="w">\(\pd{\mathcal L}{\dot y}=m\dot y+\tfrac{qB}{2}x,\qquad \pd{\mathcal L}{y}=-\tfrac{qB}{2}\dot x\ \Rightarrow\ m\ddot y=-qB\dot x\)</div><div class="y">Mesma conta para \(y\).</div></li>
+        <li><div class="w">\(q\dot{\vec r}\times\vec B=qB(\dot y,\,-\dot x,\,0)\)</div><div class="y">\((\dot x,\dot y,0)\times(0,0,B)=(\dot yB,\,-\dot xB,\,0)\). Bate com as duas equações.</div></li>
+      </ol>
+    </div>
+    <details><summary>Ponte para a P2: a hamiltoniana dessa partícula</summary><div class="in">
+      <p>\(p_x=m\dot x-\tfrac{qB}2y\) e \(p_y=m\dot y+\tfrac{qB}2x\): o momento canônico <span class="k">não</span> é \(m\vec v\). Fazendo \(H=p_x\dot x+p_y\dot y-\mathcal L\), os termos lineares em \(\dot x,\dot y\) se cancelam e sobra \(H=\tfrac12m(\dot x^2+\dot y^2)=T\). Em termos de \(p\):</p>
+      \[H=\frac{(\vec p-q\vec A)^2}{2m}.\]
+      <p>Uma prova do semestre inteiro pode pedir exatamente isso.</p>
+    </div></details>
+  </div>
+
+  <div class="block">
+    <div class="label">Item resolvido · P2 Ex1 a–c</div>
+    <div class="card stmt"><p>\(V(q)=\tfrac k2q^2+\tfrac\lambda4q^4\), com \(k,\lambda&gt;0\). Lagrangiana, momento, hamiltoniana, equações de Hamilton e Newton.</p></div>
+    <div class="item card">
+      <ol class="steps">
+        <li><div class="w">\(L=\tfrac12m\dot q^2-\tfrac k2q^2-\tfrac\lambda4q^4\)</div><div class="y">\(L=T-V\).</div></li>
+        <li><div class="w">\(p=\pd{L}{\dot q}=m\dot q\)</div><div class="y">Derivada em \(\dot q\), sem sinal de menos.</div></li>
+        <li><div class="w">\(H=p\dot q-L=\dfrac{p^2}{2m}+\tfrac k2q^2+\tfrac\lambda4q^4\)</div><div class="y">Substitua \(\dot q=p/m\) antes de simplificar. Sai \(T+V\).</div></li>
+        <li><div class="w">\(\dot q=\dfrac pm,\qquad \dot p=-kq-\lambda q^3\ \Rightarrow\ m\ddot q=-kq-\lambda q^3=-V'(q)\)</div><div class="y">Equações de Hamilton; derive a primeira e use a segunda.</div></li>
+      </ol>
+    </div>
+    <p>É a Questão 1 da revisão com outros nomes (\(a=k/2\), \(b=\lambda/4\)). A versão completa está na aba <a href="guia-lista04.html" target="_blank" rel="noopener">Revisão P2 do guia da Lista 04</a>.</p>
+  </div>
+
+  <div class="block">
+    <div class="warn"><span class="h">Armadilhas</span>
+      <ul class="tight">
+        <li>\(p=\partial L/\partial\dot q\): com ponto e sem sinal de menos. Na folha da P2 está anotado \(p=-\partial L/\partial q\); isso não é o momento. O que vale é \(\dot p=\partial L/\partial q\) (Euler–Lagrange) \(=-\partial H/\partial q\) (Hamilton).</li>
+        <li>\(H\) tem que estar em \(q\) e \(p\). Se sobrou \(\dot q\) na resposta, falta substituir.</li>
+        <li>Com potencial dependente da velocidade, \(p\neq m\dot q\).</li>
+      </ul></div>
+    <div class="card"><h4>Parecidos para treinar</h4>
+      <ul class="tight">
+        <li>Lemos 1.12: bloco numa cunha que desliza. Coordenadas: posição da cunha e do bloco ao longo dela.</li>
+        <li>Lemos 1.15: partícula num paraboloide \(z=\rho^2/R\). Use \((\rho,\varphi)\) e o vínculo para eliminar \(z\).</li>
+        <li>Lista 3, item (a) de cada exercício: a lagrangiana quadrática.</li>
+      </ul></div>
+  </div>
+
+  <div class="pager"><a href="#inicio">← Início</a><a href="#c2">2 · Simetria e conservação →</a></div>
+</section>
+
+<section class="view" id="c2" hidden>
+
+  <div class="block">
+    <div class="label">Categoria 2</div>
+    <h2>Simetria e conservação</h2>
+    <p>Depois de montar \(L\) ou \(H\), a pergunta seguinte é sempre a mesma: o que se conserva, e por quê? Cada resposta vem de uma ferramenta desta lista.</p>
+    <div class="refs"><span class="ref">Lemos 2.5 p. 65</span><span class="ref">Lemos 2.6 p. 71</span><span class="ref">Lemos 2.7 p. 73</span><span class="ref">Landau §2, §6, §7, §9, §42</span></div>
+  </div>
+
+  <div class="block">
+    <div class="card"><h4>As ferramentas</h4>
+      <ol class="tight">
+        <li><span class="k">Coordenada cíclica</span> (<i>cyclic</i>): se \(q_k\) não aparece em \(L\) (ou em \(H\)), então \(p_k\) é constante. Diga a simetria: \(\varphi\) ausente é simetria de rotação, e \(p_\varphi\) é momento angular.</li>
+        <li><span class="k">Energia</span>: se \(\partial L/\partial t=0\), a função energia \(h=\sum_k\dot q_k\,\partial L/\partial\dot q_k-L\) é constante. Em hamiltoniano: \(dH/dt=\partial H/\partial t\).</li>
+        <li><span class="k">\(h=T+V\)?</span> Só quando \(T\) é quadrática nas velocidades e \(V\) não depende delas. Regra geral abaixo.</li>
+        <li><span class="k">Parênteses de Poisson</span>: \(\dd Ft=\PB FH+\pd Ft\). \(\PB FH=0\) sem \(t\) explícito: \(F\) se conserva.</li>
+        <li><span class="k">Conta direta</span>: derive a quantidade no tempo e use as equações de movimento (é o que se faz com as equações de Euler).</li>
+        <li><span class="k">Derivada total</span>: \(L'=L+\dd{F(q,t)}{t}\) dá as mesmas equações de movimento.</li>
+      </ol></div>
+  </div>
+
+  <div class="block">
+    <div class="concept m card"><div class="chead"><span class="tag m">Matemática</span><h4>Teorema de Euler e a regra \(h=L_2-L_0\) (Lista 1, Ex 2)</h4></div>
+      <p>Se \(f\) é homogênea de grau \(n\) nas velocidades, \(\sum_k\dot q_k\,\partial f/\partial\dot q_k=nf\). Separe a lagrangiana pelo grau em \(\dot q\): \(L=L_2+L_1+L_0\). Então</p>
+      \[h=\sum_k\dot q_k\pd{L}{\dot q_k}-L=(2L_2+L_1)-(L_2+L_1+L_0)=L_2-L_0.\]
+      <p>O termo linear \(L_1\) some sempre. Com \(L=T-V\) e vínculos fixos, \(L_2=T\) e \(L_0=-V\), e \(h=T+V\). Na Lista 1 é o mesmo raciocínio: \(2T=\sum\dot q_k\,\partial L/\partial\dot q_k\) e \(T+V=2T-L\).</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">Item resolvido · P1 Q2a</div>
+    <div class="card stmt"><p>Potencial central \(V(r)\). Mostre que a partícula se move em um plano.</p></div>
+    <div class="item card">
+      <ol class="steps">
+        <li><div class="w">\(\vec F=f(r)\,\hat r\ \Rightarrow\ \vec\tau=\vec r\times\vec F=0\)</div><div class="y">A força central é paralela a \(\vec r\).</div></li>
+        <li><div class="w">\(\dd{\vec J}{t}=\vec\tau=0\): \(\vec J=\vec r\times\vec p\) é constante.</div><div class="y">Vetor inteiro constante: direção e módulo.</div></li>
+        <li><div class="w">\(\vec r\cdot\vec J=\vec r\cdot(\vec r\times\vec p)=0\)</div><div class="y">\(\vec r\) é sempre perpendicular ao vetor fixo \(\vec J\): fica no plano perpendicular a \(\vec J\) que passa pela origem.</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">Itens resolvidos · P1 Q1 b–d (continuação da categoria 1)</div>
+    <div class="item card">
+      <h4>(b) A função energia é \(T\)</h4>
+      <ol class="steps">
+        <li><div class="w">\(\dot x\pd{\mathcal L}{\dot x}+\dot y\pd{\mathcal L}{\dot y}=m(\dot x^2+\dot y^2)+\tfrac{qB}{2}(x\dot y-y\dot x)\)</div><div class="y">Use as derivadas da categoria 1.</div></li>
+        <li><div class="w">\(h=m(\dot x^2+\dot y^2)+\tfrac{qB}{2}(x\dot y-y\dot x)-\mathcal L=\tfrac12m(\dot x^2+\dot y^2)=T\)</div><div class="y">O termo magnético se cancela. É a regra \(h=L_2-L_0\) com \(L_0=0\).</div></li>
+        <li><div class="w">\(\sum\dot q_i\,\partial\mathcal L/\partial\dot q_i=2T+\tfrac{qB}2(x\dot y-y\dot x)\neq2T\)</div><div class="y">O teorema \(=2T\) exige \(L\) quadrática nas velocidades. Aqui há um termo linear (\(L_1\), de grau 1), que contribui com \(1\cdot L_1\), não \(2L_1\).</div></li>
+      </ol>
+      <p>Física: a força magnética é perpendicular à velocidade e não realiza trabalho. Por isso a energia conservada é só a cinética.</p>
+    </div>
+    <div class="item card">
+      <h4>(c) Em polares: momento canônico conservado</h4>
+      <ol class="steps">
+        <li><div class="w">\(x\dot y-y\dot x=r^2\dot\varphi\ \Rightarrow\ \mathcal L=\tfrac12m(\dot r^2+r^2\dot\varphi^2)+\tfrac{qB}{2}r^2\dot\varphi\)</div><div class="y">Com \(x=r\cos\varphi\), \(y=r\sin\varphi\).</div></li>
+        <li><div class="w">\(\varphi\) é cíclica: \(p_\varphi=mr^2\dot\varphi+\tfrac{qB}{2}r^2\) é constante.</div><div class="y">\(\varphi\) não aparece em \(\mathcal L\): simetria de rotação em torno da origem.</div></li>
+        <li><div class="w">\(L_z=mr^2\dot\varphi=p_\varphi-\tfrac{qB}{2}r^2\)</div><div class="y">O momento angular mecânico difere de \(p_\varphi\) por um termo que depende de \(r\).</div></li>
+        <li><div class="w">\(L_z\) só é constante se \(r\) for constante, ou seja, se a origem estiver no centro da órbita.</div><div class="y">A partícula gira em círculos (frequência de cíclotron \(qB/m\)) em torno de um centro qualquer. Vista de outra origem, \(r\) varia e \(L_z\) também.</div></li>
+      </ol>
+    </div>
+    <div class="item card">
+      <h4>(d) Troca de calibre (<i>gauge</i>): \(\vec A\mapsto\vec A+\nabla\chi\)</h4>
+      <ol class="steps">
+        <li><div class="w">\(U\mapsto U-q\nabla\chi\cdot\dot{\vec r}=U-q\dd{\chi}{t}\)</div><div class="y">Regra da cadeia: \(\chi(x,y)\) não depende de \(t\), então \(d\chi/dt=\nabla\chi\cdot\dot{\vec r}\).</div></li>
+        <li><div class="w">\(\mathcal L\mapsto\mathcal L+\dd{}{t}(q\chi)\)</div><div class="y">\(\mathcal L=T-U\). A mudança é uma derivada total.</div></li>
+        <li><div class="w">Para \(G=\dd{F}{t}\) com \(F(q,t)\): \(\pd{G}{\dot q}=\pd Fq\), logo \(\dd{}{t}\pd{G}{\dot q}-\pd{G}{q}=\dd{}{t}\pd Fq-\pd{}{q}\dd Ft=0\).</div><div class="y">As derivadas em \(t\) e em \(q\) comutam. A derivada total não contribui para as equações.</div></li>
+        <li><div class="w">E \(\vec B=\nabla\times(\vec A+\nabla\chi)=\nabla\times\vec A\).</div><div class="y">Rotacional de gradiente é zero: o campo físico é o mesmo.</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">Item resolvido · P1 Q3a (Lista 2 Ex 4)</div>
+    <div class="card stmt"><p>Equações de Euler \(I_i\dot\omega_i=(I_j-I_k)\omega_j\omega_k\), com \((i,j,k)\) cíclicos. Mostre que \(E=\tfrac12\sum_iI_i\omega_i^2\) e \(L^2=\sum_iI_i^2\omega_i^2\) se conservam. Os \(I_i\omega_i\) são constantes?</p></div>
+    <div class="item card">
+      <ol class="steps">
+        <li><div class="w">\(\dd Et=\sum_iI_i\omega_i\dot\omega_i=\sum_i\omega_i(I_j-I_k)\omega_j\omega_k\)</div><div class="y">Derive e troque \(I_i\dot\omega_i\) pela equação de Euler.</div></li>
+        <li><div class="w">\(=\omega_1\omega_2\omega_3\big[(I_2-I_3)+(I_3-I_1)+(I_1-I_2)\big]=0\)</div><div class="y">Todo termo tem o mesmo produto \(\omega_1\omega_2\omega_3\).</div></li>
+        <li><div class="w">\(\dd{L^2}{t}=2\sum_iI_i\omega_i\,(I_i\dot\omega_i)=2\omega_1\omega_2\omega_3\big[I_1(I_2-I_3)+I_2(I_3-I_1)+I_3(I_1-I_2)\big]=0\)</div><div class="y">Abra o colchete: os seis produtos se cancelam aos pares.</div></li>
+        <li><div class="w">Não: \(I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3\neq0\) em geral.</div><div class="y">\(\vec L\) é constante no referencial inercial, mas o referencial do corpo gira. Só o módulo é o mesmo nos dois. Exceção: rotação em torno de um eixo principal.</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="warn"><span class="h">Armadilhas</span>
+      <ul class="tight">
+        <li>Cíclica não é constante: \(\varphi\) muda; quem fica constante é \(p_\varphi\).</li>
+        <li>\(h\) conservada não quer dizer \(h=E\). Confira os graus em \(\dot q\) (bastão girando, campo magnético).</li>
+        <li>Momento angular em relação a outro ponto \(\vec a\) (Lista 1, Ex 1c): \(\dd{}{t}\big[(\vec r-\vec a)\times\vec p\big]=-\vec a\times\vec F\neq0\). Só se conserva em relação ao centro de força.</li>
+      </ul></div>
+  </div>
+
+  <div class="pager"><a href="#c1">← 1 · Montar L e H</a><a href="#c3">3 · Reduzir a 1D →</a></div>
+</section>
+
+
+<section class="view" id="c3" hidden>
+
+  <div class="block">
+    <div class="label">Categoria 3</div>
+    <h2>Reduzir a 1D: o potencial efetivo</h2>
+    <p>Quando a categoria 2 dá momentos constantes, eles viram números. Sobra uma coordenada só, e a energia fica com a forma de uma partícula em 1D: \(E=\tfrac12m_{\text{ef}}\dot x^2+V_{\text{ef}}(x)\). Força central e pião são o mesmo truque.</p>
+    <div class="refs"><span class="ref">Lemos 1.7 p. 31</span><span class="ref">Lemos 4.9 p. 139</span><span class="ref">Landau §14, §15, §35</span></div>
+  </div>
+
+  <div class="block">
+    <div class="card"><h4>O método</h4>
+      <ol class="tight">
+        <li>Ache as coordenadas cíclicas e escreva os momentos constantes (\(J=mr^2\dot\varphi\), \(p_\psi\), \(p_\phi\)).</li>
+        <li>Isole as velocidades cíclicas em função dos momentos (\(\dot\varphi=J/mr^2\)).</li>
+        <li>Substitua na <span class="k">energia</span> (ou na hamiltoniana), nunca na lagrangiana.</li>
+        <li>Escreva \(E=\tfrac12m_{\text{ef}}\dot x^2+V_{\text{ef}}(x)\) e leia o movimento no gráfico de \(V_{\text{ef}}\): pontos de retorno, órbitas presas, órbita circular.</li>
+      </ol></div>
+  </div>
+
+  <div class="block">
+    <div class="label">Item resolvido · P1 Q2b</div>
+    <div class="card stmt"><p>\(V(r)=-\dfrac\alpha r+\dfrac{\gamma}{2r^2}\), com \(\alpha,\gamma&gt;0\) e momento angular \(J\neq0\). Lagrangiana, coordenada cíclica e potencial efetivo radial.</p></div>
+    <div class="shead"><span>O que escrever</span><span>Por quê</span></div>
+    <div class="item card">
+      <ol class="steps">
+        <li><div class="w">\(L=\tfrac12m(\dot r^2+r^2\dot\varphi^2)+\dfrac\alpha r-\dfrac{\gamma}{2r^2}\)</div><div class="y">\(T\) em polares; \(L=T-V\).</div></li>
+        <li><div class="w">\(\varphi\) é cíclica: \(J=p_\varphi=mr^2\dot\varphi\) é constante, logo \(\dot\varphi=\dfrac{J}{mr^2}\).</div><div class="y">Simetria de rotação: \(J\) é o momento angular.</div></li>
+        <li><div class="w">\(E=\tfrac12m\dot r^2+\dfrac{J^2}{2mr^2}-\dfrac\alpha r+\dfrac{\gamma}{2r^2}\)</div><div class="y">\(E=T+V\) com \(\tfrac12mr^2\dot\varphi^2=J^2/2mr^2\).</div></li>
+        <li><div class="w">\(V_{\text{ef}}(r)=-\dfrac\alpha r+\dfrac{J^2+m\gamma}{2mr^2}\)</div><div class="y">O termo \(\gamma\) só aumenta a barreira centrífuga: é como trocar \(J^2\) por \(J^2+m\gamma\).</div></li>
+      </ol>
+    </div>
+    <p>A P2 Ex2 c é a mesma conta em hamiltoniano: com \(p_\varphi=J\) constante, \(H_{\text{ef}}=\dfrac{p_r^2}{2m}+\dfrac{J^2}{2mr^2}+V(r)\). A Lemos 1.20 também: de \(E=\tfrac12m\dot r^2+V_{\text{ef}}\) sai \(dt=dr\big/\sqrt{\tfrac2m(E-V_{\text{ef}})}\), e integrando, \(t(r)\).</p>
+    <figure class="panel" style="max-width:420px">
+      <svg class="sm" viewBox="0 0 240 190" role="img" aria-label="Potencial efetivo com um mínimo em r zero"><line class="ax" x1="24" y1="85" x2="230" y2="85"/><line class="ax" x1="24" y1="178" x2="24" y2="10"/><text x="230" y="79" text-anchor="end">r</text><text x="28" y="16">V</text><path class="old" d="M62.3,165.4 L62.3,165.4 L62.3,165.4 L62.4,165.3 L62.4,165.2 L62.5,165.1 L62.5,164.9 L62.6,164.8 L62.7,164.6 L62.8,164.4 L62.9,164.1 L63.1,163.8 L63.2,163.5 L63.4,163.2 L63.6,162.9 L63.7,162.5 L63.9,162.1 L64.1,161.7 L64.4,161.3 L64.6,160.8 L64.9,160.4 L65.1,159.9 L65.4,159.4 L65.7,158.9 L66.0,158.4 L66.3,157.8 L66.6,157.3 L67.0,156.7 L67.3,156.1 L67.7,155.5 L68.1,154.9 L68.5,154.3 L68.9,153.7 L69.3,153.0 L69.7,152.4 L70.1,151.7 L70.6,151.1 L71.1,150.4 L71.6,149.8 L72.0,149.1 L72.6,148.4 L73.1,147.8 L73.6,147.1 L74.1,146.4 L74.7,145.7 L75.3,145.1 L75.9,144.4 L76.5,143.7 L77.1,143.0 L77.7,142.4 L78.3,141.7 L79.0,141.0 L79.6,140.4 L80.3,139.7 L81.0,139.0 L81.7,138.4 L82.4,137.7 L83.1,137.1 L83.9,136.5 L84.6,135.8 L85.4,135.2 L86.1,134.6 L86.9,133.9 L87.7,133.3 L88.6,132.7 L89.4,132.1 L90.2,131.5 L91.1,130.9 L91.9,130.3 L92.8,129.8 L93.7,129.2 L94.6,128.6 L95.5,128.1 L96.5,127.5 L97.4,127.0 L98.4,126.4 L99.3,125.9 L100.3,125.4 L101.3,124.8 L102.3,124.3 L103.3,123.8 L104.4,123.3 L105.4,122.8 L106.5,122.4 L107.5,121.9 L108.6,121.4 L109.7,120.9 L110.8,120.5 L111.9,120.0 L113.1,119.6 L114.2,119.1 L115.4,118.7 L116.6,118.3 L117.7,117.9 L118.9,117.4 L120.1,117.0 L121.4,116.6 L122.6,116.2 L123.9,115.8 L125.1,115.5 L126.4,115.1 L127.7,114.7 L129.0,114.3 L130.3,114.0 L131.6,113.6 L133.0,113.3 L134.3,112.9 L135.7,112.6 L137.1,112.2 L138.5,111.9 L139.9,111.6 L141.3,111.3 L142.7,110.9 L144.1,110.6 L145.6,110.3 L147.1,110.0 L148.6,109.7 L150.0,109.4 L151.6,109.1 L153.1,108.9 L154.6,108.6 L156.1,108.3 L157.7,108.0 L159.3,107.8 L160.9,107.5 L162.5,107.2 L164.1,107.0 L165.7,106.7 L167.3,106.5 L169.0,106.2 L170.6,106.0 L172.3,105.8 L174.0,105.5 L175.7,105.3 L177.4,105.1 L179.1,104.9 L180.9,104.6 L182.6,104.4 L184.4,104.2 L186.1,104.0 L187.9,103.8 L189.7,103.6 L191.6,103.4 L193.4,103.2 L195.2,103.0 L197.1,102.8 L198.9,102.6 L200.8,102.4 L202.7,102.2 L204.6,102.1 L206.5,101.9 L208.5,101.7 L210.4,101.5 L212.4,101.4 L214.3,101.2 L216.3,101.0 L218.3,100.9 L220.3,100.7 L222.3,100.5 L224.4,100.4 L226.4,100.2"/><path class="old" d="M54.4,11.5 L54.4,11.5 L54.4,11.6 L54.4,11.8 L54.5,12.0 L54.5,12.3 L54.6,12.7 L54.7,13.1 L54.8,13.5 L54.9,14.1 L55.0,14.6 L55.2,15.3 L55.3,16.0 L55.5,16.7 L55.7,17.5 L55.9,18.3 L56.1,19.2 L56.3,20.1 L56.5,21.0 L56.8,22.0 L57.1,23.0 L57.3,24.0 L57.6,25.0 L57.9,26.1 L58.2,27.2 L58.6,28.3 L58.9,29.4 L59.3,30.5 L59.6,31.6 L60.0,32.8 L60.4,33.9 L60.8,35.0 L61.2,36.2 L61.7,37.3 L62.1,38.4 L62.6,39.5 L63.1,40.6 L63.6,41.7 L64.1,42.8 L64.6,43.9 L65.1,44.9 L65.7,46.0 L66.2,47.0 L66.8,48.0 L67.4,49.0 L68.0,50.0 L68.6,50.9 L69.2,51.8 L69.8,52.8 L70.5,53.7 L71.2,54.5 L71.8,55.4 L72.5,56.2 L73.2,57.1 L74.0,57.9 L74.7,58.6 L75.4,59.4 L76.2,60.1 L77.0,60.8 L77.8,61.6 L78.6,62.2 L79.4,62.9 L80.2,63.5 L81.0,64.2 L81.9,64.8 L82.8,65.4 L83.6,65.9 L84.5,66.5 L85.4,67.0 L86.4,67.6 L87.3,68.1 L88.2,68.6 L89.2,69.1 L90.2,69.5 L91.2,70.0 L92.2,70.4 L93.2,70.8 L94.2,71.3 L95.2,71.7 L96.3,72.0 L97.4,72.4 L98.5,72.8 L99.5,73.1 L100.7,73.5 L101.8,73.8 L102.9,74.1 L104.1,74.4 L105.2,74.7 L106.4,75.0 L107.6,75.3 L108.8,75.6 L110.0,75.8 L111.2,76.1 L112.5,76.3 L113.7,76.6 L115.0,76.8 L116.3,77.0 L117.6,77.3 L118.9,77.5 L120.2,77.7 L121.6,77.9 L122.9,78.1 L124.3,78.3 L125.7,78.4 L127.0,78.6 L128.5,78.8 L129.9,79.0 L131.3,79.1 L132.7,79.3 L134.2,79.4 L135.7,79.6 L137.2,79.7 L138.7,79.8 L140.2,80.0 L141.7,80.1 L143.2,80.2 L144.8,80.4 L146.4,80.5 L147.9,80.6 L149.5,80.7 L151.1,80.8 L152.8,80.9 L154.4,81.0 L156.0,81.1 L157.7,81.2 L159.4,81.3 L161.1,81.4 L162.8,81.5 L164.5,81.6 L166.2,81.6 L167.9,81.7 L169.7,81.8 L171.5,81.9 L173.2,82.0 L175.0,82.0 L176.8,82.1 L178.7,82.2 L180.5,82.2 L182.3,82.3 L184.2,82.4 L186.1,82.4 L188.0,82.5 L189.9,82.5 L191.8,82.6 L193.7,82.6 L195.7,82.7 L197.6,82.8 L199.6,82.8 L201.6,82.9 L203.6,82.9 L205.6,82.9 L207.6,83.0 L209.6,83.0 L211.7,83.1 L213.7,83.1 L215.8,83.2 L217.9,83.2 L220.0,83.2 L222.1,83.3 L224.3,83.3 L226.4,83.3"/><path class="c" d="M39.9,11.5 L39.9,11.6 L40.0,11.8 L40.0,12.2 L40.0,12.8 L40.0,13.5 L40.1,14.4 L40.1,15.4 L40.2,16.6 L40.3,17.9 L40.3,19.4 L40.4,21.0 L40.5,22.6 L40.6,24.4 L40.7,26.3 L40.8,28.3 L40.9,30.4 L41.1,32.6 L41.2,34.8 L41.3,37.1 L41.5,39.4 L41.6,41.8 L41.8,44.2 L42.0,46.6 L42.2,49.1 L42.3,51.6 L42.5,54.0 L42.7,56.5 L43.0,58.9 L43.2,61.4 L43.4,63.8 L43.6,66.2 L43.9,68.5 L44.1,70.8 L44.4,73.1 L44.7,75.3 L44.9,77.5 L45.2,79.6 L45.5,81.7 L45.8,83.7 L46.1,85.6 L46.4,87.5 L46.7,89.4 L47.1,91.1 L47.4,92.9 L47.7,94.5 L48.1,96.1 L48.4,97.6 L48.8,99.1 L49.2,100.5 L49.6,101.8 L50.0,103.1 L50.4,104.3 L50.8,105.5 L51.2,106.6 L51.6,107.6 L52.0,108.6 L52.5,109.6 L52.9,110.4 L53.3,111.3 L53.8,112.1 L54.3,112.8 L54.7,113.5 L55.2,114.1 L55.7,114.8 L56.2,115.3 L56.7,115.8 L57.2,116.3 L57.8,116.8 L58.3,117.2 L58.8,117.6 L59.4,117.9 L59.9,118.2 L60.5,118.5 L61.0,118.8 L61.6,119.0 L62.2,119.2 L62.8,119.4 L63.4,119.5 L64.0,119.6 L64.6,119.8 L65.2,119.8 L65.8,119.9 L66.5,120.0 L67.1,120.0 L67.8,120.0 L68.4,120.0 L69.1,120.0 L69.8,119.9 L70.5,119.9 L71.1,119.8 L71.8,119.8 L72.5,119.7 L73.3,119.6 L74.0,119.5 L74.7,119.4 L75.4,119.3 L76.2,119.1 L76.9,119.0 L77.7,118.9 L78.5,118.7 L79.2,118.6 L80.0,118.4 L80.8,118.2 L81.6,118.0 L82.4,117.9 L83.2,117.7 L84.0,117.5 L84.9,117.3 L85.7,117.1 L86.6,116.9 L87.4,116.7 L88.3,116.5 L89.1,116.3 L90.0,116.1 L90.9,115.9 L91.8,115.7 L92.7,115.5 L93.6,115.3 L94.5,115.1 L95.4,114.8 L96.3,114.6 L97.3,114.4 L98.2,114.2 L99.2,114.0 L100.1,113.8 L101.1,113.5 L102.1,113.3 L103.1,113.1 L104.0,112.9 L105.0,112.7 L106.1,112.5 L107.1,112.3 L108.1,112.0 L109.1,111.8 L110.2,111.6 L111.2,111.4 L112.2,111.2 L113.3,111.0 L114.4,110.8 L115.4,110.6 L116.5,110.4 L117.6,110.2 L118.7,110.0 L119.8,109.8 L120.9,109.6 L122.1,109.4 L123.2,109.2 L124.3,109.0 L125.5,108.8 L126.6,108.6 L127.8,108.4 L128.9,108.2 L130.1,108.0 L131.3,107.8 L132.5,107.6 L133.7,107.4 L134.9,107.3 L136.1,107.1 L137.3,106.9 L138.6,106.7 L139.8,106.5 L141.0,106.4 L142.3,106.2 L143.6,106.0 L144.8,105.9 L146.1,105.7 L147.4,105.5 L148.7,105.3 L150.0,105.2 L151.3,105.0 L152.6,104.9 L153.9,104.7 L155.2,104.5 L156.6,104.4 L157.9,104.2 L159.3,104.1 L160.6,103.9 L162.0,103.8 L163.4,103.6 L164.8,103.5 L166.2,103.3 L167.5,103.2 L169.0,103.0 L170.4,102.9 L171.8,102.7 L173.2,102.6 L174.7,102.5 L176.1,102.3 L177.6,102.2 L179.0,102.0 L180.5,101.9 L182.0,101.8 L183.4,101.7 L184.9,101.5 L186.4,101.4 L187.9,101.3 L189.5,101.1 L191.0,101.0 L192.5,100.9 L194.0,100.8 L195.6,100.6 L197.1,100.5 L198.7,100.4 L200.3,100.3 L201.8,100.2 L203.4,100.1 L205.0,99.9 L206.6,99.8 L208.2,99.7 L209.8,99.6 L211.5,99.5 L213.1,99.4 L214.7,99.3 L216.4,99.2 L218.0,99.1 L219.7,99.0 L221.3,98.9 L223.0,98.8 L224.7,98.7 L226.4,98.6"/><line class="c2" x1="51.0" y1="106.0" x2="143.7" y2="106.0"/><circle class="dot2" cx="51.0" cy="106.0" r="2.5"/><circle class="dot2" cx="143.7" cy="106.0" r="2.5"/><text x="31" y="109.0">E₁</text><line class="dash" x1="68.0" y1="85" x2="68.0" y2="120.0"/><circle class="dot" cx="68.0" cy="120.0" r="3.5"/><text x="68.0" y="80" text-anchor="middle">r₀</text><text x="73.0" y="131.0">E₀</text><text x="100" y="66">ℓ²/2mr²</text><text class="fg" x="190" y="96">V<tspan font-size="6">ef</tspan></text><text x="112" y="134">−α/r</text></svg>
+      <figcaption>\(V_{\text{ef}}\) (azul) é a soma da barreira centrífuga com a atração. O mínimo é a órbita circular \(r_0\) (categoria 4). Com \(E_1&lt;0\), \(r\) oscila entre os dois pontos de retorno.</figcaption>
+    </figure>
+  </div>
+
+  <div class="block">
+    <div class="label">Item resolvido · P1 Q4a (Lista 2 Ex 7)</div>
+    <div class="card stmt"><p>Pião simétrico pesado com ponto fixo:</p>\[\mathcal L=\tfrac{I_\perp}{2}(\dot\theta^2+\dot\phi^2\sin^2\theta)+\tfrac{I_3}{2}(\dot\psi+\dot\phi\cos\theta)^2-Mgb\cos\theta\]<p>Momentos conservados \(p_\phi\), \(p_\psi\); equação de energia efetiva para \(\theta\).</p></div>
+    <div class="item card">
+      <ol class="steps">
+        <li><div class="w">\(\phi\) e \(\psi\) são cíclicas.</div><div class="y">Só \(\theta\) aparece em \(\mathcal L\) (fora das velocidades): simetria em torno da vertical e do eixo do pião.</div></li>
+        <li><div class="w">\(p_\psi=\pd{\mathcal L}{\dot\psi}=I_3(\dot\psi+\dot\phi\cos\theta)=I_3\omega_3\)</div><div class="y">Spin em torno do eixo de simetria.</div></li>
+        <li><div class="w">\(p_\phi=\pd{\mathcal L}{\dot\phi}=I_\perp\dot\phi\sin^2\theta+p_\psi\cos\theta\)</div><div class="y">Componente vertical do momento angular.</div></li>
+        <li><div class="w">\(\dot\phi=\dfrac{p_\phi-p_\psi\cos\theta}{I_\perp\sin^2\theta}\)</div><div class="y">Isole a velocidade cíclica.</div></li>
+        <li><div class="w">\(E=\dfrac{I_\perp}{2}\dot\theta^2+\dfrac{(p_\phi-p_\psi\cos\theta)^2}{2I_\perp\sin^2\theta}+\dfrac{p_\psi^2}{2I_3}+Mgb\cos\theta\)</div><div class="y">\(E=T+V\), substituindo \(\dot\phi\) e \(\omega_3=p_\psi/I_3\).</div></li>
+        <li><div class="w">\(E'=E-\dfrac{p_\psi^2}{2I_3}=\dfrac{I_\perp}{2}\dot\theta^2+V_{\text{ef}}(\theta)\), com \(V_{\text{ef}}=\dfrac{(p_\phi-p_\psi\cos\theta)^2}{2I_\perp\sin^2\theta}+Mgb\cos\theta\)</div><div class="y">O termo \(p_\psi^2/2I_3\) é constante e vai para o outro lado. O primeiro termo de \(V_{\text{ef}}\) faz o papel da barreira centrífuga.</div></li>
+      </ol>
+    </div>
+    <div class="note"><span class="h">A lição</span><p>Força central: \(m\) vira \(I_\perp\), \(r\) vira \(\theta\), \(J^2/2mr^2\) vira \((p_\phi-p_\psi\cos\theta)^2/2I_\perp\sin^2\theta\). A conta e a leitura do gráfico são as mesmas.</p></div>
+  </div>
+
+  <div class="block">
+    <div class="warn"><span class="h">Armadilhas</span>
+      <ul class="tight">
+        <li>Substituir \(\dot\varphi=J/mr^2\) na lagrangiana dá \(+J^2/2mr^2\) em \(L\), ou seja, o sinal errado no potencial. Substitua na energia.</li>
+        <li>Não esqueça o fator \(\sin^2\theta\) do pião: \(V_{\text{ef}}\to\infty\) em \(\theta=0\) e \(\pi\) (a não ser que \(p_\phi=\pm p_\psi\)).</li>
+      </ul></div>
+  </div>
+
+  <div class="pager"><a href="#c2">← 2 · Simetria e conservação</a><a href="#c4">4 · Equilíbrio e estabilidade →</a></div>
+</section>
+
+<section class="view" id="c4" hidden>
+
+  <div class="block">
+    <div class="label">Categoria 4 · a que mais vale</div>
+    <h2>Equilíbrio, estabilidade e pequenas oscilações</h2>
+    <p>Uma ideia só, em três tamanhos: em 1D é a segunda derivada do potencial; em várias coordenadas é uma matriz (modos normais); para equações que não vêm de um potencial, é linearizar.</p>
+    <div class="refs"><span class="ref">Lemos 5.1 p. 149</span><span class="ref">Lemos 5.3 p. 161</span><span class="ref">Lemos 5.4–5.5 pp. 163–165</span><span class="ref">Lemos 4.8 p. 131</span><span class="ref">Landau §21, §23, §37</span></div>
+  </div>
+
+  <div class="block">
+    <div class="grid2">
+      <div class="card"><h4>1D (ou \(V_{\text{ef}}\))</h4>
+        <ol class="tight">
+          <li>Equilíbrio: \(V'(x_0)=0\).</li>
+          <li>\(x=x_0+\varepsilon\): \(m\ddot\varepsilon=-V''(x_0)\,\varepsilon\).</li>
+          <li>\(V''&gt;0\): estável, \(\omega^2=V''(x_0)/m\).<br>\(V''&lt;0\): instável.<br>\(V''=0\): vá à ordem seguinte.</li>
+        </ol></div>
+      <div class="card"><h4>Várias coordenadas (modos normais)</h4>
+        <ol class="tight">
+          <li>\(T=\tfrac12\dot\eta^{\mathsf T}M\dot\eta\), \(V=\tfrac12\eta^{\mathsf T}K\eta\).</li>
+          <li>\(\eta=a\cos(\omega t+\delta)\): \((K-\omega^2M)\,a=0\).</li>
+          <li>\(\det(K-\omega^2M)=0\) dá os \(\omega^2\); uma linha dá a razão das amplitudes.</li>
+          <li>Ortogonalidade: \(a^{(1)\mathsf T}Ma^{(2)}=0\).</li>
+        </ol></div>
+    </div>
+    <div class="card"><h4>Linearizar equações de primeira ordem (equações de Euler)</h4>
+      <p>Substitua equilíbrio \(+\ \varepsilon\), jogue fora os produtos \(\varepsilon\varepsilon\), e combine até ter \(\ddot\varepsilon=\lambda\varepsilon\). \(\lambda&lt;0\): oscila com \(\omega=\sqrt{-\lambda}\). \(\lambda&gt;0\): cresce como \(e^{\sqrt\lambda\,t}\), instável.</p></div>
+  </div>
+
+  <div class="block">
+    <div class="label">Itens resolvidos · P1 Q2 c–d (e P2 Ex2 d)</div>
+    <div class="card stmt"><p>Com \(V_{\text{ef}}=-\dfrac\alpha r+\dfrac{J^2+m\gamma}{2mr^2}\) (categoria 3): raio \(r_0\) da órbita circular, estabilidade, frequência das oscilações radiais.</p></div>
+    <div class="shead"><span>O que escrever</span><span>Por quê</span></div>
+    <div class="item card">
+      <ol class="steps">
+        <li><div class="w">\(V_{\text{ef}}'(r)=\dfrac{\alpha}{r^2}-\dfrac{J^2+m\gamma}{mr^3}=0\ \Rightarrow\ r_0=\dfrac{J^2+m\gamma}{m\alpha}\)</div><div class="y">Órbita circular: \(r\) constante, então \(\ddot r=0\), que é \(V_{\text{ef}}'(r_0)=0\).</div></li>
+        <li><div class="w">\(V_{\text{ef}}''(r_0)=-\dfrac{2\alpha}{r_0^3}+\dfrac{3(J^2+m\gamma)}{mr_0^4}=-\dfrac{2\alpha}{r_0^3}+\dfrac{3\alpha}{r_0^3}=\dfrac{\alpha}{r_0^3}&gt;0\)</div><div class="y">Use \((J^2+m\gamma)/m=\alpha r_0\), do passo anterior. Positivo: mínimo, estável.</div></li>
+        <li><div class="w">\(r=r_0+\varepsilon\): \(m\ddot\varepsilon=-V_{\text{ef}}''(r_0)\,\varepsilon\ \Rightarrow\ \omega_r=\sqrt{\dfrac{\alpha}{mr_0^3}}\)</div><div class="y">Expansão de Taylor de \(-V_{\text{ef}}'\) em torno de \(r_0\).</div></li>
+      </ol>
+    </div>
+    <p>Com \(\gamma=0\) é a P2 Ex2 d: \(r_0=p_\varphi^2/m\alpha\). Para ir além: a frequência angular é \(\dot\varphi=J/mr_0^2\) e \(\omega_r/\dot\varphi=\sqrt{1+m\gamma/J^2}\). Com \(\gamma=0\) a razão é 1 e a órbita fecha (Kepler); com \(\gamma\neq0\) a órbita perturbada precessa.</p>
+  </div>
+
+  <div class="block">
+    <div class="label">Item resolvido · P1 Q6 (Lista 3 Ex 2 é o mesmo tipo)</div>
+    <div class="card stmt"><p>Parede, massa \(m\), massa \(2m\), parede; molas \(k\), \(k\), \(2k\), relaxadas no equilíbrio. Deslocamentos \(x_1\), \(x_2\).</p></div>
+    <figure class="panel" style="max-width:520px">
+      <svg viewBox="0 0 320 160" role="img" aria-label="Os dois modos normais: no lento as massas andam juntas; no rápido, em sentidos opostos, a massa m com o dobro da amplitude"><defs><marker id="q6m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker></defs><text x="20" y="24">lento: ω₁² = k/m, modo (1, 1)</text><line class="ax" x1="20" y1="38" x2="20" y2="78"/><line class="ax" x1="20" y1="40" x2="14" y2="46"/><line class="ax" x1="20" y1="49" x2="14" y2="55"/><line class="ax" x1="20" y1="58" x2="14" y2="64"/><line class="ax" x1="20" y1="67" x2="14" y2="73"/><line class="ax" x1="20" y1="76" x2="14" y2="82"/><line class="ax" x1="300" y1="38" x2="300" y2="78"/><line class="ax" x1="300" y1="40" x2="306" y2="46"/><line class="ax" x1="300" y1="49" x2="306" y2="55"/><line class="ax" x1="300" y1="58" x2="306" y2="64"/><line class="ax" x1="300" y1="67" x2="306" y2="73"/><line class="ax" x1="300" y1="76" x2="306" y2="82"/><path class="thin" d="M20.0,58.0 L24.0,58.0 L29.1,63.0 L39.2,53.0 L49.4,63.0 L59.5,53.0 L69.6,63.0 L79.8,53.0 L89.9,63.0 L95.0,58.0 L99.0,58.0"/><path class="thin" d="M121.0,58.0 L125.0,58.0 L129.4,63.0 L138.3,53.0 L147.1,63.0 L156.0,53.0 L164.9,63.0 L173.7,53.0 L182.6,63.0 L187.0,58.0 L191.0,58.0"/><path class="thin" d="M219.0,58.0 L223.0,58.0 L228.2,63.0 L238.6,53.0 L249.1,63.0 L259.5,53.0 L269.9,63.0 L280.4,53.0 L290.8,63.0 L296.0,58.0 L300.0,58.0"/><rect class="new" x="99.0" y="47.0" width="22" height="22" rx="3"/><text class="fg" x="110" y="61.5" text-anchor="middle">m</text><rect class="new" x="191.0" y="44.0" width="28" height="28" rx="3"/><text class="fg" x="205" y="61.5" text-anchor="middle">2m</text><text x="58" y="76" text-anchor="middle">k</text><text x="156" y="76" text-anchor="middle">k</text><text x="260" y="76" text-anchor="middle">2k</text><path class="c" d="M98.0,40.0 L122.0,40.0" marker-end="url(#q6m)"/><path class="c" d="M193.0,37.0 L217.0,37.0" marker-end="url(#q6m)"/><text x="20" y="98">rápido: ω₂² = 5k/2m, modo (2, −1)</text><line class="ax" x1="20" y1="112" x2="20" y2="152"/><line class="ax" x1="20" y1="114" x2="14" y2="120"/><line class="ax" x1="20" y1="123" x2="14" y2="129"/><line class="ax" x1="20" y1="132" x2="14" y2="138"/><line class="ax" x1="20" y1="141" x2="14" y2="147"/><line class="ax" x1="20" y1="150" x2="14" y2="156"/><line class="ax" x1="300" y1="112" x2="300" y2="152"/><line class="ax" x1="300" y1="114" x2="306" y2="120"/><line class="ax" x1="300" y1="123" x2="306" y2="129"/><line class="ax" x1="300" y1="132" x2="306" y2="138"/><line class="ax" x1="300" y1="141" x2="306" y2="147"/><line class="ax" x1="300" y1="150" x2="306" y2="156"/><path class="thin" d="M20.0,132.0 L24.0,132.0 L29.1,137.0 L39.2,127.0 L49.4,137.0 L59.5,127.0 L69.6,137.0 L79.8,127.0 L89.9,137.0 L95.0,132.0 L99.0,132.0"/><path class="thin" d="M121.0,132.0 L125.0,132.0 L129.4,137.0 L138.3,127.0 L147.1,137.0 L156.0,127.0 L164.9,137.0 L173.7,127.0 L182.6,137.0 L187.0,132.0 L191.0,132.0"/><path class="thin" d="M219.0,132.0 L223.0,132.0 L228.2,137.0 L238.6,127.0 L249.1,137.0 L259.5,127.0 L269.9,137.0 L280.4,127.0 L290.8,137.0 L296.0,132.0 L300.0,132.0"/><rect class="new" x="99.0" y="121.0" width="22" height="22" rx="3"/><text class="fg" x="110" y="135.5" text-anchor="middle">m</text><rect class="new" x="191.0" y="118.0" width="28" height="28" rx="3"/><text class="fg" x="205" y="135.5" text-anchor="middle">2m</text><path class="c" d="M95.0,114.0 L125.0,114.0" marker-end="url(#q6m)"/><path class="c" d="M212.5,111.0 L197.5,111.0" marker-end="url(#q6m)"/></svg>
+      <figcaption>Os dois modos. Lento: as massas andam juntas, \((1,1)\), e a mola do meio não estica. Rápido: \((2,-1)\), em oposição; o centro de massa \(m\cdot2+2m\cdot(-1)=0\) fica parado.</figcaption>
+    </figure>
+    <div class="item card">
+      <h4>(a) Lagrangiana e equações</h4>
+      <ol class="steps">
+        <li><div class="w">\(T=\tfrac12m\dot x_1^2+m\dot x_2^2\)</div><div class="y">\(\tfrac12(2m)\dot x_2^2=m\dot x_2^2\).</div></li>
+        <li><div class="w">\(V=\tfrac12kx_1^2+\tfrac12k(x_2-x_1)^2+kx_2^2\)</div><div class="y">Cada mola: \(\tfrac12k_i(\text{elongação})^2\). A do meio estica \(x_2-x_1\); a última, \(\tfrac12(2k)x_2^2\).</div></li>
+        <li><div class="w">\(M=\begin{pmatrix}m&amp;0\\0&amp;2m\end{pmatrix},\quad K=\begin{pmatrix}2k&amp;-k\\-k&amp;3k\end{pmatrix}\)</div><div class="y">\(V=\tfrac12\eta^{\mathsf T}K\eta\): a diagonal de \(K\) soma as molas ligadas a cada massa; fora da diagonal vai menos a mola que as liga.</div></li>
+        <li><div class="w">\(m\ddot x_1=-2kx_1+kx_2,\qquad 2m\ddot x_2=kx_1-3kx_2\)</div><div class="y">\(M\ddot\eta=-K\eta\).</div></li>
+      </ol>
+    </div>
+    <div class="item card">
+      <h4>(b) Frequências e modos</h4>
+      <ol class="steps">
+        <li><div class="w">\(\det\begin{pmatrix}2k-m\omega^2&amp;-k\\-k&amp;3k-2m\omega^2\end{pmatrix}=0\)</div><div class="y">Equação característica.</div></li>
+        <li><div class="w">Com \(\lambda=m\omega^2/k\): \((2-\lambda)(3-2\lambda)-1=2\lambda^2-7\lambda+5=0\ \Rightarrow\ \lambda=1\) ou \(\tfrac52\)</div><div class="y">Raízes \((7\pm3)/4\). Trocar \(\omega^2\) por uma variável sem dimensão limpa a conta.</div></li>
+        <li><div class="w">\(\omega_1=\sqrt{k/m}\): \((2-1)a_1-a_2=0\Rightarrow a^{(1)}=(1,1)\)</div><div class="y">Primeira linha da matriz com \(\lambda=1\).</div></li>
+        <li><div class="w">\(\omega_2=\sqrt{5k/2m}\): \((2-\tfrac52)a_1-a_2=0\Rightarrow a^{(2)}=(2,-1)\)</div><div class="y">Mesma linha com \(\lambda=\tfrac52\).</div></li>
+      </ol>
+    </div>
+    <div class="item card">
+      <h4>(c) \(x_1=x_2=0\), \(\dot x_1=0\), \(\dot x_2=a\): movimento e energia de cada modo</h4>
+      <ol class="steps">
+        <li><div class="w">\(\eta(t)=A_1(1,1)\sin\omega_1t+A_2(2,-1)\sin\omega_2t\)</div><div class="y">Posições iniciais nulas: só senos.</div></li>
+        <li><div class="w">\(A_1\omega_1+2A_2\omega_2=0,\quad A_1\omega_1-A_2\omega_2=a\)</div><div class="y">Velocidades em \(t=0\).</div></li>
+        <li><div class="w">\(A_2=-\dfrac{a}{3\omega_2},\quad A_1=\dfrac{2a}{3\omega_1}\)</div><div class="y">Subtraia as equações: \(3A_2\omega_2=-a\).</div></li>
+        <li><div class="w">\(x_1=\dfrac{2a}{3}\Big(\dfrac{\sin\omega_1t}{\omega_1}-\dfrac{\sin\omega_2t}{\omega_2}\Big),\quad x_2=\dfrac{a}{3}\Big(\dfrac{2\sin\omega_1t}{\omega_1}+\dfrac{\sin\omega_2t}{\omega_2}\Big)\)</div><div class="y">Confira: \(\dot x_1(0)=0\) e \(\dot x_2(0)=a\).</div></li>
+        <li><div class="w">\(E_n=\tfrac12\omega_n^2A_n^2\,a^{(n)\mathsf T}Ma^{(n)}\): \(E_1=\tfrac23ma^2,\ E_2=\tfrac13ma^2\)</div><div class="y">\(a^{(1)\mathsf T}Ma^{(1)}=3m\), \(a^{(2)\mathsf T}Ma^{(2)}=6m\). Soma \(ma^2=\tfrac12(2m)a^2\): a energia inicial.</div></li>
+      </ol>
+    </div>
+    <div class="item card">
+      <h4>(d) Excitar só o modo lento</h4>
+      <ol class="steps">
+        <li><div class="w">\(\dot x_1(0)=\dot x_2(0)=v\), qualquer \(v\neq0\).</div><div class="y">A condição inicial tem que ser proporcional a \(a^{(1)}=(1,1)\). Ortogonalidade: \((1,1)M(2,-1)^{\mathsf T}=2m-2m=0\).</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">Item resolvido · P1 Q5 (Lista 3 Ex 3 é parecido)</div>
+    <div class="card stmt"><p>Dois pêndulos de comprimento \(l\), massas \(m\) e \(2m\), ligados por uma mola \(k\) horizontal de comprimento natural igual à distância \(d\) entre os suportes. Pequenas oscilações.</p></div>
+    <div class="item card">
+      <ol class="steps">
+        <li><div class="w">\(T=\tfrac12ml^2\dot\theta_1^2+ml^2\dot\theta_2^2\)</div><div class="y">Velocidade de cada massa: \(l\dot\theta\).</div></li>
+        <li><div class="w">\(V\approx\tfrac12mgl\,\theta_1^2+mgl\,\theta_2^2+\tfrac12kl^2(\theta_2-\theta_1)^2\)</div><div class="y">\(1-\cos\theta\approx\theta^2/2\). A mola estica \(l(\theta_2-\theta_1)\) na horizontal.</div></li>
+        <li><div class="w">\(M=l^2\begin{pmatrix}m&amp;0\\0&amp;2m\end{pmatrix},\ K=l^2\begin{pmatrix}m\omega_0^2+k&amp;-k\\-k&amp;2m\omega_0^2+k\end{pmatrix},\ \omega_0^2=\tfrac gl\)</div><div class="y">O fator \(l^2\) comum se cancela no determinante.</div></li>
+        <li><div class="w">Com \(u=\omega^2-\omega_0^2\): \((k-mu)(k-2mu)-k^2=u(2m^2u-3km)=0\)</div><div class="y">A gravidade só desloca todos os \(\omega^2\) por \(\omega_0^2\).</div></li>
+        <li><div class="w">\(\omega_1^2=\dfrac gl\), modo \((1,1)\); \(\omega_2^2=\dfrac gl+\dfrac{3k}{2m}\), modo \((2,-1)\)</div><div class="y">Os mesmos vetores da Q6. No modo lento a mola não deforma: os dois pêndulos balançam juntos.</div></li>
+        <li><div class="w">\(\theta_1(0)=\varepsilon\), resto nulo: \(\theta_1=\tfrac\varepsilon3(\cos\omega_1t+2\cos\omega_2t),\ \theta_2=\tfrac\varepsilon3(\cos\omega_1t-\cos\omega_2t)\)</div><div class="y">\(c_1+2c_2=\varepsilon\) e \(c_1-c_2=0\): \(c_1=c_2=\varepsilon/3\).</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">Itens resolvidos · P1 Q3 b–c (rotação livre)</div>
+    <div class="card stmt"><p>\(I_1=3I\), \(I_2=2I\), \(I_3=I\). Linearize em torno da rotação pelo eixo 2, \((\varepsilon_1,\omega_0+\varepsilon_2,\varepsilon_3)\), e depois pelo eixo 3, \((\varepsilon_1,\varepsilon_2,\omega_0+\varepsilon_3)\). No enunciado está "\(\omega_0\epsilon_3\)": é um erro de digitação de \(\omega_0+\epsilon_3\).</p></div>
+    <div class="item card">
+      <h4>(b) Eixo 2, o intermediário</h4>
+      <ol class="steps">
+        <li><div class="w">\(3I\dot\varepsilon_1=(2I-I)\,\omega_0\varepsilon_3\ \Rightarrow\ \dot\varepsilon_1=\tfrac{\omega_0}{3}\varepsilon_3\)</div><div class="y">\(\omega_2\omega_3=(\omega_0+\varepsilon_2)\varepsilon_3\approx\omega_0\varepsilon_3\).</div></li>
+        <li><div class="w">\(2I\dot\varepsilon_2=(I-3I)\,\varepsilon_3\varepsilon_1\approx0\)</div><div class="y">Produto de dois \(\varepsilon\): segunda ordem. \(\varepsilon_2\) se desacopla.</div></li>
+        <li><div class="w">\(I\dot\varepsilon_3=(3I-2I)\,\varepsilon_1\omega_0\ \Rightarrow\ \dot\varepsilon_3=\omega_0\varepsilon_1\)</div><div class="y">\(\omega_1\omega_2\approx\varepsilon_1\omega_0\).</div></li>
+        <li><div class="w">\(\ddot\varepsilon_1=\tfrac{\omega_0}{3}\dot\varepsilon_3=+\tfrac{\omega_0^2}{3}\varepsilon_1\ \Rightarrow\ \varepsilon_1\propto e^{\pm\omega_0t/\sqrt3}\)</div><div class="y">\(\lambda&gt;0\): a perturbação cresce com taxa \(\omega_0/\sqrt3\). Instável.</div></li>
+      </ol>
+    </div>
+    <div class="item card">
+      <h4>(c) Eixo 3, o de menor momento</h4>
+      <ol class="steps">
+        <li><div class="w">\(\dot\varepsilon_1=\tfrac{(2I-I)}{3I}\omega_0\varepsilon_2=\tfrac{\omega_0}{3}\varepsilon_2,\qquad \dot\varepsilon_2=\tfrac{(I-3I)}{2I}\omega_0\varepsilon_1=-\omega_0\varepsilon_1\)</div><div class="y">Mesma receita; agora \(\varepsilon_3\) se desacopla.</div></li>
+        <li><div class="w">\(\ddot\varepsilon_1=-\tfrac{\omega_0^2}{3}\varepsilon_1\ \Rightarrow\ \Omega=\dfrac{\omega_0}{\sqrt3}\)</div><div class="y">\(\lambda&lt;0\): oscila. Estável.</div></li>
+      </ol>
+      <p>É o teorema do eixo intermediário (<i>tennis racket theorem</i>): rotação pelos eixos de maior e menor momento é estável; pelo intermediário, não. A geometria está em <a href="#rot" data-sec="rot-geo">Rotações</a>.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">Itens resolvidos · P1 Q4 b–d (pião)</div>
+    <div class="item card">
+      <h4>(b) Precessão regular: \(\theta=\theta_0\), \(\dot\phi=\Omega_p\)</h4>
+      <ol class="steps">
+        <li><div class="w">\(I_\perp\ddot\theta=I_\perp\dot\phi^2\sin\theta\cos\theta-p_\psi\dot\phi\sin\theta+Mgb\sin\theta\)</div><div class="y">Euler–Lagrange em \(\theta\): \(\partial\mathcal L/\partial\theta\), com \(\pd{}{\theta}\tfrac{I_3}{2}(\dot\psi+\dot\phi\cos\theta)^2=-p_\psi\dot\phi\sin\theta\).</div></li>
+        <li><div class="w">\(\ddot\theta=0\), \(\sin\theta_0\neq0\): \(I_\perp\cos\theta_0\,\Omega_p^2-p_\psi\Omega_p+Mgb=0\)</div><div class="y">Divida por \(\sin\theta_0\). É a equação quadrática pedida.</div></li>
+        <li><div class="w">Raízes reais se \(p_\psi^2\ge4I_\perp Mgb\cos\theta_0\)</div><div class="y">Discriminante. Quer dizer: o pião precisa girar rápido o bastante.</div></li>
+      </ol>
+    </div>
+    <div class="item card">
+      <h4>(c) Pião rápido: \(p_\psi^2\gg4I_\perp Mgb\cos\theta_0\)</h4>
+      <ol class="steps">
+        <li><div class="w">\(\Omega_\pm=\dfrac{p_\psi\pm\sqrt{p_\psi^2-4I_\perp Mgb\cos\theta_0}}{2I_\perp\cos\theta_0}\), \(\sqrt{\ \cdot\ }\approx p_\psi-\dfrac{2I_\perp Mgb\cos\theta_0}{p_\psi}\)</div><div class="y">\(\sqrt{1-x}\approx1-x/2\).</div></li>
+        <li><div class="w">Lenta: \(\Omega_-\approx\dfrac{Mgb}{p_\psi}\); rápida: \(\Omega_+\approx\dfrac{p_\psi}{I_\perp\cos\theta_0}\)</div><div class="y">A lenta é a precessão do giroscópio: não depende de \(\theta_0\), e quanto mais rápido o spin, mais lenta.</div></li>
+      </ol>
+    </div>
+    <div class="item card">
+      <h4>(d) Nutação: pequena oscilação em \(\theta\)</h4>
+      <ol class="steps">
+        <li><div class="w">\(\theta=\theta_0+\eta\): \(I_\perp\ddot\eta=-V_{\text{ef}}''(\theta_0)\,\eta\)</div><div class="y">A equação de energia da categoria 3, \(E'=\tfrac{I_\perp}2\dot\theta^2+V_{\text{ef}}\), é uma partícula em 1D.</div></li>
+        <li><div class="w">\(\omega_{\text{nut}}=\sqrt{V_{\text{ef}}''(\theta_0)/I_\perp}\); estável se \(V_{\text{ef}}''(\theta_0)&gt;0\)</div><div class="y">A precessão regular é o mínimo de \(V_{\text{ef}}\): \(V_{\text{ef}}'(\theta_0)=0\) é a equação de (b). Para conferir: no pião rápido, \(\omega_{\text{nut}}\approx p_\psi/I_\perp\).</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">Quando \(V''=0\) · Lista 3 Ex 6</div>
+    <div class="card">
+      <p>Haste invertida com mola de torção: \(V=\tfrac12\kappa\theta^2+mgl\cos\theta\). \(V''(0)=\kappa-mgl\): estável se \(\kappa&gt;mgl\), com \(\omega^2=(\kappa-mgl)/ml^2\). No valor crítico \(\kappa_c=mgl\), expanda até quarta ordem: \(V\approx mgl+\tfrac{mgl}{24}\theta^4\). Continua estável, mas o movimento não é harmônico: é o oscilador quártico da P2 Ex1, com período que depende da amplitude. Um pouco abaixo do crítico, surgem dois equilíbrios novos em \(\theta_*^2=6(mgl-\kappa)/mgl\), com \(\omega^2=2(mgl-\kappa)/ml^2\).</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="warn"><span class="h">Armadilhas</span>
+      <ul class="tight">
+        <li>É \(\det(K-\omega^2M)\), não \(\det(K-\omega^2)\). Massas diferentes entram em \(M\).</li>
+        <li>\(V=\tfrac12\eta^{\mathsf T}K\eta\): o termo cruzado \(-kx_1x_2\) vira \(-k\) em cada posição fora da diagonal, não \(-k/2\).</li>
+        <li>\(\ddot\varepsilon=+\lambda\varepsilon\) com \(\lambda&gt;0\) é crescimento, não oscilação. Leia o sinal antes de escrever "frequência".</li>
+        <li>Ortogonalidade é com \(M\) no meio, não o produto escalar comum.</li>
+      </ul></div>
+  </div>
+
+  <div class="pager"><a href="#c3">← 3 · Reduzir a 1D</a><a href="#c5">5 · Espaço de fase →</a></div>
+</section>
+
+<section class="view" id="c5" hidden>
+
+  <div class="block">
+    <div class="label">Categoria 5</div>
+    <h2>Espaço de fase: Poisson, transformações canônicas, Hamilton–Jacobi</h2>
+    <p>Esta categoria já tem um guia inteiro: o <a href="guia-lista04.html" target="_blank" rel="noopener">Guia da Lista 04</a>, com cada exercício resolvido e as abas Revisão P2 e Resumo P2. Aqui fica só o mapa e como usar aquele guia para a entrega de terça.</p>
+    <div class="refs"><span class="ref">Lemos cap. 8 e 9</span><span class="ref">Landau §42, §45, §47</span></div>
+  </div>
+
+  <div class="block">
+    <div class="card"><h4>O essencial em quatro linhas</h4>
+      <ul class="tight">
+        <li>\(\PB fg=\pd fq\pd gp-\pd fp\pd gq\). Evolução: \(\dd Ft=\PB FH+\pd Ft\).</li>
+        <li>Transformação independente do tempo é canônica se e só se \(\PB QP=1\) (é a convenção da Lista 4).</li>
+        <li>Função geratriz tipo 2: \(p=\partial F_2/\partial q\), \(Q=\partial F_2/\partial P\), \(K=H+\partial F_2/\partial t\).</li>
+        <li>Hamilton–Jacobi: \(H(q,\partial S/\partial q)+\partial S/\partial t=0\), \(S=W(q,E)-Et\), e o movimento sai de \(\partial S/\partial E=\beta\).</li>
+      </ul></div>
+    <div class="table-box"><table>
+      <thead><tr><th>Exercício</th><th>Assunto</th><th>Também é</th></tr></thead>
+      <tbody>
+        <tr><td>Lista 4 Ex 1</td><td>Testar \(\PB QP=1\); geratriz \(F_1=qQ\)</td><td></td></tr>
+        <tr><td>Lista 4 Ex 2</td><td>Oscilador em ação e ângulo</td><td>P2 Ex3, com \((I,\theta)\) no lugar de \((P,Q)\)</td></tr>
+        <tr><td>Lista 4 Ex 3</td><td>Geratriz dependente do tempo, partícula livre</td><td></td></tr>
+        <tr><td>Lista 4 Ex 4–6</td><td>Hamilton–Jacobi: livre, gravidade, oscilador</td><td></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <div class="card"><h4>P2 Ex3: o que muda em relação à Lista 4 Ex 2</h4>
+      <ul class="tight">
+        <li>\(\theta\) faz o papel de \(Q\), e \(I\) o de \(P\). Todas as contas são as mesmas: \(\PB{q}{p}_{\theta,I}=\cos^2\theta+\sin^2\theta=1\), \(K=\omega I\).</li>
+        <li>"Preservação da forma simplética" é o mesmo teste dito de outro jeito: \(dq\wedge dp=d\theta\wedge dI\), ou seja, o jacobiano \(\partial(q,p)/\partial(\theta,I)\) vale 1 e a área no espaço de fase se conserva.</li>
+        <li>\(\theta=\omega t+\theta_0\), \(I=I_0\), \(q=\sqrt{2I_0/m\omega}\,\sin(\omega t+\theta_0)\). O papel de \(I_0\): fixa a amplitude e a energia, \(E=\omega I_0\); é a área da elipse dividida por \(2\pi\).</li>
+      </ul></div>
+    <div class="note"><span class="h">Para a entrega de terça</span>
+      <ul class="tight">
+        <li>Em cada exercício do guia da Lista 04, a coluna "O que escrever" é o que vai no papel, na ordem.</li>
+        <li>Leia a coluna "Por quê" enquanto copia: é o estudo da categoria 5.</li>
+        <li>Confira cada resposta no <a href="resolucao-lista04.html" target="_blank" rel="noopener">gabarito rápido</a>.</li>
+      </ul></div>
+  </div>
+
+  <div class="pager"><a href="#c4">← 4 · Equilíbrio e estabilidade</a><a href="#rot">R · Rotações →</a></div>
+</section>
+
+
+<section class="view" id="rot" hidden>
+
+  <div class="block">
+    <div class="label">Complemento R · Lista 2</div>
+    <h2>Rotações: a cinemática que falta</h2>
+    <p>Rotação de corpo rígido tem uma parte nova (descrever a orientação e a velocidade angular) e uma parte velha (depois de ter \(L\), as categorias 2 a 4 fazem o resto). Esta aba cobre só a parte nova, que é o miolo da Lista 2.</p>
+    <div class="refs"><span class="ref">Lemos 3.3 p. 95</span><span class="ref">Lemos 3.4 p. 96</span><span class="ref">Lemos 4.8 p. 131</span><span class="ref">Lemos 4.9 p. 139</span><span class="ref">Landau §35–37</span></div>
+  </div>
+
+  <div class="block">
+    <div class="label">Lista 2 Ex 2 · ângulos de Euler</div>
+    <div class="card"><h4>A convenção \(ZXZ\)</h4>
+      <ol class="tight">
+        <li>Gire \(\phi\) em torno de \(z\). O novo eixo \(x\) é a <span class="k">linha dos nodos</span> (<i>line of nodes</i>).</li>
+        <li>Gire \(\theta\) em torno da linha dos nodos. Isso inclina o eixo \(z\).</li>
+        <li>Gire \(\psi\) em torno do novo eixo \(z\), que é o eixo 3 do corpo.</li>
+      </ol>
+      <p>A matriz que leva componentes do referencial fixo para o do corpo é \(A=R_z(\psi)R_x(\theta)R_z(\phi)\):</p>
+      \[A=\begin{pmatrix}\cos\psi\cos\phi-\cos\theta\sin\phi\sin\psi&amp;\cos\psi\sin\phi+\cos\theta\cos\phi\sin\psi&amp;\sin\psi\sin\theta\\-\sin\psi\cos\phi-\cos\theta\sin\phi\cos\psi&amp;-\sin\psi\sin\phi+\cos\theta\cos\phi\cos\psi&amp;\cos\psi\sin\theta\\\sin\theta\sin\phi&amp;-\sin\theta\cos\phi&amp;\cos\theta\end{pmatrix}\]
+      <p>As linhas de \(A\) são os eixos do corpo escritos no referencial fixo. A terceira linha dá o eixo de simetria: \(\hat e_3=(\sin\theta\sin\phi,\,-\sin\theta\cos\phi,\,\cos\theta)\).</p>
+    </div>
+    <div class="warn"><span class="h">Atenção ao enunciado</span><p>A Lista 2 diz que \(\hat e_3=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)\). Isso é o resultado da convenção \(ZYZ\) (girar \(\theta\) em torno de \(y\)), ou de \(ZXZ\) com \(\phi\) trocado por \(\phi+\pi/2\). As duas descrevem o mesmo eixo; muda só de onde se mede \(\phi\). Na prova, escreva qual convenção você usa.</p></div>
+    <div class="card"><h4>\(\theta=0\) ou \(\pi\) (Ex 2c)</h4>
+      <p>Com o eixo 3 alinhado a \(z\), a primeira e a terceira rotações são em torno do mesmo eixo. Só a soma \(\phi+\psi\) (ou a diferença, em \(\theta=\pi\)) tem significado: a parametrização é singular, como a longitude no polo. É o <i>gimbal lock</i>, e é por isso que aparece \(\sin^2\theta\) no denominador do \(V_{\text{ef}}\) do pião.</p></div>
+  </div>
+
+  <div class="block">
+    <div class="label">Lista 2 Ex 3 · velocidade angular e energia</div>
+    <div class="shead"><span>O que escrever</span><span>Por quê</span></div>
+    <div class="item card">
+      <ol class="steps">
+        <li><div class="w">\(\vec\omega=\dot\phi\,\hat z+\dot\theta\,\hat n+\dot\psi\,\hat e_3\)</div><div class="y">Cada ângulo gira em torno do seu próprio eixo: \(z\) fixo, linha dos nodos \(\hat n\), eixo do corpo.</div></li>
+        <li><div class="w">No corpo: \(\hat z=(\sin\theta\sin\psi,\,\sin\theta\cos\psi,\,\cos\theta)\), \(\hat n=(\cos\psi,\,-\sin\psi,\,0)\), \(\hat e_3=(0,0,1)\)</div><div class="y">\(\hat z\) no corpo é a terceira coluna de \(A\). \(\hat n\) só sofre a rotação \(\psi\).</div></li>
+        <li><div class="w">\(\omega_1=\dot\phi\sin\theta\sin\psi+\dot\theta\cos\psi\)<br>\(\omega_2=\dot\phi\sin\theta\cos\psi-\dot\theta\sin\psi\)<br>\(\omega_3=\dot\phi\cos\theta+\dot\psi\)</div><div class="y">Some as componentes.</div></li>
+        <li><div class="w">\(T_{\text{rot}}=\tfrac12(I_1\omega_1^2+I_2\omega_2^2+I_3\omega_3^2)\)</div><div class="y">Nos eixos principais o tensor de inércia é diagonal.</div></li>
+        <li><div class="w">Se \(I_1=I_2=I_\perp\): \(\omega_1^2+\omega_2^2=\dot\theta^2+\dot\phi^2\sin^2\theta\), e \(T=\dfrac{I_\perp}{2}(\dot\theta^2+\dot\phi^2\sin^2\theta)+\dfrac{I_3}{2}(\dot\psi+\dot\phi\cos\theta)^2\)</div><div class="y">Os termos cruzados em \(\sin\psi\cos\psi\) se cancelam. Menos \(Mgb\cos\theta\), é a lagrangiana da P1 Q4.</div></li>
+      </ol>
+    </div>
+    <p>Lista 2 Ex 9: com \(I_1\neq I_2\), \(\omega_1^2\) e \(\omega_2^2\) entram com pesos diferentes e o \(\psi\) não se cancela. Então \(\psi\) deixa de ser cíclica, sobra só \(\phi\) (e a energia), e com gravidade o problema não se reduz a uma equação em \(\theta\). Por isso o pião assimétrico precisa de integração numérica.</p>
+  </div>
+
+  <div class="block">
+    <div class="label">Lista 2 Ex 4 · equações de Euler</div>
+    <div class="card">
+      <p>A derivada de um vetor no referencial inercial é a derivada no referencial do corpo mais \(\vec\omega\times\):</p>
+      \[\Big(\dd{\vec L}{t}\Big)_{\text{inercial}}=\Big(\dd{\vec L}{t}\Big)_{\text{corpo}}+\vec\omega\times\vec L=\vec\tau.\]
+      <p>Nos eixos principais, \(L_i=I_i\omega_i\), e a componente 1 dá \(I_1\dot\omega_1-(I_2-I_3)\omega_2\omega_3=\tau_1\); as outras saem por permutação cíclica. Sem torque, são as equações da P1 Q3. A conservação de \(E\) e \(L^2\) está resolvida na <a href="#c2">categoria 2</a>.</p>
+    </div>
+  </div>
+
+  <div class="block" id="rot-geo">
+    <div class="label">P1 Q3d, Lista 2 Ex 4c, 5 e 6 · a geometria</div>
+    <h3>Por que o eixo intermediário é instável</h3>
+    <p>No espaço do momento angular, as duas leis de conservação são duas superfícies:</p>
+    \[L_1^2+L_2^2+L_3^2=L^2\ \ (\text{esfera}),\qquad \frac{L_1^2}{2I_1}+\frac{L_2^2}{2I_2}+\frac{L_3^2}{2I_3}=E\ \ (\text{elipsoide}).\]
+    <p>\(\vec L\) tem que estar nas duas ao mesmo tempo, então anda na curva de interseção. Olhe a energia como uma função sobre a esfera: o máximo fica no eixo de menor momento (3), o mínimo no de maior (1), e o eixo intermediário (2) é um ponto de sela. Perto de máximo ou mínimo, as curvas de nível são laçadas pequenas: estável. No ponto de sela, as curvas se cruzam em X: uma perturbação pequena leva para longe.</p>
+    <figure class="panel" style="max-width:380px">
+      <svg viewBox="0 0 240 240" role="img" aria-label="Curvas de energia constante na esfera do momento angular: laçadas em volta dos eixos 1 e 3 e um cruzamento em X no eixo 2"><circle class="ax" cx="120" cy="120" r="100"/><path class="thin" d="M38.8,61.7 L40.8,62.6 L42.8,63.6 L44.9,64.5 L46.9,65.4 L48.9,66.3 L50.9,67.2 L53.0,68.1 L55.0,68.9 L57.0,69.8 L59.1,70.6 L61.1,71.5 L63.1,72.3 L65.2,73.1 L67.2,73.9 L69.2,74.6 L71.3,75.4 L73.3,76.1 L75.3,76.8 L77.3,77.5 L79.4,78.2 L81.4,78.8 L83.4,79.4 L85.5,80.0 L87.5,80.6 L89.5,81.1 L91.6,81.7 L93.6,82.2 L95.6,82.6 L97.7,83.0 L99.7,83.4 L101.7,83.8 L103.8,84.1 L105.8,84.4 L107.8,84.7 L109.8,84.9 L111.9,85.0 L113.9,85.2 L115.9,85.3 L118.0,85.3 L120.0,85.4 L122.0,85.3 L124.1,85.3 L126.1,85.2 L128.1,85.0 L130.2,84.9 L132.2,84.7 L134.2,84.4 L136.2,84.1 L138.3,83.8 L140.3,83.4 L142.3,83.0 L144.4,82.6 L146.4,82.2 L148.4,81.7 L150.5,81.1 L152.5,80.6 L154.5,80.0 L156.6,79.4 L158.6,78.8 L160.6,78.2 L162.7,77.5 L164.7,76.8 L166.7,76.1 L168.7,75.4 L170.8,74.6 L172.8,73.9 L174.8,73.1 L176.9,72.3 L178.9,71.5 L180.9,70.6 L183.0,69.8 L185.0,68.9 L187.0,68.1 L189.1,67.2 L191.1,66.3 L193.1,65.4 L195.1,64.5 L197.2,63.6 L199.2,62.6 L201.2,61.7"/><path class="thin" d="M38.8,178.3 L40.8,177.4 L42.8,176.4 L44.9,175.5 L46.9,174.6 L48.9,173.7 L50.9,172.8 L53.0,171.9 L55.0,171.1 L57.0,170.2 L59.1,169.4 L61.1,168.5 L63.1,167.7 L65.2,166.9 L67.2,166.1 L69.2,165.4 L71.3,164.6 L73.3,163.9 L75.3,163.2 L77.3,162.5 L79.4,161.8 L81.4,161.2 L83.4,160.6 L85.5,160.0 L87.5,159.4 L89.5,158.9 L91.6,158.3 L93.6,157.8 L95.6,157.4 L97.7,157.0 L99.7,156.6 L101.7,156.2 L103.8,155.9 L105.8,155.6 L107.8,155.3 L109.8,155.1 L111.9,155.0 L113.9,154.8 L115.9,154.7 L118.0,154.7 L120.0,154.6 L122.0,154.7 L124.1,154.7 L126.1,154.8 L128.1,155.0 L130.2,155.1 L132.2,155.3 L134.2,155.6 L136.2,155.9 L138.3,156.2 L140.3,156.6 L142.3,157.0 L144.4,157.4 L146.4,157.8 L148.4,158.3 L150.5,158.9 L152.5,159.4 L154.5,160.0 L156.6,160.6 L158.6,161.2 L160.6,161.8 L162.7,162.5 L164.7,163.2 L166.7,163.9 L168.7,164.6 L170.8,165.4 L172.8,166.1 L174.8,166.9 L176.9,167.7 L178.9,168.5 L180.9,169.4 L183.0,170.2 L185.0,171.1 L187.0,171.9 L189.1,172.8 L191.1,173.7 L193.1,174.6 L195.1,175.5 L197.2,176.4 L199.2,177.4 L201.2,178.3"/><path class="thin" d="M50.7,47.9 L52.5,48.4 L54.2,49.0 L55.9,49.5 L57.6,50.0 L59.4,50.5 L61.1,51.0 L62.8,51.5 L64.6,52.0 L66.3,52.5 L68.0,52.9 L69.8,53.4 L71.5,53.8 L73.2,54.2 L75.0,54.6 L76.7,55.0 L78.4,55.4 L80.2,55.7 L81.9,56.1 L83.6,56.4 L85.4,56.8 L87.1,57.1 L88.8,57.4 L90.6,57.6 L92.3,57.9 L94.0,58.2 L95.8,58.4 L97.5,58.6 L99.2,58.8 L100.9,59.0 L102.7,59.2 L104.4,59.3 L106.1,59.5 L107.9,59.6 L109.6,59.7 L111.3,59.8 L113.1,59.9 L114.8,59.9 L116.5,60.0 L118.3,60.0 L120.0,60.0 L121.7,60.0 L123.5,60.0 L125.2,59.9 L126.9,59.9 L128.7,59.8 L130.4,59.7 L132.1,59.6 L133.9,59.5 L135.6,59.3 L137.3,59.2 L139.1,59.0 L140.8,58.8 L142.5,58.6 L144.2,58.4 L146.0,58.2 L147.7,57.9 L149.4,57.6 L151.2,57.4 L152.9,57.1 L154.6,56.8 L156.4,56.4 L158.1,56.1 L159.8,55.7 L161.6,55.4 L163.3,55.0 L165.0,54.6 L166.8,54.2 L168.5,53.8 L170.2,53.4 L172.0,52.9 L173.7,52.5 L175.4,52.0 L177.2,51.5 L178.9,51.0 L180.6,50.5 L182.4,50.0 L184.1,49.5 L185.8,49.0 L187.5,48.4 L189.3,47.9"/><path class="thin" d="M50.7,192.1 L52.5,191.6 L54.2,191.0 L55.9,190.5 L57.6,190.0 L59.4,189.5 L61.1,189.0 L62.8,188.5 L64.6,188.0 L66.3,187.5 L68.0,187.1 L69.8,186.6 L71.5,186.2 L73.2,185.8 L75.0,185.4 L76.7,185.0 L78.4,184.6 L80.2,184.3 L81.9,183.9 L83.6,183.6 L85.4,183.2 L87.1,182.9 L88.8,182.6 L90.6,182.4 L92.3,182.1 L94.0,181.8 L95.8,181.6 L97.5,181.4 L99.2,181.2 L100.9,181.0 L102.7,180.8 L104.4,180.7 L106.1,180.5 L107.9,180.4 L109.6,180.3 L111.3,180.2 L113.1,180.1 L114.8,180.1 L116.5,180.0 L118.3,180.0 L120.0,180.0 L121.7,180.0 L123.5,180.0 L125.2,180.1 L126.9,180.1 L128.7,180.2 L130.4,180.3 L132.1,180.4 L133.9,180.5 L135.6,180.7 L137.3,180.8 L139.1,181.0 L140.8,181.2 L142.5,181.4 L144.2,181.6 L146.0,181.8 L147.7,182.1 L149.4,182.4 L151.2,182.6 L152.9,182.9 L154.6,183.2 L156.4,183.6 L158.1,183.9 L159.8,184.3 L161.6,184.6 L163.3,185.0 L165.0,185.4 L166.8,185.8 L168.5,186.2 L170.2,186.6 L172.0,187.1 L173.7,187.5 L175.4,188.0 L177.2,188.5 L178.9,189.0 L180.6,189.5 L182.4,190.0 L184.1,190.5 L185.8,191.0 L187.5,191.6 L189.3,192.1"/><path class="thin" d="M68.0,34.6 L69.3,34.8 L70.6,35.1 L71.9,35.3 L73.2,35.6 L74.5,35.8 L75.8,36.0 L77.1,36.3 L78.4,36.5 L79.7,36.7 L81.0,36.9 L82.3,37.1 L83.6,37.3 L84.9,37.5 L86.2,37.7 L87.5,37.8 L88.8,38.0 L90.1,38.2 L91.4,38.3 L92.7,38.5 L94.0,38.6 L95.3,38.7 L96.6,38.9 L97.9,39.0 L99.2,39.1 L100.5,39.2 L101.8,39.3 L103.1,39.4 L104.4,39.5 L105.7,39.6 L107.0,39.6 L108.3,39.7 L109.6,39.8 L110.9,39.8 L112.2,39.9 L113.5,39.9 L114.8,39.9 L116.1,40.0 L117.4,40.0 L118.7,40.0 L120.0,40.0 L121.3,40.0 L122.6,40.0 L123.9,40.0 L125.2,39.9 L126.5,39.9 L127.8,39.9 L129.1,39.8 L130.4,39.8 L131.7,39.7 L133.0,39.6 L134.3,39.6 L135.6,39.5 L136.9,39.4 L138.2,39.3 L139.5,39.2 L140.8,39.1 L142.1,39.0 L143.4,38.9 L144.7,38.7 L146.0,38.6 L147.3,38.5 L148.6,38.3 L149.9,38.2 L151.2,38.0 L152.5,37.8 L153.8,37.7 L155.1,37.5 L156.4,37.3 L157.7,37.1 L159.0,36.9 L160.3,36.7 L161.6,36.5 L162.9,36.3 L164.2,36.0 L165.5,35.8 L166.8,35.6 L168.1,35.3 L169.4,35.1 L170.7,34.8 L172.0,34.6"/><path class="thin" d="M68.0,205.4 L69.3,205.2 L70.6,204.9 L71.9,204.7 L73.2,204.4 L74.5,204.2 L75.8,204.0 L77.1,203.7 L78.4,203.5 L79.7,203.3 L81.0,203.1 L82.3,202.9 L83.6,202.7 L84.9,202.5 L86.2,202.3 L87.5,202.2 L88.8,202.0 L90.1,201.8 L91.4,201.7 L92.7,201.5 L94.0,201.4 L95.3,201.3 L96.6,201.1 L97.9,201.0 L99.2,200.9 L100.5,200.8 L101.8,200.7 L103.1,200.6 L104.4,200.5 L105.7,200.4 L107.0,200.4 L108.3,200.3 L109.6,200.2 L110.9,200.2 L112.2,200.1 L113.5,200.1 L114.8,200.1 L116.1,200.0 L117.4,200.0 L118.7,200.0 L120.0,200.0 L121.3,200.0 L122.6,200.0 L123.9,200.0 L125.2,200.1 L126.5,200.1 L127.8,200.1 L129.1,200.2 L130.4,200.2 L131.7,200.3 L133.0,200.4 L134.3,200.4 L135.6,200.5 L136.9,200.6 L138.2,200.7 L139.5,200.8 L140.8,200.9 L142.1,201.0 L143.4,201.1 L144.7,201.3 L146.0,201.4 L147.3,201.5 L148.6,201.7 L149.9,201.8 L151.2,202.0 L152.5,202.2 L153.8,202.3 L155.1,202.5 L156.4,202.7 L157.7,202.9 L159.0,203.1 L160.3,203.3 L161.6,203.5 L162.9,203.7 L164.2,204.0 L165.5,204.2 L166.8,204.4 L168.1,204.7 L169.4,204.9 L170.7,205.2 L172.0,205.4"/><path class="thin" d="M92.6,23.8 L93.3,23.9 L94.0,23.9 L94.7,24.0 L95.4,24.1 L96.0,24.1 L96.7,24.2 L97.4,24.2 L98.1,24.3 L98.8,24.3 L99.5,24.4 L100.1,24.4 L100.8,24.5 L101.5,24.5 L102.2,24.6 L102.9,24.6 L103.6,24.7 L104.3,24.7 L104.9,24.7 L105.6,24.8 L106.3,24.8 L107.0,24.8 L107.7,24.9 L108.4,24.9 L109.0,24.9 L109.7,24.9 L110.4,25.0 L111.1,25.0 L111.8,25.0 L112.5,25.0 L113.2,25.0 L113.8,25.1 L114.5,25.1 L115.2,25.1 L115.9,25.1 L116.6,25.1 L117.3,25.1 L117.9,25.1 L118.6,25.1 L119.3,25.1 L120.0,25.1 L120.7,25.1 L121.4,25.1 L122.1,25.1 L122.7,25.1 L123.4,25.1 L124.1,25.1 L124.8,25.1 L125.5,25.1 L126.2,25.1 L126.8,25.0 L127.5,25.0 L128.2,25.0 L128.9,25.0 L129.6,25.0 L130.3,24.9 L131.0,24.9 L131.6,24.9 L132.3,24.9 L133.0,24.8 L133.7,24.8 L134.4,24.8 L135.1,24.7 L135.7,24.7 L136.4,24.7 L137.1,24.6 L137.8,24.6 L138.5,24.5 L139.2,24.5 L139.9,24.4 L140.5,24.4 L141.2,24.3 L141.9,24.3 L142.6,24.2 L143.3,24.2 L144.0,24.1 L144.6,24.1 L145.3,24.0 L146.0,23.9 L146.7,23.9 L147.4,23.8"/><path class="thin" d="M92.6,216.2 L93.3,216.1 L94.0,216.1 L94.7,216.0 L95.4,215.9 L96.0,215.9 L96.7,215.8 L97.4,215.8 L98.1,215.7 L98.8,215.7 L99.5,215.6 L100.1,215.6 L100.8,215.5 L101.5,215.5 L102.2,215.4 L102.9,215.4 L103.6,215.3 L104.3,215.3 L104.9,215.3 L105.6,215.2 L106.3,215.2 L107.0,215.2 L107.7,215.1 L108.4,215.1 L109.0,215.1 L109.7,215.1 L110.4,215.0 L111.1,215.0 L111.8,215.0 L112.5,215.0 L113.2,215.0 L113.8,214.9 L114.5,214.9 L115.2,214.9 L115.9,214.9 L116.6,214.9 L117.3,214.9 L117.9,214.9 L118.6,214.9 L119.3,214.9 L120.0,214.9 L120.7,214.9 L121.4,214.9 L122.1,214.9 L122.7,214.9 L123.4,214.9 L124.1,214.9 L124.8,214.9 L125.5,214.9 L126.2,214.9 L126.8,215.0 L127.5,215.0 L128.2,215.0 L128.9,215.0 L129.6,215.0 L130.3,215.1 L131.0,215.1 L131.6,215.1 L132.3,215.1 L133.0,215.2 L133.7,215.2 L134.4,215.2 L135.1,215.3 L135.7,215.3 L136.4,215.3 L137.1,215.4 L137.8,215.4 L138.5,215.5 L139.2,215.5 L139.9,215.6 L140.5,215.6 L141.2,215.7 L141.9,215.7 L142.6,215.8 L143.3,215.8 L144.0,215.9 L144.6,215.9 L145.3,216.0 L146.0,216.1 L146.7,216.1 L147.4,216.2"/><path class="thin" d="M208.7,166.1 L206.9,164.9 L205.2,163.8 L203.4,162.6 L201.6,161.5 L199.9,160.3 L198.1,159.2 L196.4,158.0 L194.7,156.9 L193.0,155.7 L191.3,154.6 L189.6,153.4 L188.0,152.3 L186.4,151.1 L184.8,150.0 L183.2,148.8 L181.6,147.7 L180.1,146.5 L178.6,145.4 L177.1,144.2 L175.6,143.0 L174.2,141.9 L172.8,140.7 L171.5,139.6 L170.2,138.4 L169.0,137.3 L167.8,136.1 L166.6,135.0 L165.5,133.8 L164.5,132.7 L163.6,131.5 L162.7,130.4 L161.9,129.2 L161.2,128.1 L160.5,126.9 L160.0,125.8 L159.5,124.6 L159.2,123.5 L158.9,122.3 L158.8,121.2 L158.7,120.0 L158.8,118.8 L158.9,117.7 L159.2,116.5 L159.5,115.4 L160.0,114.2 L160.5,113.1 L161.2,111.9 L161.9,110.8 L162.7,109.6 L163.6,108.5 L164.5,107.3 L165.5,106.2 L166.6,105.0 L167.8,103.9 L169.0,102.7 L170.2,101.6 L171.5,100.4 L172.8,99.3 L174.2,98.1 L175.6,97.0 L177.1,95.8 L178.6,94.6 L180.1,93.5 L181.6,92.3 L183.2,91.2 L184.8,90.0 L186.4,88.9 L188.0,87.7 L189.6,86.6 L191.3,85.4 L193.0,84.3 L194.7,83.1 L196.4,82.0 L198.1,80.8 L199.9,79.7 L201.6,78.5 L203.4,77.4 L205.2,76.2 L206.9,75.1 L208.7,73.9"/><path class="thin" d="M31.3,166.1 L33.1,164.9 L34.8,163.8 L36.6,162.6 L38.4,161.5 L40.1,160.3 L41.9,159.2 L43.6,158.0 L45.3,156.9 L47.0,155.7 L48.7,154.6 L50.4,153.4 L52.0,152.3 L53.6,151.1 L55.2,150.0 L56.8,148.8 L58.4,147.7 L59.9,146.5 L61.4,145.4 L62.9,144.2 L64.4,143.0 L65.8,141.9 L67.2,140.7 L68.5,139.6 L69.8,138.4 L71.0,137.3 L72.2,136.1 L73.4,135.0 L74.5,133.8 L75.5,132.7 L76.4,131.5 L77.3,130.4 L78.1,129.2 L78.8,128.1 L79.5,126.9 L80.0,125.8 L80.5,124.6 L80.8,123.5 L81.1,122.3 L81.2,121.2 L81.3,120.0 L81.2,118.8 L81.1,117.7 L80.8,116.5 L80.5,115.4 L80.0,114.2 L79.5,113.1 L78.8,111.9 L78.1,110.8 L77.3,109.6 L76.4,108.5 L75.5,107.3 L74.5,106.2 L73.4,105.0 L72.2,103.9 L71.0,102.7 L69.8,101.6 L68.5,100.4 L67.2,99.3 L65.8,98.1 L64.4,97.0 L62.9,95.8 L61.4,94.6 L59.9,93.5 L58.4,92.3 L56.8,91.2 L55.2,90.0 L53.6,88.9 L52.0,87.7 L50.4,86.6 L48.7,85.4 L47.0,84.3 L45.3,83.1 L43.6,82.0 L41.9,80.8 L40.1,79.7 L38.4,78.5 L36.6,77.4 L34.8,76.2 L33.1,75.1 L31.3,73.9"/><path class="thin" d="M212.5,158.1 L211.3,157.1 L210.1,156.2 L209.0,155.2 L207.9,154.3 L206.8,153.3 L205.7,152.4 L204.6,151.4 L203.6,150.5 L202.5,149.5 L201.5,148.6 L200.5,147.6 L199.6,146.7 L198.6,145.7 L197.7,144.8 L196.8,143.8 L195.9,142.8 L195.1,141.9 L194.3,140.9 L193.5,140.0 L192.7,139.0 L192.0,138.1 L191.3,137.1 L190.6,136.2 L190.0,135.2 L189.4,134.3 L188.8,133.3 L188.3,132.4 L187.8,131.4 L187.3,130.5 L186.9,129.5 L186.5,128.6 L186.1,127.6 L185.8,126.7 L185.6,125.7 L185.3,124.8 L185.1,123.8 L185.0,122.9 L184.9,121.9 L184.8,121.0 L184.8,120.0 L184.8,119.0 L184.9,118.1 L185.0,117.1 L185.1,116.2 L185.3,115.2 L185.6,114.3 L185.8,113.3 L186.1,112.4 L186.5,111.4 L186.9,110.5 L187.3,109.5 L187.8,108.6 L188.3,107.6 L188.8,106.7 L189.4,105.7 L190.0,104.8 L190.6,103.8 L191.3,102.9 L192.0,101.9 L192.7,101.0 L193.5,100.0 L194.3,99.1 L195.1,98.1 L195.9,97.2 L196.8,96.2 L197.7,95.2 L198.6,94.3 L199.6,93.3 L200.5,92.4 L201.5,91.4 L202.5,90.5 L203.6,89.5 L204.6,88.6 L205.7,87.6 L206.8,86.7 L207.9,85.7 L209.0,84.8 L210.1,83.8 L211.3,82.9 L212.5,81.9"/><path class="thin" d="M27.5,158.1 L28.7,157.1 L29.9,156.2 L31.0,155.2 L32.1,154.3 L33.2,153.3 L34.3,152.4 L35.4,151.4 L36.4,150.5 L37.5,149.5 L38.5,148.6 L39.5,147.6 L40.4,146.7 L41.4,145.7 L42.3,144.8 L43.2,143.8 L44.1,142.8 L44.9,141.9 L45.7,140.9 L46.5,140.0 L47.3,139.0 L48.0,138.1 L48.7,137.1 L49.4,136.2 L50.0,135.2 L50.6,134.3 L51.2,133.3 L51.7,132.4 L52.2,131.4 L52.7,130.5 L53.1,129.5 L53.5,128.6 L53.9,127.6 L54.2,126.7 L54.4,125.7 L54.7,124.8 L54.9,123.8 L55.0,122.9 L55.1,121.9 L55.2,121.0 L55.2,120.0 L55.2,119.0 L55.1,118.1 L55.0,117.1 L54.9,116.2 L54.7,115.2 L54.4,114.3 L54.2,113.3 L53.9,112.4 L53.5,111.4 L53.1,110.5 L52.7,109.5 L52.2,108.6 L51.7,107.6 L51.2,106.7 L50.6,105.7 L50.0,104.8 L49.4,103.8 L48.7,102.9 L48.0,101.9 L47.3,101.0 L46.5,100.0 L45.7,99.1 L44.9,98.1 L44.1,97.2 L43.2,96.2 L42.3,95.2 L41.4,94.3 L40.4,93.3 L39.5,92.4 L38.5,91.4 L37.5,90.5 L36.4,89.5 L35.4,88.6 L34.3,87.6 L33.2,86.7 L32.1,85.7 L31.0,84.8 L29.9,83.8 L28.7,82.9 L27.5,81.9"/><path class="thin" d="M216.4,146.5 L215.9,145.8 L215.4,145.1 L214.9,144.5 L214.3,143.8 L213.8,143.2 L213.4,142.5 L212.9,141.8 L212.4,141.2 L212.0,140.5 L211.5,139.8 L211.1,139.2 L210.7,138.5 L210.3,137.9 L209.9,137.2 L209.6,136.5 L209.2,135.9 L208.8,135.2 L208.5,134.6 L208.2,133.9 L207.9,133.2 L207.6,132.6 L207.3,131.9 L207.1,131.2 L206.8,130.6 L206.6,129.9 L206.4,129.3 L206.1,128.6 L206.0,127.9 L205.8,127.3 L205.6,126.6 L205.5,126.0 L205.3,125.3 L205.2,124.6 L205.1,124.0 L205.0,123.3 L205.0,122.6 L204.9,122.0 L204.9,121.3 L204.9,120.7 L204.9,120.0 L204.9,119.3 L204.9,118.7 L204.9,118.0 L205.0,117.4 L205.0,116.7 L205.1,116.0 L205.2,115.4 L205.3,114.7 L205.5,114.0 L205.6,113.4 L205.8,112.7 L206.0,112.1 L206.1,111.4 L206.4,110.7 L206.6,110.1 L206.8,109.4 L207.1,108.8 L207.3,108.1 L207.6,107.4 L207.9,106.8 L208.2,106.1 L208.5,105.4 L208.8,104.8 L209.2,104.1 L209.6,103.5 L209.9,102.8 L210.3,102.1 L210.7,101.5 L211.1,100.8 L211.5,100.2 L212.0,99.5 L212.4,98.8 L212.9,98.2 L213.4,97.5 L213.8,96.8 L214.3,96.2 L214.9,95.5 L215.4,94.9 L215.9,94.2 L216.4,93.5"/><path class="thin" d="M23.6,146.5 L24.1,145.8 L24.6,145.1 L25.1,144.5 L25.7,143.8 L26.2,143.2 L26.6,142.5 L27.1,141.8 L27.6,141.2 L28.0,140.5 L28.5,139.8 L28.9,139.2 L29.3,138.5 L29.7,137.9 L30.1,137.2 L30.4,136.5 L30.8,135.9 L31.2,135.2 L31.5,134.6 L31.8,133.9 L32.1,133.2 L32.4,132.6 L32.7,131.9 L32.9,131.2 L33.2,130.6 L33.4,129.9 L33.6,129.3 L33.9,128.6 L34.0,127.9 L34.2,127.3 L34.4,126.6 L34.5,126.0 L34.7,125.3 L34.8,124.6 L34.9,124.0 L35.0,123.3 L35.0,122.6 L35.1,122.0 L35.1,121.3 L35.1,120.7 L35.1,120.0 L35.1,119.3 L35.1,118.7 L35.1,118.0 L35.0,117.4 L35.0,116.7 L34.9,116.0 L34.8,115.4 L34.7,114.7 L34.5,114.0 L34.4,113.4 L34.2,112.7 L34.0,112.1 L33.9,111.4 L33.6,110.7 L33.4,110.1 L33.2,109.4 L32.9,108.8 L32.7,108.1 L32.4,107.4 L32.1,106.8 L31.8,106.1 L31.5,105.4 L31.2,104.8 L30.8,104.1 L30.4,103.5 L30.1,102.8 L29.7,102.1 L29.3,101.5 L28.9,100.8 L28.5,100.2 L28.0,99.5 L27.6,98.8 L27.1,98.2 L26.6,97.5 L26.2,96.8 L25.7,96.2 L25.1,95.5 L24.6,94.9 L24.1,94.2 L23.6,93.5"/><path class="thin" d="M219.1,133.2 L219.0,132.9 L218.9,132.6 L218.7,132.2 L218.6,131.9 L218.5,131.6 L218.4,131.2 L218.3,130.9 L218.2,130.6 L218.1,130.3 L218.0,129.9 L217.9,129.6 L217.8,129.3 L217.7,128.9 L217.6,128.6 L217.5,128.3 L217.4,127.9 L217.3,127.6 L217.3,127.3 L217.2,126.9 L217.1,126.6 L217.0,126.3 L217.0,126.0 L216.9,125.6 L216.9,125.3 L216.8,125.0 L216.8,124.6 L216.7,124.3 L216.7,124.0 L216.6,123.6 L216.6,123.3 L216.6,123.0 L216.5,122.6 L216.5,122.3 L216.5,122.0 L216.5,121.7 L216.5,121.3 L216.5,121.0 L216.4,120.7 L216.4,120.3 L216.4,120.0 L216.4,119.7 L216.4,119.3 L216.5,119.0 L216.5,118.7 L216.5,118.3 L216.5,118.0 L216.5,117.7 L216.5,117.4 L216.6,117.0 L216.6,116.7 L216.6,116.4 L216.7,116.0 L216.7,115.7 L216.8,115.4 L216.8,115.0 L216.9,114.7 L216.9,114.4 L217.0,114.0 L217.0,113.7 L217.1,113.4 L217.2,113.1 L217.3,112.7 L217.3,112.4 L217.4,112.1 L217.5,111.7 L217.6,111.4 L217.7,111.1 L217.8,110.7 L217.9,110.4 L218.0,110.1 L218.1,109.7 L218.2,109.4 L218.3,109.1 L218.4,108.8 L218.5,108.4 L218.6,108.1 L218.7,107.8 L218.9,107.4 L219.0,107.1 L219.1,106.8"/><path class="thin" d="M20.9,133.2 L21.0,132.9 L21.1,132.6 L21.3,132.2 L21.4,131.9 L21.5,131.6 L21.6,131.2 L21.7,130.9 L21.8,130.6 L21.9,130.3 L22.0,129.9 L22.1,129.6 L22.2,129.3 L22.3,128.9 L22.4,128.6 L22.5,128.3 L22.6,127.9 L22.7,127.6 L22.7,127.3 L22.8,126.9 L22.9,126.6 L23.0,126.3 L23.0,126.0 L23.1,125.6 L23.1,125.3 L23.2,125.0 L23.2,124.6 L23.3,124.3 L23.3,124.0 L23.4,123.6 L23.4,123.3 L23.4,123.0 L23.5,122.6 L23.5,122.3 L23.5,122.0 L23.5,121.7 L23.5,121.3 L23.5,121.0 L23.6,120.7 L23.6,120.3 L23.6,120.0 L23.6,119.7 L23.6,119.3 L23.5,119.0 L23.5,118.7 L23.5,118.3 L23.5,118.0 L23.5,117.7 L23.5,117.4 L23.4,117.0 L23.4,116.7 L23.4,116.4 L23.3,116.0 L23.3,115.7 L23.2,115.4 L23.2,115.0 L23.1,114.7 L23.1,114.4 L23.0,114.0 L23.0,113.7 L22.9,113.4 L22.8,113.1 L22.7,112.7 L22.7,112.4 L22.6,112.1 L22.5,111.7 L22.4,111.4 L22.3,111.1 L22.2,110.7 L22.1,110.4 L22.0,110.1 L21.9,109.7 L21.8,109.4 L21.7,109.1 L21.6,108.8 L21.5,108.4 L21.4,108.1 L21.3,107.8 L21.1,107.4 L21.0,107.1 L20.9,106.8"/><line class="c2" x1="33.4" y1="170.0" x2="206.6" y2="70.0"/><line class="c2" x1="33.4" y1="70.0" x2="206.6" y2="170.0"/><circle class="dot2" cx="120" cy="120" r="4"/><text class="fg" x="128" y="136">eixo 2</text><circle class="dot" cx="120" cy="20" r="3"/><circle class="dot" cx="120" cy="220" r="3"/><text class="fg" x="126" y="16">eixo 3</text><circle class="dot" cx="20" cy="120" r="3"/><circle class="dot" cx="220" cy="120" r="3"/><text class="fg" x="226" y="110" text-anchor="end">eixo 1</text></svg>
+      <figcaption>Esfera de \(\vec L\) vista de frente pelo eixo 2, com \(I_1=3I\), \(I_2=2I\), \(I_3=I\). As curvas são trajetórias de energia constante. No centro (eixo 2) as separatrizes, em verde, se cruzam: instável. Em volta dos eixos 1 e 3 as curvas contornam o eixo: estável.</figcaption>
+    </figure>
+    <div class="card"><h4>A versão da Lista 2 (Ex 5 e 6)</h4>
+      <p>O sistema \(\dot x_0=-x_1x_2\), \(\dot x_1=x_0x_2\), \(\dot x_2=-x_0x_1\) é a equação de Euler com variáveis reescaladas. \(\dd{}{t}(x_0^2+x_1^2)=2x_0(-x_1x_2)+2x_1(x_0x_2)=0\), e do mesmo jeito \(x_1^2+x_2^2\). Cada constante é um cilindro: \(x_0^2+x_1^2=C_1\) tem raio \(\sqrt{C_1}\) em torno do eixo \(x_2\); \(x_1^2+x_2^2=C_2\) tem raio \(\sqrt{C_2}\) em torno do eixo \(x_0\). A trajetória fica na interseção porque as duas constantes valem ao mesmo tempo, para todo \(t\).</p></div>
+  </div>
+
+  <div class="block">
+    <div class="label">Lista 2 Ex 8c e Ex 1 · leitura qualitativa</div>
+    <div class="grid2">
+      <div class="card"><h4>Precessão e nutação</h4>
+        <p>\(\theta\) oscila entre os dois pontos de retorno de \(V_{\text{ef}}(\theta)=E'\): é a nutação. \(\phi\) avança: é a precessão. O desenho do eixo na esfera depende do sinal de \(\dot\phi=(p_\phi-p_\psi\cos\theta)/I_\perp\sin^2\theta\) nos pontos de retorno: sempre o mesmo sinal dá ondas; trocar de sinal dá laçadas; zerar num ponto de retorno dá cúspides.</p></div>
+      <div class="card"><h4>Movimento aparente (Ex 1)</h4>
+        <p>"O Sol gira" e "a Terra gira" descrevem as mesmas observações em referenciais diferentes. A rotação diária é lenta e uniforme demais para o sistema vestibular. O que a revela é a física de referencial não inercial: o pêndulo de Foucault, o desvio de Coriolis e o achatamento da Terra.</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="warn"><span class="h">Armadilhas</span>
+      <ul class="tight">
+        <li>As componentes \(\omega_1,\omega_2,\omega_3\) são no referencial do corpo. No fixo, a expressão é outra.</li>
+        <li>As equações de Euler só valem nos eixos principais do corpo.</li>
+        <li>Diga a convenção dos ângulos (\(ZXZ\) ou \(ZYZ\)) antes de escrever a matriz.</li>
+      </ul></div>
+  </div>
+
+  <div class="pager"><a href="#c5">← 5 · Espaço de fase</a><a href="#resumo">Resumo →</a></div>
+</section>
+
+<section class="view" id="resumo" hidden>
+
+  <div class="block">
+    <div class="label">Resumo · para segunda à noite e antes da prova</div>
+    <h2>O semestre em uma página</h2>
+    <p>Cada linha é algo que você escreve na prova. Os porquês estão nas abas de cada categoria.</p>
+  </div>
+
+  <div class="block">
+    <div class="card"><h4>1 · Montar L e H</h4>
+      <ol class="tight">
+        <li>\(L=T-V\) (ou \(T-U\)); \(\dd{}{t}\pd{L}{\dot q}-\pd Lq=0\).</li>
+        <li>\(p=\pd{L}{\dot q}\); \(H=p\dot q-L\) em \(q\) e \(p\); \(\dot q=\pd Hp\), \(\dot p=-\pd Hq\).</li>
+        <li>Carga em campo: \(L=\tfrac12mv^2+q\vec A\cdot\vec v-q\phi\), \(H=(\vec p-q\vec A)^2/2m+q\phi\).</li>
+      </ol></div>
+    <div class="card"><h4>2 · Simetria e conservação</h4>
+      <ol class="tight">
+        <li>\(q_k\) ausente: \(p_k\) constante (diga a simetria).</li>
+        <li>\(t\) ausente: \(h=\sum\dot q\,\partial L/\partial\dot q-L=L_2-L_0\) constante; \(h=T+V\) só se \(L_1=0\) e \(T\) quadrática.</li>
+        <li>\(\dd Ft=\PB FH+\pd Ft\). Força central: \(\vec\tau=0\Rightarrow\vec J\) constante \(\Rightarrow\) plano.</li>
+        <li>\(L+dF(q,t)/dt\) dá as mesmas equações (calibre).</li>
+      </ol></div>
+    <div class="card"><h4>3 · Reduzir a 1D</h4>
+      <ol class="tight">
+        <li>Momento constante \(\to\) velocidade cíclica \(\to\) substitua na energia.</li>
+        <li>Central: \(V_{\text{ef}}=V(r)+\dfrac{J^2}{2mr^2}\).</li>
+        <li>Pião: \(V_{\text{ef}}=\dfrac{(p_\phi-p_\psi\cos\theta)^2}{2I_\perp\sin^2\theta}+Mgb\cos\theta\).</li>
+      </ol></div>
+    <div class="card"><h4>4 · Equilíbrio e estabilidade</h4>
+      <ol class="tight">
+        <li>\(V'(x_0)=0\); \(V''&gt;0\) estável; \(\omega^2=V''/m\).</li>
+        <li>\(\det(K-\omega^2M)=0\); uma linha dá o modo; \(a^{(1)\mathsf T}Ma^{(2)}=0\).</li>
+        <li>Linearizar: \(\ddot\varepsilon=\lambda\varepsilon\); \(\lambda&lt;0\) oscila, \(\lambda&gt;0\) cresce.</li>
+        <li>Pião: precessão regular \(I_\perp\cos\theta_0\Omega^2-p_\psi\Omega+Mgb=0\); lenta \(\approx Mgb/p_\psi\).</li>
+        <li>Corpo livre: eixos de maior e menor \(I\) estáveis; intermediário instável.</li>
+      </ol></div>
+    <div class="card"><h4>5 · Espaço de fase</h4>
+      <ol class="tight">
+        <li>Canônica \(\Leftrightarrow\PB QP=1\) (área preservada).</li>
+        <li>Ache variáveis com \(Q\) cíclica: \(P\) constante, \(Q\) linear em \(t\). Oscilador: \(K=\omega I\).</li>
+        <li>H–J: \(S=W-Et\), \(\partial S/\partial E=\beta\).</li>
+      </ol></div>
+    <div class="card"><h4>R · Rotações</h4>
+      <ol class="tight">
+        <li>\(\omega_1=\dot\phi\sin\theta\sin\psi+\dot\theta\cos\psi\), \(\omega_2=\dot\phi\sin\theta\cos\psi-\dot\theta\sin\psi\), \(\omega_3=\dot\phi\cos\theta+\dot\psi\).</li>
+        <li>\(I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1\), e permutações.</li>
+      </ol></div>
+    <div class="note"><span class="h">Se travar na prova</span>
+      <ul class="tight">
+        <li>Escreva \(T\), \(V\), \(L\) e as equações: o item (a) de quase toda questão é a categoria 1.</li>
+        <li>Diga o que se conserva e por quê.</li>
+        <li>Pediram "estabilidade" ou "frequência"? É a categoria 4: segunda derivada no equilíbrio.</li>
+        <li>Não deixe item em branco: cada item vale um ponto.</li>
+      </ul></div>
+  </div>
+
+  <div class="pager"><a href="#rot">← R · Rotações</a><a href="#inicio">Início →</a></div>
+</section>
+
+
+<section class="view" id="pending" hidden>
+  <div class="block">
+    <div class="label">Em preparação</div>
+    <h2>Esta parte ainda está sendo escrita</h2>
+    <p>Continue pelo <a href="#inicio">Início</a>.</p>
+  </div>
+</section>
+
+</div></main>
+
+<script>
+(function(){
+  var order=['inicio','c1','c2','c3','c4','c5','rot','resumo'];
+  var pendingSec=null, queue=[];
+  function flush(){
+    if(!(window.MathJax&&MathJax.typesetPromise&&MathJax.startup&&MathJax.startup.promise))return;
+    var els=queue.splice(0);
+    if(!els.length)return;
+    MathJax.startup.promise.then(function(){return MathJax.typesetPromise(els);}).then(function(){els.forEach(fixWide);}).catch(function(e){console.warn(e);});
+  }
+  function fixWide(root){
+    if(!root||!root.querySelectorAll)return;
+    root.querySelectorAll('mjx-container:not([display="true"])').forEach(function(c){
+      if(c.closest('.steps .w'))return;
+      var box=c.closest('p,li,td,th,figcaption,h4,label,summary,.y,.w,.result,div');
+      var avail=box?box.clientWidth:0;
+      if(!avail)return;
+      c.classList.remove('mjx-wide');
+      if(c.getBoundingClientRect().width>avail-2)c.classList.add('mjx-wide');
+    });
+  }
+  document.addEventListener('toggle',function(e){if(e.target.open)fixWide(e.target);},true);
+  var rz=null;
+  window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var v=document.getElementById(current());fixWide(v);},200);});
+  window.__mjxReady=flush;
+  function typeset(el){if(el.getAttribute('data-ts'))return;el.setAttribute('data-ts','1');queue.push(el);flush();}
+  function current(){return view||'inicio';}
+
+  /* Where the reader is: survives reloads and republishes (per-viewer, this browser only). */
+  var KEY='guia-substitutiva-pos', view=null, restoreY=null, st=null;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({view:view,y:Math.round(window.scrollY)}));}catch(e){}}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+
+  /* Switch views directly, without relying on the viewer to handle link navigation. */
+  function go(id,opts){
+    opts=opts||{};
+    if(order.indexOf(id)<0)id='inicio';
+    view=id;
+    var found=false;
+    document.querySelectorAll('section.view').forEach(function(v){
+      if(v.id==='pending')return;
+      var on=v.id===id; v.hidden=!on; if(on){found=true;typeset(v);}
+    });
+    document.getElementById('pending').hidden=found;
+    document.querySelectorAll('.tabs a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    if(location.hash.slice(1)!==id){try{location.hash=id;}catch(e){}}
+    if(opts.sec){var t=document.getElementById(opts.sec);if(t){t.scrollIntoView();save();return;}}
+    if(typeof opts.y==='number'){restoreY=opts.y;window.scrollTo(0,opts.y);}else{restoreY=null;window.scrollTo(0,0);}
+    save();
+  }
+  var _flush=flush;
+  flush=function(){
+    if(!(window.MathJax&&MathJax.typesetPromise&&MathJax.startup&&MathJax.startup.promise))return;
+    var els=queue.splice(0);
+    if(!els.length)return;
+    MathJax.startup.promise.then(function(){return MathJax.typesetPromise(els);}).then(function(){
+      els.forEach(fixWide);
+      if(restoreY!==null){window.scrollTo(0,restoreY);restoreY=null;}
+    }).catch(function(e){console.warn(e);});
+  };
+  window.__mjxReady=function(){flush();};
+
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a)return;
+    var id=a.getAttribute('href').slice(1);
+    if(order.indexOf(id)<0)return;
+    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    go(id,{sec:a.getAttribute('data-sec')});
+  });
+  window.addEventListener('hashchange',function(){
+    var h=location.hash.slice(1);
+    if(order.indexOf(h)>=0&&h!==view)go(h);
+  });
+  window.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(save,250);},{passive:true});
+
+  var started=false;
+  function start(data){
+    started=true;
+    data=data||{};
+    var h=location.hash.slice(1), saved=load();
+    if(order.indexOf(h)>=0){
+      var y=(data.view===h&&typeof data.y==='number')?data.y:((saved&&saved.view===h)?saved.y:undefined);
+      go(h,{y:y});
+    }else if(data.view&&order.indexOf(data.view)>=0){go(data.view,{y:data.y});}
+    else if(saved&&order.indexOf(saved.view)>=0){go(saved.view,{y:saved.y});}
+    else{go('inicio');}
+  }
+  var hot=window.claude&&window.claude.hot;
+  if(hot&&typeof hot.snapshot==='function'){try{hot.snapshot(function(){return {view:view,y:Math.round(window.scrollY)};});}catch(e){}}
+  if(hot&&typeof hot.ready==='function'){
+    try{hot.ready(start);}catch(e){start({});}
+    setTimeout(function(){if(!started)start({});},1500);
+  }else{start((hot&&hot.data)||{});}
+})();
+</script>
+

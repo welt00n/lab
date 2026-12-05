@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lab"
+version = "0.8.0"
+description = "A personal scientific computing lab: physics concepts studied by prediction, simulation and comparison."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "numba>=0.60",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+# 3D rendering and video export for the rigid-body drops
+viz = ["pyvista>=0.43", "imageio-ffmpeg>=0.5"]
+# CUDA toolkit from pip; only needed where no system CUDA toolkit is installed
+gpu = ["nvidia-cuda-runtime-cu12", "nvidia-cuda-nvcc-cu12", "nvidia-cuda-nvrtc-cu12"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["lab*"]
+
+[tool.pytest.ini_options]
+# tests/ checks the engine; each study's check.py checks the physics.
+testpaths = ["tests", "studies"]
+python_files = ["test_*.py", "check.py"]
+# Every study has a check.py; importlib mode lets same-named files coexist.
+addopts = "--import-mode=importlib"
+pythonpath = ["."]

@@ -1,0 +1,22 @@
+# One environment for the laptop and the cluster.
+#
+#   conda env create -f environment.yml
+#   conda activate lab
+#
+# Python is pinned to 3.12 because cluster stacks lag behind the newest
+# release; raise it once every machine you use has the newer version.
+# For the GPU on a machine without a system CUDA toolkit, add the extra:
+#   pip install -e ".[gpu]"
+name: lab
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy>=2.0
+  - matplotlib>=3.9
+  - numba>=0.60
+  - pillow>=10.0
+  - pytest>=8.0
+  - pip
+  - pip:
+      - -e .

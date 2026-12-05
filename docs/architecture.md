@@ -8,8 +8,11 @@ Every classical system — from a pendulum to a planet to an electromagnetic wav
 
 ## Project layout
 
+The engine (`lab/`) serves the studies (`studies/`): see the root README for how a
+study works. This page describes the engine.
+
 ```
-physics/
+lab/
 ├── lab/                       The library
 │   ├── core/                  Foundation layer
 │   │   ├── hamiltonian.py     Hamiltonian class: H(q,p), ∂H/∂q, ∂H/∂p
@@ -19,6 +22,8 @@ physics/
 │   │   ├── dataset.py         Time-indexed trajectory with convenience methods
 │   │   ├── quaternion.py      Quaternion math (rotation, exp map, etc.)
 │   │   └── rigid_body_jit.py  JIT-compiled rigid-body physics (single source of truth)
+│   │
+│   ├── runs.py                Output folders under $LAB_DATA and run provenance
 │   │
 │   ├── systems/               Pre-built Hamiltonians
 │   │   ├── oscillators.py     Harmonic, damped, driven, coupled, Duffing
@@ -59,16 +64,16 @@ physics/
 │       ├── drop_gpu.py        GPU-accelerated drop sweeps (CUDA kernel)
 │       └── coin_toss.py       Legacy: coin toss OOP experiment
 │
-├── tests/                     Unit and integration tests
-├── experiments/               Runnable experiment scripts (legacy redirects)
-│   ├── coin_toss.ipynb        Coin toss interactive notebook
-│   ├── drop_coin.py           Redirects to: python main.py coin
-│   └── drop_cube.py           Redirects to: python main.py cube
-├── results/                   Auto-saved experiment outputs (date-stamped)
+├── tests/                     Unit and integration tests (the engine)
+├── studies/                   One folder per study, grouped by field
+├── courses/                   Course-by-course maps onto the studies
+├── readings/                  Reading list (PDFs stay local, untracked)
+├── results/                   Default $LAB_DATA: run outputs (ignored by git)
 ├── docs/                      Documentation
 ├── main.py                    Experiment launcher (CLI entry point)
 ├── completions.bash           Bash tab-completion
-├── requirements.txt           Dependencies (numpy, matplotlib, numba, CUDA, etc.)
+├── pyproject.toml             Package metadata and dependencies (pip install -e .)
+├── environment.yml            Conda environment for the laptop and the cluster
 └── Makefile                   Build targets (make help for list)
 ```
 
@@ -169,7 +174,10 @@ main.py → CoinDrop.run_live() → dashboard.run_live()
 
 ## Auto-saving results
 
-Every batch and GPU run saves output to a dated folder:
+Every batch and GPU run saves output to a dated folder under `$LAB_DATA` (default
+`results/`, which git ignores; on a cluster, point it at scratch space). Each
+`parameters.json` also carries a `provenance` block from `lab.runs.provenance()`:
+git commit, uncommitted-changes flag, host, device, Python and NumPy versions.
 
 ```
 results/

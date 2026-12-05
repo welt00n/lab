@@ -6,6 +6,54 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## [0.8.0] — 2026-12-05
+
+The lab is reorganized around **studies**: each one asks a physics question, predicts
+the answer on paper, simulates it, and checks the simulation against the prediction.
+
+### Added
+- **`studies/`**, grouped by field, with a template (`studies/TEMPLATE.md`). Each study
+  has a README (question, prediction, simulation, comparison, lesson), `run.py` for its
+  figures and `check.py` for the comparison as pytest tests.
+- **`studies/mechanics/04-normal-modes`**: two masses and three springs. Frequencies,
+  mode shapes, energy per mode and single-mode excitation, all checked against theory.
+- **Checks** for the existing studies: the coin's deterministic regime, and the linear
+  growth of a random walk's variance for three step distributions.
+- **`courses/mecanica-1-2026/`**: the course mapped onto studies, by method, and its
+  study guides (standalone HTML, in Portuguese) in `guides/`.
+- **`lab/runs.py`**: run folders under `$LAB_DATA` (default `results/`) and a
+  `provenance()` record (git commit, dirty flag, host, device, versions). `main.py`
+  writes it into every `parameters.json`.
+- **`pyproject.toml`** (editable install; extras `viz`, `gpu`, `dev`) and
+  **`environment.yml`** (one conda environment for the laptop and the cluster).
+- **Root `README.md`** and `readings/README.md` (the reading list).
+- Make targets: `check` (engine and studies), `check-studies`, `study S=...`,
+  `install-viz`, `install-gpu`.
+
+### Fixed
+- **Floor contact on a face or an edge.** The contact point is now the centroid of every
+  sample point tied for lowest (within `CONTACT_TOL` = 1e-9 m), in all three
+  implementations (objects, JIT, CUDA). Before, floating-point noise picked one rim
+  point, the impulse acted off-centre, and a coin dropped flat and tails-up flipped
+  to heads.
+- `test_coin_flat_lowest_is_face` used the old coin thickness.
+
+### Changed
+- `experiments/` became `studies/`: the coin notebook is in
+  `studies/mechanics/chaos-coin-toss/`, the Brownian-motion work in
+  `studies/statmech/brownian-motion/` (notebook outputs cleared: 50 MB to 16 KB).
+- `results/` and `readings/*.pdf` are no longer tracked (local copies kept).
+- The Makefile no longer hardcodes Python 3.12 site-packages paths.
+- The output-folder tests use `LAB_DATA` instead of changing directory.
+- Pytest runs in importlib mode, so every study can have its own `check.py`.
+
+### Removed
+- `requirements.txt` (replaced by `pyproject.toml`).
+- `experiments/drop_coin.py` and `experiments/drop_cube.py` (deprecated redirects to
+  `main.py`).
+
+---
+
 ## [0.7.0] — 2026-03-02
 
 ### Added

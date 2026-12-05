@@ -1,0 +1,311 @@
+<title>Lista 04 Resolução</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+/* Layout: single reading column like a clean problem-set write-up; summary table first, then one section per exercise */
+:root{
+  --bg:#f7f8fb; --surface:#ffffff; --fg:#141b27; --muted:#5a6577; --line:#dce1ea;
+  --accent:#2f63c9; --result:#e9f0fd; --resultline:#2f63c9; --phys:#2f8f62; --physbg:#eaf6ef;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141c; --surface:#161c27; --fg:#e6eaf2; --muted:#98a3b6; --line:#2a3242;
+  --accent:#7aa2ff; --result:#1a2640; --resultline:#7aa2ff; --phys:#5fcf98; --physbg:#14271f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141c; --surface:#161c27; --fg:#e6eaf2; --muted:#98a3b6; --line:#2a3242;
+  --accent:#7aa2ff; --result:#1a2640; --resultline:#7aa2ff; --phys:#5fcf98; --physbg:#14271f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.65;font-size:15px}
+.wrap{max-width:820px;margin:0 auto;padding-block:32px 72px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:2rem;line-height:1.15}
+h2{font-size:1.35rem}
+h3{font-size:1rem;color:var(--accent);font-family:var(--mono);font-weight:500}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:10px}
+.muted{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-family:var(--mono);font-size:.8rem;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--surface)}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
+section{display:flex;flex-direction:column;gap:16px}
+.part{font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:24px}
+.item{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.stmt{font-size:.9rem;color:var(--muted)}
+.result{background:var(--result);border-left:3px solid var(--resultline);padding:10px 14px;border-radius:4px;min-width:0}
+.phys{background:var(--physbg);border-left:3px solid var(--phys);padding:10px 14px;border-radius:4px;font-size:.92rem}
+.phys b{color:var(--phys)}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.4em 0 !important}
+.table-box{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:none}
+td:first-child{font-family:var(--mono);white-space:nowrap}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.links .item{font-size:.92rem}
+@media (max-width:720px){.links{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Mecânica I 2026 · Lista 04</div>
+  <h1>Resolução da Lista 04</h1>
+  <p class="muted">Transformações canônicas e equação de Hamilton–Jacobi. Um grau de liberdade, coordenada \(q\), momento \(p\), parêntese de Poisson
+  \(\{f,g\}=\dfrac{\partial f}{\partial q}\dfrac{\partial g}{\partial p}-\dfrac{\partial f}{\partial p}\dfrac{\partial g}{\partial q}\).</p>
+  <nav aria-label="Exercícios">
+    <a href="#resumo">Resumo</a><a href="#ex1">Ex 1</a><a href="#ex2">Ex 2</a><a href="#ex3">Ex 3</a><a href="#ex4">Ex 4</a><a href="#ex5">Ex 5</a><a href="#ex6">Ex 6</a><a href="#conexoes">Conexões</a>
+  </nav>
+</header>
+
+<section id="resumo">
+  <h2>Resumo dos resultados</h2>
+  <div class="table-box"><table>
+    <thead><tr><th>Ex</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>1a</td><td>\(\{Q,P\}=1\): canônica</td></tr>
+      <tr><td>1b</td><td>\(\{Q,P\}=\lambda\mu\): canônica se e só se \(\lambda\mu=1\)</td></tr>
+      <tr><td>1c</td><td>\(\{Q,P\}=1\): canônica para quaisquer \(a,b\)</td></tr>
+      <tr><td>1d</td><td>\(\{Q,P\}=1\): canônica</td></tr>
+      <tr><td>1e</td><td>\(F_1=qQ\Rightarrow Q=p,\ P=-q\)</td></tr>
+      <tr><td>2</td><td>\(K=\omega P\), \(Q=\omega t+\varphi\), \(P=E/\omega\) (variável de ação)</td></tr>
+      <tr><td>3</td><td>\(P=p,\ Q=q-pt/m,\ K=0\); \(q(t)=q_0+p_0t/m\)</td></tr>
+      <tr><td>4</td><td>\(S=\sqrt{2mE}\,q-Et\); \(q(t)=\sqrt{2E/m}\,(t+\beta)\)</td></tr>
+      <tr><td>5</td><td>\(q(t)=\dfrac{E}{mg}-\dfrac g2(t+\beta)^2\), com \(\beta=-v_0/g\)</td></tr>
+      <tr><td>6</td><td>\(q(t)=\sqrt{2E/m\omega^2}\,\sin\omega(t+\beta)\), \(p(t)=\sqrt{2mE}\cos\omega(t+\beta)\)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<div class="part">Parte I: Transformações canônicas</div>
+
+<section id="ex1">
+  <h2>Exercício 1. Testando transformações simples</h2>
+  <p>Para cada item calculamos as quatro derivadas parciais e
+  \[\{Q,P\}=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}.\]
+  Em 1D, \(\{Q,P\}\) é o determinante jacobiano de \((q,p)\to(Q,P)\). Ser canônica significa preservar a área no espaço de fase.</p>
+
+  <div class="item">
+    <h3>(a) \(Q=p,\ P=-q\)</h3>
+    \[\frac{\partial Q}{\partial q}=0,\quad \frac{\partial Q}{\partial p}=1,\quad \frac{\partial P}{\partial q}=-1,\quad \frac{\partial P}{\partial p}=0\]
+    \[\{Q,P\}=0\cdot 0-1\cdot(-1)=1\]
+    <div class="result">Canônica.</div>
+    <div class="phys"><b>Interpretação.</b> É uma rotação de \(-90^\circ\) no plano \((q,p)\). No formalismo hamiltoniano, "coordenada" e "momento" são apenas rótulos e podem ser trocados (com o sinal certo).</div>
+  </div>
+
+  <div class="item">
+    <h3>(b) \(Q=\lambda q,\ P=\mu p\)</h3>
+    \[\frac{\partial Q}{\partial q}=\lambda,\quad \frac{\partial Q}{\partial p}=0,\quad \frac{\partial P}{\partial q}=0,\quad \frac{\partial P}{\partial p}=\mu
+    \qquad\Rightarrow\qquad \{Q,P\}=\lambda\mu\]
+    <div class="result">Canônica se e somente se \(\lambda\mu=1\), ou seja, \(\mu=1/\lambda\).</div>
+    <div class="phys"><b>Interpretação.</b> Estica \(q\) por \(\lambda\) e comprime \(p\) pelo mesmo fator: a área se conserva. Se \(\lambda\mu\neq1\), as equações de Hamilton ainda valem com \(K=\lambda\mu H\) (transformação de escala), mas pelo critério da lista, \(\{Q,P\}=1\), ela não é canônica.</div>
+  </div>
+
+  <div class="item">
+    <h3>(c) \(Q=q+a,\ P=p+b\)</h3>
+    \[\frac{\partial Q}{\partial q}=1,\quad \frac{\partial Q}{\partial p}=0,\quad \frac{\partial P}{\partial q}=0,\quad \frac{\partial P}{\partial p}=1
+    \qquad\Rightarrow\qquad \{Q,P\}=1\]
+    <div class="result">Canônica para quaisquer constantes \(a,b\).</div>
+    <div class="phys"><b>Interpretação.</b> Translação rígida do espaço de fase: não deforma nada.</div>
+  </div>
+
+  <div class="item">
+    <h3>(d) \(Q=q^2,\ P=\dfrac{p}{2q}\), \(q&gt;0\)</h3>
+    \[\frac{\partial Q}{\partial q}=2q,\quad \frac{\partial Q}{\partial p}=0,\quad \frac{\partial P}{\partial q}=-\frac{p}{2q^2},\quad \frac{\partial P}{\partial p}=\frac{1}{2q}\]
+    \[\{Q,P\}=2q\cdot\frac{1}{2q}-0\cdot\left(-\frac{p}{2q^2}\right)=1\]
+    <div class="result">Canônica.</div>
+    <div class="phys"><b>Interpretação.</b> É uma transformação de ponto \(Q=f(q)\) estendida ao espaço de fase com \(P=p/f'(q)\). Aqui \(f'(q)=2q\). O termo \(\partial P/\partial q\neq0\) não contribui porque vem multiplicado por \(\partial Q/\partial p=0\).</div>
+  </div>
+
+  <div class="item">
+    <h3>(e) Função geratriz \(F_1(q,Q)=qQ\)</h3>
+    \[p=\frac{\partial F_1}{\partial q}=Q,\qquad P=-\frac{\partial F_1}{\partial Q}=-q\]
+    <div class="result">\(Q=p,\ P=-q\): é exatamente a transformação do item (a).</div>
+  </div>
+</section>
+
+<section id="ex2">
+  <h2>Exercício 2. Oscilador harmônico em novas variáveis</h2>
+  <p class="stmt">\(H=\dfrac{p^2}{2m}+\dfrac12 m\omega^2q^2\), com \(q=\sqrt{\dfrac{2P}{m\omega}}\sin Q,\quad p=\sqrt{2m\omega P}\cos Q.\)</p>
+
+  <div class="item">
+    <h3>(a) Canonicidade</h3>
+    <p>A transformação é dada como \(q(Q,P)\), \(p(Q,P)\), então calculamos \(\{q,p\}\) nas variáveis \((Q,P)\). O jacobiano da transformação inversa é o inverso do jacobiano, logo \(\{q,p\}_{Q,P}=1 \iff \{Q,P\}_{q,p}=1\).</p>
+    \[\frac{\partial q}{\partial Q}=\sqrt{\frac{2P}{m\omega}}\cos Q,\qquad \frac{\partial q}{\partial P}=\frac{\sin Q}{\sqrt{2m\omega P}}\]
+    \[\frac{\partial p}{\partial Q}=-\sqrt{2m\omega P}\,\sin Q,\qquad \frac{\partial p}{\partial P}=\sqrt{\frac{m\omega}{2P}}\cos Q\]
+    \[\{q,p\}_{Q,P}=\frac{\partial q}{\partial Q}\frac{\partial p}{\partial P}-\frac{\partial q}{\partial P}\frac{\partial p}{\partial Q}
+    =\cos^2Q+\sin^2Q=1\]
+    <div class="result">A transformação é canônica.</div>
+  </div>
+
+  <div class="item">
+    <h3>(b) Nova hamiltoniana</h3>
+    <p>A transformação não depende de \(t\), então \(K(Q,P)=H\big(q(Q,P),p(Q,P)\big)\):</p>
+    \[\frac{p^2}{2m}=\frac{2m\omega P\cos^2Q}{2m}=\omega P\cos^2Q,\qquad \frac12m\omega^2q^2=\frac12m\omega^2\,\frac{2P}{m\omega}\sin^2Q=\omega P\sin^2Q\]
+    <div class="result">\(K(Q,P)=\omega P\). \(Q\) não aparece em \(K\): é cíclica, logo \(P\) se conserva.</div>
+  </div>
+
+  <div class="item">
+    <h3>(c) Equações de Hamilton</h3>
+    \[\dot Q=\frac{\partial K}{\partial P}=\omega,\qquad \dot P=-\frac{\partial K}{\partial Q}=0\]
+    <div class="result">\(Q(t)=\omega t+\varphi,\qquad P(t)=P_0\ \) (constantes \(\varphi, P_0\)).</div>
+  </div>
+
+  <div class="item">
+    <h3>(d) Volta às variáveis originais</h3>
+    <p>A energia é \(E=K=\omega P_0\), logo \(P_0=E/\omega\). Substituindo:</p>
+    \[q(t)=\sqrt{\frac{2E}{m\omega^2}}\,\sin(\omega t+\varphi),\qquad p(t)=\sqrt{2mE}\,\cos(\omega t+\varphi)\]
+    <p>Verificação: \(m\dot q=m\omega\sqrt{2E/m\omega^2}\cos(\omega t+\varphi)=\sqrt{2mE}\cos(\omega t+\varphi)=p\). ✓</p>
+    <div class="phys"><b>Significado de \(P\).</b> \(P=E/\omega\) é a <b>variável de ação</b>. A órbita no plano \((q,p)\) é uma elipse de semieixos \(\sqrt{2E/m\omega^2}\) e \(\sqrt{2mE}\), com área \(\pi\cdot 2E/\omega\). Então
+    \(P=\dfrac{1}{2\pi}\displaystyle\oint p\,dq\): a área da órbita dividida por \(2\pi\). Em termos da amplitude \(A\), \(P=\tfrac12 m\omega A^2\). \(Q\) é a fase (ângulo) do movimento.</div>
+  </div>
+</section>
+
+<section id="ex3">
+  <h2>Exercício 3. Função geratriz dependente do tempo</h2>
+  <p class="stmt">\(H=p^2/2m\), \(F_2(q,P,t)=qP-\dfrac{P^2}{2m}t\).</p>
+
+  <div class="item">
+    <h3>(a) Transformação</h3>
+    \[p=\frac{\partial F_2}{\partial q}=P,\qquad Q=\frac{\partial F_2}{\partial P}=q-\frac{P}{m}t\]
+    <div class="result">\(P=p,\qquad Q=q-\dfrac{p}{m}t\)</div>
+  </div>
+
+  <div class="item">
+    <h3>(b) Nova hamiltoniana</h3>
+    \[K=H+\frac{\partial F_2}{\partial t}=\frac{p^2}{2m}-\frac{P^2}{2m}=0\quad(\text{pois }P=p)\]
+    <div class="result">\(K=0\)</div>
+  </div>
+
+  <div class="item">
+    <h3>(c) Constantes de movimento</h3>
+    \[\dot Q=\frac{\partial K}{\partial P}=0,\qquad \dot P=-\frac{\partial K}{\partial Q}=0\]
+    <p>Verificação direta: \(\dot Q=\dot q-\dfrac{p}{m}-\dfrac{\dot p}{m}t=\dfrac pm-\dfrac pm-0=0\). ✓</p>
+    <div class="phys"><b>Interpretação.</b> \(P=p=p_0\) é o momento (constante para a partícula livre). \(Q=q-pt/m\) vale \(q(0)\) em \(t=0\): \(Q=q_0\) é a <b>posição inicial</b>. As novas variáveis são as condições iniciais.</div>
+  </div>
+
+  <div class="item">
+    <h3>(d) Movimento</h3>
+    <div class="result">\(q(t)=Q+\dfrac{P}{m}t=q_0+\dfrac{p_0}{m}t\)</div>
+  </div>
+</section>
+
+<div class="part">Parte II: Equação de Hamilton–Jacobi</div>
+<section>
+  <p>Receita para \(H\) independente do tempo: (1) escreva \(H(q,\partial S/\partial q)+\partial S/\partial t=0\); (2) use \(S=W(q,E)-Et\), o que dá \(H(q,W')=E\); (3) resolva para \(W\); (4) imponha \(\partial S/\partial E=\beta\) e isole \(q(t)\); (5) \(p=\partial S/\partial q\).</p>
+</section>
+
+<section id="ex4">
+  <h2>Exercício 4. Partícula livre</h2>
+
+  <div class="item">
+    <h3>(a) Equações</h3>
+    \[\frac{1}{2m}\left(\frac{\partial S}{\partial q}\right)^2+\frac{\partial S}{\partial t}=0
+    \qquad\xrightarrow{\;S=W-Et\;}\qquad \frac{1}{2m}\left(\frac{dW}{dq}\right)^2=E\]
+  </div>
+
+  <div class="item">
+    <h3>(b) \(W\) e \(S\)</h3>
+    \[\frac{dW}{dq}=\sqrt{2mE}\quad(\text{sinal }+\text{: movimento para }q\text{ crescente})\]
+    <div class="result">\(W(q,E)=\sqrt{2mE}\,q,\qquad S(q,E,t)=\sqrt{2mE}\,q-Et\)</div>
+  </div>
+
+  <div class="item">
+    <h3>(c) Movimento</h3>
+    \[\frac{\partial S}{\partial E}=\sqrt{\frac{m}{2E}}\,q-t=\beta\qquad\Rightarrow\qquad q(t)=\sqrt{\frac{2E}{m}}\,(t+\beta)\]
+    <p>Comparando com \(q=q_0+v_0t\):</p>
+    <div class="result">\(v_0=\sqrt{2E/m}\ \Rightarrow\ E=\tfrac12 mv_0^2=\dfrac{p_0^2}{2m}\); \(q_0=v_0\beta\ \Rightarrow\ \beta=\dfrac{q_0}{v_0}\)</div>
+    <div class="phys"><b>Interpretação.</b> \(E\) é a energia. \(-\beta\) é o instante em que a partícula passa por \(q=0\).</div>
+  </div>
+
+  <div class="item">
+    <h3>(d) Momento</h3>
+    \[p=\frac{\partial S}{\partial q}=\sqrt{2mE}=mv_0\]
+    <div class="result">\(p\) é constante. ✓</div>
+  </div>
+</section>
+
+<section id="ex5">
+  <h2>Exercício 5. Campo gravitacional uniforme</h2>
+  <p class="stmt">\(H=\dfrac{p^2}{2m}+mgq\), \(q\) = altura.</p>
+
+  <div class="item">
+    <h3>(a) Equação de HJ e separação</h3>
+    \[\frac{1}{2m}\left(\frac{\partial S}{\partial q}\right)^2+mgq+\frac{\partial S}{\partial t}=0
+    \qquad\xrightarrow{\;S=W-Et\;}\qquad \frac{1}{2m}\left(\frac{dW}{dq}\right)^2+mgq=E\]
+    \[\frac{dW}{dq}=\pm\sqrt{2m(E-mgq)}\]
+  </div>
+
+  <div class="item">
+    <h3>(b) Verificação de \(W\)</h3>
+    <p>Com \(W=-\dfrac{2\sqrt{2m}}{3mg}(E-mgq)^{3/2}\), pela regra da cadeia:</p>
+    \[\frac{dW}{dq}=-\frac{2\sqrt{2m}}{3mg}\cdot\frac32(E-mgq)^{1/2}\cdot(-mg)=\sqrt{2m}\,(E-mgq)^{1/2}\]
+    \[\frac{1}{2m}\left(\frac{dW}{dq}\right)^2=E-mgq\quad\Rightarrow\quad \frac{1}{2m}W'^2+mgq=E\ \checkmark\]
+    <p>Por integração direta, com \(u=E-mgq\) e \(du=-mg\,dq\):
+    \(\displaystyle W=\int\sqrt{2m u}\,dq=-\frac{\sqrt{2m}}{mg}\int u^{1/2}du=-\frac{2\sqrt{2m}}{3mg}u^{3/2}\). Este é o ramo \(+\), \(p&gt;0\) (subindo).</p>
+  </div>
+
+  <div class="item">
+    <h3>(c) Movimento</h3>
+    \[\frac{\partial S}{\partial E}=\frac{\partial W}{\partial E}-t=-\frac{2\sqrt{2m}}{3mg}\cdot\frac32(E-mgq)^{1/2}-t=-\frac{\sqrt{2m}}{mg}\sqrt{E-mgq}-t=\beta\]
+    \[\sqrt{E-mgq}=-\frac{mg}{\sqrt{2m}}\,(t+\beta)\quad\Rightarrow\quad E-mgq=\frac{mg^2}{2}(t+\beta)^2\]
+    <div class="result">\(q(t)=\dfrac{E}{mg}-\dfrac g2\,(t+\beta)^2\)</div>
+    <p>Sobre o sinal: o ramo \(+\) exige \(t+\beta\le0\) (antes do ponto mais alto). O ramo \(-\) dá a mesma fórmula com \(t+\beta\ge0\). Depois de elevar ao quadrado, a expressão vale para todo \(t\).</p>
+    <p>Expandindo:</p>
+    \[q(t)=\underbrace{\frac{E}{mg}-\frac{g\beta^2}{2}}_{q_0}\;\underbrace{-\,g\beta}_{v_0}\;t-\frac12gt^2\]
+    <div class="result">Coincide com \(q_0+v_0t-\tfrac12gt^2\), com \(\beta=-\dfrac{v_0}{g}\) e \(E=mgq_0+\tfrac12mv_0^2\).</div>
+    <div class="phys"><b>Interpretação.</b> \(E/mg\) é a altura máxima. \(-\beta=v_0/g\) é o instante em que ela é atingida. Também \(p=\partial S/\partial q=-mg(t+\beta)=mv_0-mgt\). ✓</div>
+  </div>
+</section>
+
+<section id="ex6">
+  <h2>Exercício 6. Oscilador harmônico</h2>
+  <p class="stmt">\(H=\dfrac{p^2}{2m}+\dfrac12m\omega^2q^2\).</p>
+
+  <div class="item">
+    <h3>(a) Equação de HJ e \(W\)</h3>
+    \[\frac{1}{2m}\left(\frac{\partial S}{\partial q}\right)^2+\frac12m\omega^2q^2+\frac{\partial S}{\partial t}=0
+    \qquad\xrightarrow{\;S=W-Et\;}\qquad \frac{1}{2m}W'^2+\frac12m\omega^2q^2=E\]
+    \[W'^2=2mE-m^2\omega^2q^2\quad\Rightarrow\quad W(q,E)=\int\sqrt{2mE-m^2\omega^2q^2}\,dq\ \checkmark\]
+  </div>
+
+  <div class="item">
+    <h3>(b) \(\partial S/\partial E\) como integral</h3>
+    <p>Derivamos dentro da integral, sem calcular \(W\):</p>
+    \[\frac{\partial S}{\partial E}=\int\frac{\partial}{\partial E}\sqrt{2mE-m^2\omega^2q^2}\,dq-t=\int\frac{m\,dq}{\sqrt{2mE-m^2\omega^2q^2}}-t\]
+    <p>Fatorando \(m\omega\) da raiz, com \(a^2=\dfrac{2E}{m\omega^2}\):</p>
+    \[\int\frac{m\,dq}{m\omega\sqrt{a^2-q^2}}=\frac1\omega\arcsin\frac qa\]
+    <div class="result">\(\dfrac{\partial S}{\partial E}=\dfrac1\omega\arcsin\!\left(q\sqrt{\dfrac{m\omega^2}{2E}}\right)-t\)</div>
+  </div>
+
+  <div class="item">
+    <h3>(c) Movimento</h3>
+    \[\frac1\omega\arcsin\frac qa-t=\beta\quad\Rightarrow\quad \arcsin\frac qa=\omega(t+\beta)\]
+    <div class="result">\(q(t)=\sqrt{\dfrac{2E}{m\omega^2}}\,\sin\big(\omega(t+\beta)\big)\)</div>
+  </div>
+
+  <div class="item">
+    <h3>(d) Momento e conservação da energia</h3>
+    \[p=\frac{\partial S}{\partial q}=W'=\sqrt{2mE-m^2\omega^2q^2}=\sqrt{2mE\big(1-\sin^2\omega(t+\beta)\big)}\]
+    <div class="result">\(p(t)=\sqrt{2mE}\,\cos\big(\omega(t+\beta)\big)\)</div>
+    <p>O sinal da raiz troca nos pontos de retorno. A escolha \(\cos\) é a consistente com \(p=m\dot q=m\omega a\cos\omega(t+\beta)=\sqrt{2mE}\cos\omega(t+\beta)\).</p>
+    \[H\big(q(t),p(t)\big)=\frac{2mE\cos^2}{2m}+\frac12m\omega^2\cdot\frac{2E}{m\omega^2}\sin^2=E(\cos^2+\sin^2)=E\ \checkmark\]
+  </div>
+</section>
+
+<section id="conexoes">
+  <h2>Conexões entre os exercícios</h2>
+  <div class="links">
+    <div class="item"><h3>Ex 3 = Ex 4</h3><p>Com \(P=\sqrt{2mE}\), a geratriz do Ex 3 vira \(qP-\dfrac{P^2}{2m}t=\sqrt{2mE}\,q-Et=S\). A \(F_2\) que dá \(K=0\) <b>é</b> a solução de Hamilton–Jacobi.</p></div>
+    <div class="item"><h3>Ex 2 ↔ Ex 6</h3><p>Mesmo movimento por dois caminhos: \(E=\omega P\) e \(\varphi=\omega\beta\). O Ex 2 leva a \(K=\omega P\) (\(Q\) cíclica), e o Ex 6 leva a \(K=0\).</p></div>
+    <div class="item"><h3>A ideia de HJ</h3><p>HJ é a busca de uma transformação canônica \(F_2=S\) com \(K=0\). Então todas as novas variáveis \((E,\beta)\) são constantes, e o movimento sai de \(\partial S/\partial E=\beta\).</p></div>
+  </div>
+</section>
+</div>

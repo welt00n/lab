@@ -7,8 +7,6 @@ and the NVIDIA library setup helper.
 
 import os
 import re
-import shutil
-import tempfile
 from unittest.mock import patch
 
 import pytest
@@ -47,49 +45,27 @@ class TestLoadExperiment:
 # ===================================================================
 
 class TestMakeOutputDir:
-    def test_creates_directory(self):
-        old_cwd = os.getcwd()
-        with tempfile.TemporaryDirectory() as tmp:
-            try:
-                os.chdir(tmp)
-                result = _make_output_dir("coin", "batch")
-                assert result.exists()
-                assert result.is_dir()
-            finally:
-                os.chdir(old_cwd)
+    """Runs write under $LAB_DATA (here a temporary folder)."""
+
+    @pytest.fixture(autouse=True)
+    def data_dir(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("LAB_DATA", str(tmp_path))
+        return tmp_path
+
+    def test_creates_directory(self, data_dir):
+        result = _make_output_dir("coin", "batch")
+        assert result.is_dir()
+        assert result.parent == data_dir
 
     def test_name_contains_shape(self):
-        old_cwd = os.getcwd()
-        with tempfile.TemporaryDirectory() as tmp:
-            try:
-                os.chdir(tmp)
-                result = _make_output_dir("coin", "batch")
-                assert "coin" in result.name
-            finally:
-                os.chdir(old_cwd)
-                shutil.rmtree(os.path.join(tmp, "results"), ignore_errors=True)
+        assert "coin" in _make_output_dir("coin", "batch").name
 
     def test_name_contains_mode(self):
-        old_cwd = os.getcwd()
-        with tempfile.TemporaryDirectory() as tmp:
-            try:
-                os.chdir(tmp)
-                result = _make_output_dir("cube", "gpu")
-                assert "gpu" in result.name
-            finally:
-                os.chdir(old_cwd)
-                shutil.rmtree(os.path.join(tmp, "results"), ignore_errors=True)
+        assert "gpu" in _make_output_dir("cube", "gpu").name
 
     def test_name_contains_date_stamp(self):
-        old_cwd = os.getcwd()
-        with tempfile.TemporaryDirectory() as tmp:
-            try:
-                os.chdir(tmp)
-                result = _make_output_dir("coin", "batch")
-                assert re.search(r"\d{4}-\d{2}-\d{2}", result.name)
-            finally:
-                os.chdir(old_cwd)
-                shutil.rmtree(os.path.join(tmp, "results"), ignore_errors=True)
+        result = _make_output_dir("coin", "batch")
+        assert re.search(r"\d{4}-\d{2}-\d{2}", result.name)
 
 
 # ===================================================================
