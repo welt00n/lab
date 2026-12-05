@@ -46,6 +46,10 @@ CUBE_HALF_SIDE = 0.008           # m  (16 mm side)
 CUBE_MASS = 0.008                # kg (8 g)
 
 # Rod (legacy, not exposed in experiments)
+# Points this close (m) to the lowest one share the floor contact; the
+# contact is their centroid, so a flat face pushes through its centre.
+CONTACT_TOL = 1e-9
+
 ROD_HALF_LEN = 0.5
 ROD_RAD = 0.02
 ROD_MASS = 1.0
@@ -126,55 +130,72 @@ def dot(ax, ay, az, bx, by, bz):
 # ================================================================
 
 @njit(cache=True)
+def _coin_point(k, sign):
+    """Body-frame coin point k: 0 is the face centre, 1..8 the rim."""
+    if k == 0:
+        return 0.0, sign * COIN_HALF_THICK, 0.0
+    a = (k - 1) * 0.7853981633974483
+    return (COIN_RADIUS * math.cos(a), sign * COIN_HALF_THICK,
+            COIN_RADIUS * math.sin(a))
+
+
+@njit(cache=True)
+def _box_point(k, hx, hy, hz):
+    """Body-frame corner k (0..7) of a box with half-sizes hx, hy, hz."""
+    sx = 1.0 if k & 1 else -1.0
+    sy = 1.0 if k & 2 else -1.0
+    sz = 1.0 if k & 4 else -1.0
+    return sx * hx, sy * hy, sz * hz
+
+
+@njit(cache=True)
 def _lowest_coin(qw, qx, qy, qz, py):
-    r = COIN_RADIUS
-    ht = COIN_HALF_THICK
-    by_ = 1e30
-    bx_ = bly = blz = 0.0
-    for sign in (-1.0, 1.0):
-        wx, wy, wz = quat_rotate(qw, qx, qy, qz, 0.0, sign * ht, 0.0)
-        wy2 = py + wy
-        if wy2 < by_:
-            by_ = wy2; bx_ = wx; bly = wy; blz = wz
-    for k in range(8):
-        a = k * 0.7853981633974483
-        ca, sa = math.cos(a), math.sin(a)
+    # Pass 1: the lowest y.  Pass 2: centroid of the points tied with it.
+    lo = 1e30
+    for k in range(9):
         for sign in (-1.0, 1.0):
-            wx, wy, wz = quat_rotate(qw, qx, qy, qz, r*ca, sign*ht, r*sa)
-            wy2 = py + wy
-            if wy2 < by_:
-                by_ = wy2; bx_ = wx; bly = wy; blz = wz
-    return by_, bx_, bly, blz
+            bx, by, bz = _coin_point(k, sign)
+            wx, wy, wz = quat_rotate(qw, qx, qy, qz, bx, by, bz)
+            if wy < lo:
+                lo = wy
+    sx = sy = sz = 0.0
+    n = 0
+    for k in range(9):
+        for sign in (-1.0, 1.0):
+            bx, by, bz = _coin_point(k, sign)
+            wx, wy, wz = quat_rotate(qw, qx, qy, qz, bx, by, bz)
+            if wy <= lo + CONTACT_TOL:
+                sx += wx; sy += wy; sz += wz; n += 1
+    return py + sy / n, sx / n, sy / n, sz / n
+
+
+@njit(cache=True)
+def _lowest_box(qw, qx, qy, qz, py, hx, hy, hz):
+    lo = 1e30
+    for k in range(8):
+        bx, by, bz = _box_point(k, hx, hy, hz)
+        wx, wy, wz = quat_rotate(qw, qx, qy, qz, bx, by, bz)
+        if wy < lo:
+            lo = wy
+    sx = sy = sz = 0.0
+    n = 0
+    for k in range(8):
+        bx, by, bz = _box_point(k, hx, hy, hz)
+        wx, wy, wz = quat_rotate(qw, qx, qy, qz, bx, by, bz)
+        if wy <= lo + CONTACT_TOL:
+            sx += wx; sy += wy; sz += wz; n += 1
+    return py + sy / n, sx / n, sy / n, sz / n
 
 
 @njit(cache=True)
 def _lowest_cube(qw, qx, qy, qz, py):
     h = CUBE_HALF_SIDE
-    by_ = 1e30
-    bx_ = bly = blz = 0.0
-    for sx in (-1.0, 1.0):
-        for sy in (-1.0, 1.0):
-            for sz in (-1.0, 1.0):
-                wx, wy, wz = quat_rotate(qw, qx, qy, qz, sx*h, sy*h, sz*h)
-                wy2 = py + wy
-                if wy2 < by_:
-                    by_ = wy2; bx_ = wx; bly = wy; blz = wz
-    return by_, bx_, bly, blz
+    return _lowest_box(qw, qx, qy, qz, py, h, h, h)
 
 
 @njit(cache=True)
 def _lowest_rod(qw, qx, qy, qz, py):
-    half, rad = ROD_HALF_LEN, ROD_RAD
-    by_ = 1e30
-    bx_ = bly = blz = 0.0
-    for ex in (-1.0, 1.0):
-        for ey in (-1.0, 1.0):
-            for ez in (-1.0, 1.0):
-                wx, wy, wz = quat_rotate(qw, qx, qy, qz, ex*half, ey*rad, ez*rad)
-                wy2 = py + wy
-                if wy2 < by_:
-                    by_ = wy2; bx_ = wx; bly = wy; blz = wz
-    return by_, bx_, bly, blz
+    return _lowest_box(qw, qx, qy, qz, py, ROD_HALF_LEN, ROD_RAD, ROD_RAD)
 
 
 @njit(cache=True)

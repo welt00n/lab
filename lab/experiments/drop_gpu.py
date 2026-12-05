@@ -27,7 +27,7 @@ from lab.core.rigid_body_jit import (
     COIN_RADIUS, COIN_HALF_THICK, COIN_MASS,
     CUBE_HALF_SIDE, CUBE_MASS,
     ROD_HALF_LEN, ROD_RAD, ROD_MASS,
-    COIN, CUBE, ROD,
+    COIN, CUBE, ROD, CONTACT_TOL,
 )
 
 
@@ -259,6 +259,7 @@ if HAS_CUDA:
     _CUBE_M = CUBE_MASS
     _ROD_HL = ROD_HALF_LEN
     _ROD_R = ROD_RAD
+    _CONTACT_TOL = CONTACT_TOL
     _ROD_M = ROD_MASS
 
     @cuda.jit(device=True)
@@ -303,84 +304,81 @@ if HAS_CUDA:
     # ---------------------------------------------------------------
 
     @cuda.jit(device=True)
+    def coin_point(k, sign):
+        """Body-frame coin point k: 0 is the face centre, 1..8 the rim."""
+        if k == 0:
+            return 0.0, sign * _COIN_HT, 0.0
+        a = (k - 1) * 0.7853981633974483
+        return _COIN_R * math.cos(a), sign * _COIN_HT, _COIN_R * math.sin(a)
+
+    @cuda.jit(device=True)
+    def box_point(k, hx, hy, hz):
+        """Body-frame corner k (0..7) of a box with half-sizes hx, hy, hz."""
+        sx = 1.0 if k & 1 else -1.0
+        sy = 1.0 if k & 2 else -1.0
+        sz = 1.0 if k & 4 else -1.0
+        return sx * hx, sy * hy, sz * hz
+
+    @cuda.jit(device=True)
     def lowest_point_coin(qw, qx, qy, qz, pos_y):
-        """Return (min_world_y, lever_x, lever_y, lever_z)."""
-        r = _COIN_R
-        ht = _COIN_HT
-        best_y = 1e30
-        best_lx = 0.0
-        best_ly = 0.0
-        best_lz = 0.0
+        """Return (contact_world_y, lever_x, lever_y, lever_z).
 
-        # Face centers
-        for sign in (-1.0, 1.0):
-            bx, by, bz = 0.0, sign * ht, 0.0
-            wx, wy, wz = quat_rotate_vector(qw, qx, qy, qz, bx, by, bz)
-            world_y = pos_y + wy
-            if world_y < best_y:
-                best_y = world_y
-                best_lx, best_ly, best_lz = wx, wy, wz
-
-        # Rim points (4 cardinal + 4 diagonal)
-        angles = (0.0, 1.5707963, 3.1415926, 4.7123890,
-                  0.7853982, 2.3561945, 3.9269908, 5.4977871)
-        for a in angles:
-            ca = math.cos(a)
-            sa = math.sin(a)
+        The contact is the centroid of the points tied for lowest (within
+        _CONTACT_TOL), so a flat face pushes through its centre.
+        """
+        lo = 1e30
+        for k in range(9):
             for sign in (-1.0, 1.0):
-                bx = r * ca
-                by = sign * ht
-                bz = r * sa
+                bx, by, bz = coin_point(k, sign)
                 wx, wy, wz = quat_rotate_vector(qw, qx, qy, qz, bx, by, bz)
-                world_y = pos_y + wy
-                if world_y < best_y:
-                    best_y = world_y
-                    best_lx, best_ly, best_lz = wx, wy, wz
+                if wy < lo:
+                    lo = wy
+        sx = 0.0
+        sy = 0.0
+        sz = 0.0
+        n = 0
+        for k in range(9):
+            for sign in (-1.0, 1.0):
+                bx, by, bz = coin_point(k, sign)
+                wx, wy, wz = quat_rotate_vector(qw, qx, qy, qz, bx, by, bz)
+                if wy <= lo + _CONTACT_TOL:
+                    sx += wx
+                    sy += wy
+                    sz += wz
+                    n += 1
+        return pos_y + sy / n, sx / n, sy / n, sz / n
 
-        return best_y, best_lx, best_ly, best_lz
+    @cuda.jit(device=True)
+    def lowest_point_box(qw, qx, qy, qz, pos_y, hx, hy, hz):
+        lo = 1e30
+        for k in range(8):
+            bx, by, bz = box_point(k, hx, hy, hz)
+            wx, wy, wz = quat_rotate_vector(qw, qx, qy, qz, bx, by, bz)
+            if wy < lo:
+                lo = wy
+        sx = 0.0
+        sy = 0.0
+        sz = 0.0
+        n = 0
+        for k in range(8):
+            bx, by, bz = box_point(k, hx, hy, hz)
+            wx, wy, wz = quat_rotate_vector(qw, qx, qy, qz, bx, by, bz)
+            if wy <= lo + _CONTACT_TOL:
+                sx += wx
+                sy += wy
+                sz += wz
+                n += 1
+        return pos_y + sy / n, sx / n, sy / n, sz / n
 
     @cuda.jit(device=True)
     def lowest_point_cube(qw, qx, qy, qz, pos_y):
-        h = _CUBE_HS
-        best_y = 1e30
-        best_lx = 0.0
-        best_ly = 0.0
-        best_lz = 0.0
-        for sx in (-1.0, 1.0):
-            for sy in (-1.0, 1.0):
-                for sz in (-1.0, 1.0):
-                    bx = sx * h
-                    by = sy * h
-                    bz = sz * h
-                    wx, wy, wz = quat_rotate_vector(
-                        qw, qx, qy, qz, bx, by, bz)
-                    world_y = pos_y + wy
-                    if world_y < best_y:
-                        best_y = world_y
-                        best_lx, best_ly, best_lz = wx, wy, wz
-        return best_y, best_lx, best_ly, best_lz
+        return lowest_point_box(qw, qx, qy, qz, pos_y,
+                                _CUBE_HS, _CUBE_HS, _CUBE_HS)
 
     @cuda.jit(device=True)
     def lowest_point_rod(qw, qx, qy, qz, pos_y):
-        half = _ROD_HL
-        rad = _ROD_R
-        best_y = 1e30
-        best_lx = 0.0
-        best_ly = 0.0
-        best_lz = 0.0
-        for ex in (-1.0, 1.0):
-            bx = ex * half
-            for ey in (-1.0, 1.0):
-                for ez in (-1.0, 1.0):
-                    by = ey * rad
-                    bz = ez * rad
-                    wx, wy, wz = quat_rotate_vector(
-                        qw, qx, qy, qz, bx, by, bz)
-                    world_y = pos_y + wy
-                    if world_y < best_y:
-                        best_y = world_y
-                        best_lx, best_ly, best_lz = wx, wy, wz
-        return best_y, best_lx, best_ly, best_lz
+        return lowest_point_box(qw, qx, qy, qz, pos_y,
+                                _ROD_HL, _ROD_R, _ROD_R)
 
     @cuda.jit(device=True)
     def lowest_point(shape_id, qw, qx, qy, qz, pos_y):

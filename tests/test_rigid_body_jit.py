@@ -139,6 +139,13 @@ class TestLowestCoin:
         assert abs(y_low - (py - COIN_RADIUS)) < 1e-4
 
 
+    def test_upside_down_contact_is_centred(self):
+        qw, qx, qy, qz = quat_from_axis_angle(1.0, 0.0, 0.0, PI)
+        y_low, lx, _, lz = _lowest_coin(qw, qx, qy, qz, 1.0)
+        assert abs(y_low - (1.0 - COIN_HALF_THICK)) < 1e-10
+        assert abs(lx) < 1e-12 and abs(lz) < 1e-12
+
+
 class TestLowestCube:
     def test_identity_flat(self):
         py = 1.0
@@ -151,6 +158,12 @@ class TestLowestCube:
         y_low, _, _, _ = _lowest_cube(qw, qx, qy, qz, py)
         y_flat, _, _, _ = _lowest_cube(*IDENTITY, py)
         assert y_low < y_flat
+
+    def test_flat_face_contact_is_centred(self):
+        qw, qx, qy, qz = quat_from_axis_angle(1.0, 0.0, 0.0, PI / 2)
+        _, lx, ly, lz = _lowest_cube(qw, qx, qy, qz, 1.0)
+        assert abs(lx) < 1e-12 and abs(lz) < 1e-12
+        assert abs(ly + CUBE_HALF_SIDE) < 1e-10
 
 
 class TestLowestRod:

@@ -5,6 +5,9 @@ Rigid body and point particle types for 3D simulation.
 import numpy as np
 from lab.core import quaternion as quat
 
+# Points this close (m) to the lowest one share the floor contact.
+CONTACT_TOL = 1e-9
+
 
 class PointParticle:
     """
@@ -87,23 +90,25 @@ class RigidBody:
         ) / 2.0
         return translational + rotational
 
-    def lowest_point(self):
+    def lowest_point(self, tol=CONTACT_TOL):
         """
-        Returns (world_point, lever_arm) of the body point with minimum y.
+        Returns (world_point, lever_arm) of the contact point: the centroid
+        of every body point within *tol* of the minimum y.
+
+        A flat face (or an edge) has several points at the same height.
+        Picking just one of them by floating-point noise would put the floor
+        impulse off-centre and give the body a spurious torque, so a flat
+        coin would flip.  The centroid of the tied points is where the
+        distributed contact force acts.
+
         lever_arm is the vector from CM to that point in the world frame.
         """
-        body_pts = self._body_frame_extremes()
-        best_world = None
-        best_y = np.inf
-        best_lever = None
-        for bp in body_pts:
-            wp = quat.rotate_vector(self.orientation, bp)
-            world = self.position + wp
-            if world[1] < best_y:
-                best_y = world[1]
-                best_world = world
-                best_lever = wp
-        return best_world, best_lever
+        levers = [quat.rotate_vector(self.orientation, bp)
+                  for bp in self._body_frame_extremes()]
+        y_min = min(lv[1] for lv in levers)
+        touching = [lv for lv in levers if lv[1] <= y_min + tol]
+        lever = np.mean(touching, axis=0)
+        return self.position + lever, lever
 
     def _body_frame_extremes(self):
         if self.shape == "rod":

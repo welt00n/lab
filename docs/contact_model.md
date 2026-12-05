@@ -58,6 +58,20 @@ $y$-coordinate is $y_{\text{world}} = y_{\text{CM}} + w_y$.
 Penetration is $\delta = y_{\text{world, min}}$; contact fires when
 $\delta < 0$.
 
+### Ties: faces and edges
+
+A body resting on a face or an edge has several sample points at the same
+height. Picking any single one of them is wrong: the floor impulse would act
+off-centre and give the body a torque it does not have. (This flipped coins
+dropped flat and tails-up, because the tilt by $\pi$ leaves floating-point
+noise in the quaternion that decided which rim point "won".)
+
+The contact point is therefore the **centroid of every sample point within
+`CONTACT_TOL` = $10^{-9}$ m of the minimum**. For a flat face this is the
+face centre; for an edge, the edge midpoint; for a single corner, the corner
+itself. All three implementations compute it in two passes: the minimum,
+then the centroid of the points tied with it.
+
 ### Coin
 
 Cylinder of radius $R$ = `COIN_RADIUS` = 0.01213 m and half-thickness

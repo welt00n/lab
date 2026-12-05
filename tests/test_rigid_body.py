@@ -50,8 +50,23 @@ class TestRigidBody:
         b = RigidBody.coin(mass=1.0, radius=0.1,
                            position=[0, 5, 0], momentum=[0, 0, 0])
         world_pt, lever = b.lowest_point()
-        thickness = 0.02
+        thickness = b.dimensions["thickness"]
         assert world_pt[1] == pytest.approx(5.0 - thickness / 2)
+        # A flat face touches through its centre: no lever arm sideways.
+        assert lever[0] == pytest.approx(0.0, abs=1e-12)
+        assert lever[2] == pytest.approx(0.0, abs=1e-12)
+
+    def test_coin_upside_down_contact_is_centred(self):
+        # Regression: tilting by pi leaves float noise in the quaternion; the
+        # contact used to jump to one rim point and flip the coin.
+        from lab.core import quaternion as quat
+        b = RigidBody.coin(mass=1.0, radius=0.1,
+                           position=[0, 5, 0], momentum=[0, 0, 0],
+                           orientation=quat.from_axis_angle(
+                               np.array([1.0, 0.0, 0.0]), np.pi))
+        _, lever = b.lowest_point()
+        assert lever[0] == pytest.approx(0.0, abs=1e-12)
+        assert lever[2] == pytest.approx(0.0, abs=1e-12)
 
     def test_mesh_returns_verts_faces(self):
         b = RigidBody.cube(mass=1.0, side=0.3,
