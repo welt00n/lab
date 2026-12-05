@@ -140,6 +140,10 @@ svg .ax,svg .c,svg .c2,svg .thin,svg .old,svg .new,svg .dash{vector-effect:non-s
 .check input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tight li+li{margin-top:2px}
 #resumo ol.tight li+li{margin-top:8px}
+.ex{gap:8px}
+.tag.l1{color:var(--muted);background:var(--surface2)}
+.tag.l2{color:var(--accent);background:var(--accent-bg)}
+.tag.l3{color:var(--warn);background:var(--warn-bg)}
 </style>
 <script>
 if(!(window.MathJax&&window.MathJax.version))window.MathJax={
@@ -210,6 +214,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
           <li>Leia o método (um cartão no topo).</li>
           <li>Tente o primeiro item resolvido sozinho, em papel. Só depois abra a resolução.</li>
           <li>A coluna da esquerda é o que vai no papel; a da direita é o porquê.</li>
+          <li>No fim de cada categoria, a seção <span class="k">Pratique</span>: exercícios com dica e resposta escondidas.</li>
         </ul></div>
       <div class="card"><h4>Se o tempo apertar</h4>
         <ul class="tight">
@@ -301,6 +306,57 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
         <li>Lemos 1.15: partícula num paraboloide \(z=\rho^2/R\). Use \((\rho,\varphi)\) e o vínculo para eliminar \(z\).</li>
         <li>Lista 3, item (a) de cada exercício: a lagrangiana quadrática.</li>
       </ul></div>
+  </div>
+
+    <div class="block" id="c1-pratique">
+    <div class="label">Pratique · categoria 1</div>
+    <h3>Exercícios: montar L e H</h3>
+    <p>Faça no papel. Abra a dica só se travar, e a resposta só para conferir.</p>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l1">Aquecimento</span><h4>1.1 · Máquina de Atwood</h4></div>
+      <p>Massas \(m_1\) e \(m_2\) penduradas por um fio de comprimento fixo numa polia sem massa. Use como coordenada a descida \(x\) de \(m_1\). Escreva \(L\), a equação de movimento, \(p\) e \(H\).</p>
+      <details><summary>Dica</summary><div class="in"><p>Se \(m_1\) desce \(x\), \(m_2\) sobe \(x\): as duas têm velocidade \(|\dot x|\). A energia potencial de \(m_1\) é \(-m_1gx\) e a de \(m_2\) é \(+m_2gx\) (mais uma constante).</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(L=\tfrac12(m_1+m_2)\dot x^2+(m_1-m_2)gx\), logo \((m_1+m_2)\ddot x=(m_1-m_2)g\).</p>
+        <p>\(p=(m_1+m_2)\dot x\) e \(H=\dfrac{p^2}{2(m_1+m_2)}-(m_1-m_2)gx\).</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>1.2 · Partícula num paraboloide (Lemos 1.15)</h4></div>
+      <p>Uma partícula de massa \(m\) se move sem atrito sobre a superfície \(z=\rho^2/R\), com a gravidade para baixo. Use as coordenadas cilíndricas \((\rho,\varphi)\). Escreva \(L\), os momentos \(p_\rho\), \(p_\varphi\) e \(H\).</p>
+      <details><summary>Dica</summary><div class="in"><p>\(T=\tfrac12m(\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2)\) e o vínculo dá \(\dot z=2\rho\dot\rho/R\). Substitua antes de derivar.</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(L=\tfrac12m\Big[\Big(1+\dfrac{4\rho^2}{R^2}\Big)\dot\rho^2+\rho^2\dot\varphi^2\Big]-\dfrac{mg\rho^2}{R}\)</p>
+        <p>\(p_\rho=m\Big(1+\dfrac{4\rho^2}{R^2}\Big)\dot\rho\), \(p_\varphi=m\rho^2\dot\varphi\)</p>
+        <p>\(H=\dfrac{p_\rho^2}{2m(1+4\rho^2/R^2)}+\dfrac{p_\varphi^2}{2m\rho^2}+\dfrac{mg\rho^2}{R}\)</p>
+        <p>Bônus (categoria 2): \(\varphi\) é cíclica, então \(\rho^2\dot\varphi\) é constante. É a lei das áreas para a projeção no plano \(xy\) que o Lemos pede.</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>1.3 · Pêndulo com suporte oscilante (Lemos 1.13)</h4></div>
+      <p>O ponto de suspensão de um pêndulo (massa \(m\), comprimento \(l\)) se move na horizontal como \(x_s=a\cos\omega t\). Com \(\theta\) medido da vertical para baixo, escreva \(L\), a equação de movimento e \(H\). \(H\) se conserva?</p>
+      <details><summary>Dica</summary><div class="in"><p>Posição da massa: \(x=a\cos\omega t+l\sin\theta\), \(y=-l\cos\theta\). Termos de \(T\) que só dependem de \(t\) não mudam a equação de movimento, mas aparecem em \(H\).</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(L=\tfrac12m\big(l^2\dot\theta^2-2a\omega l\sin\omega t\cos\theta\,\dot\theta+a^2\omega^2\sin^2\omega t\big)+mgl\cos\theta\)</p>
+        <p>\(\ddot\theta=-\dfrac gl\sin\theta+\dfrac{a\omega^2}{l}\cos\omega t\cos\theta\): a força fictícia do suporte acelerado aparece sozinha.</p>
+        <p>\(p=ml^2\dot\theta-ma\omega l\sin\omega t\cos\theta\) e \(H=\dfrac{(p+ma\omega l\sin\omega t\cos\theta)^2}{2ml^2}-\tfrac12ma^2\omega^2\sin^2\omega t-mgl\cos\theta\).</p>
+        <p>Não se conserva: \(H\) depende explicitamente de \(t\) (o motor que move o suporte troca energia com o pêndulo).</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l3">Desafio</span><h4>1.4 · Bloco na cunha móvel (Lemos 1.12, Lista 1)</h4></div>
+      <p>Um bloco de massa \(m\) desliza sem atrito numa cunha de massa \(M\) e ângulo \(\alpha\), que por sua vez desliza sem atrito no chão. Tudo parte do repouso. Ache a aceleração da cunha e a do bloco em relação à cunha.</p>
+      <details><summary>Dica</summary><div class="in"><p>Coordenadas: posição \(X\) da cunha e distância \(s\) do bloco ao longo da rampa. Posição do bloco: \((X+s\cos\alpha,\,-s\sin\alpha)\). \(X\) é cíclica: \(p_X\) é constante, igual a zero.</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(L=\tfrac12(M+m)\dot X^2+m\cos\alpha\,\dot X\dot s+\tfrac12m\dot s^2+mgs\sin\alpha\)</p>
+        <p>\(\ddot s=\dfrac{(M+m)\,g\sin\alpha}{M+m\sin^2\alpha}\) (bloco em relação à cunha) e \(\ddot X=-\dfrac{m\,g\sin\alpha\cos\alpha}{M+m\sin^2\alpha}\) (a cunha recua).</p>
+        <p>Confira os limites: \(M\to\infty\) dá \(\ddot s=g\sin\alpha\) e cunha parada.</p>
+      </div></details>
+    </div>
   </div>
 
   <div class="pager"><a href="#inicio">← Início</a><a href="#c2">2 · Simetria e conservação →</a></div>
@@ -400,6 +456,59 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
       </ul></div>
   </div>
 
+    <div class="block" id="c2-pratique">
+    <div class="label">Pratique · categoria 2</div>
+    <h3>Exercícios: simetria e conservação</h3>
+    <p>Faça no papel. Abra a dica só se travar, e a resposta só para conferir.</p>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l1">Aquecimento</span><h4>2.1 · O que se conserva?</h4></div>
+      <p>Para cada lagrangiana, diga o que se conserva e por quê. A energia conservada é \(T+V\)?</p>
+      <ol type="a" class="tight">
+        <li>\(L=\tfrac12m(\dot x^2+\dot y^2)-mgy\)</li>
+        <li>\(L=\tfrac12m(\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\phi^2)-V(r)\)</li>
+        <li>\(L=\tfrac12m(\dot r^2+\Omega^2r^2)\): conta num bastão horizontal que gira com \(\Omega\) constante</li>
+      </ol>
+      <details><summary>Dica</summary><div class="in"><p>Procure coordenadas ausentes e o \(t\) explícito. Para saber se \(h=T+V\), separe \(L\) pelo grau em \(\dot q\): \(h=L_2-L_0\).</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>(a) \(x\) cíclica: \(p_x=m\dot x\). Sem \(t\): \(h=T+V\) se conserva.</p>
+        <p>(b) \(\phi\) cíclica: \(p_\phi=mr^2\sin^2\theta\,\dot\phi\) (\(L_z\)). Na verdade o vetor \(\vec L\) inteiro se conserva (simetria esférica), mas só \(L_z\) aparece como coordenada cíclica. E \(h=T+V\).</p>
+        <p>(c) Sem \(t\): \(h=\tfrac12m\dot r^2-\tfrac12m\Omega^2r^2\) se conserva. Mas \(h\neq T\): \(L_0=\tfrac12m\Omega^2r^2\) entra com sinal trocado. A energia \(T\) não se conserva, porque o motor realiza trabalho.</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>2.2 · Momento angular por parênteses de Poisson</h4></div>
+      <p>Oscilador isotrópico em 2D: \(H=\dfrac{p_x^2+p_y^2}{2m}+\tfrac12m\omega^2(x^2+y^2)\). Mostre com \(\PB{L_z}{H}\) que \(L_z=xp_y-yp_x\) se conserva.</p>
+      <details><summary>Dica</summary><div class="in"><p>Use \(\PB{AB}{H}=\PB AH\,B+A\,\PB BH\) e \(\PB xH=p_x/m\), \(\PB{p_x}H=-m\omega^2x\) (e o mesmo para \(y\)).</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(\PB{L_z}{H}=\dfrac{p_xp_y}{m}-m\omega^2xy-\dfrac{p_yp_x}{m}+m\omega^2yx=0\).</p>
+        <p>Como \(L_z\) não depende de \(t\), \(\dot L_z=\PB{L_z}{H}=0\). Física: \(H\) é invariante por rotação no plano.</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>2.3 · Duas lagrangianas, a mesma física</h4></div>
+      <p>Compare \(L_1=\tfrac12m\dot q^2-\tfrac12kq^2\) e \(L_2=L_1+\lambda q\dot q\), com \(\lambda\) constante. Elas dão a mesma equação de movimento? E o mesmo momento canônico?</p>
+      <details><summary>Dica</summary><div class="in"><p>\(\lambda q\dot q\) é a derivada total de alguma função de \(q\).</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(\lambda q\dot q=\dd{}{t}\big(\tfrac12\lambda q^2\big)\): mesma equação, \(m\ddot q=-kq\).</p>
+        <p>Mas \(p_2=m\dot q+\lambda q\neq p_1\), e \(H_2=\dfrac{(p_2-\lambda q)^2}{2m}+\tfrac12kq^2\). O momento canônico depende da escolha de \(L\); a física, não. É o mesmo fenômeno do calibre na P1 Q1.</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l3">Desafio</span><h4>2.4 · Uma constante escondida</h4></div>
+      <p>No mesmo oscilador de 2.2, mostre que \(K=\dfrac{p_xp_y}{m}+m\omega^2xy\) também se conserva. Nenhuma coordenada é cíclica para ela: de onde vem?</p>
+      <details><summary>Dica</summary><div class="in"><p>Mesma conta de 2.2. Os termos se cancelam aos pares.</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(\PB{K}{H}=-\omega^2(xp_y+yp_x)+\omega^2(yp_x+xp_y)=0\).</p>
+        <p>É uma simetria escondida, que não é uma rotação no espaço comum. Ela é o motivo de toda órbita do oscilador isotrópico ser fechada (uma elipse), como o vetor de Runge–Lenz no problema de Kepler.</p>
+      </div></details>
+    </div>
+    <p>Também treine: Lista 1, Ex 1c (momento angular em relação a um ponto \(\vec a\)) e Ex 2 (teorema de Euler, \(2T=\sum\dot q\,\partial L/\partial\dot q\)).</p>
+  </div>
+
   <div class="pager"><a href="#c1">← 1 · Montar L e H</a><a href="#c3">3 · Reduzir a 1D →</a></div>
 </section>
 
@@ -464,6 +573,47 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
         <li>Substituir \(\dot\varphi=J/mr^2\) na lagrangiana dá \(+J^2/2mr^2\) em \(L\), ou seja, o sinal errado no potencial. Substitua na energia.</li>
         <li>Não esqueça o fator \(\sin^2\theta\) do pião: \(V_{\text{ef}}\to\infty\) em \(\theta=0\) e \(\pi\) (a não ser que \(p_\phi=\pm p_\psi\)).</li>
       </ul></div>
+  </div>
+
+    <div class="block" id="c3-pratique">
+    <div class="label">Pratique · categoria 3</div>
+    <h3>Exercícios: reduzir a 1D</h3>
+    <p>Faça no papel. Abra a dica só se travar, e a resposta só para conferir.</p>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l1">Aquecimento</span><h4>3.1 · Oscilador isotrópico em 2D</h4></div>
+      <p>\(V(r)=\tfrac12kr^2\) e momento angular \(J\). Escreva \(V_{\text{ef}}\), ache o raio \(r_0\) da órbita circular e a energia dela.</p>
+      <details><summary>Dica</summary><div class="in"><p>\(V_{\text{ef}}=\dfrac{J^2}{2mr^2}+\tfrac12kr^2\). Derive, iguale a zero, e use \(\omega=\sqrt{k/m}\) para simplificar a energia.</p></div></details>
+      <details><summary>Resposta</summary><div class="in"><p>\(r_0^4=\dfrac{J^2}{mk}\) e \(E_0=J\sqrt{k/m}=\omega J\).</p></div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>3.2 · Pêndulo esférico e pêndulo cônico</h4></div>
+      <p>\(L=\tfrac12ml^2(\dot\theta^2+\sin^2\theta\,\dot\phi^2)+mgl\cos\theta\), com \(\theta\) medido da vertical para baixo. Ache o momento conservado, \(V_{\text{ef}}(\theta)\), e a velocidade angular \(\dot\phi\) de um pêndulo cônico (\(\theta=\theta_0\) constante).</p>
+      <details><summary>Dica</summary><div class="in"><p>\(\phi\) é cíclica. Substitua \(\dot\phi\) na energia, e o pêndulo cônico é \(V_{\text{ef}}'(\theta_0)=0\).</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(p_\phi=ml^2\sin^2\theta\,\dot\phi\) e \(V_{\text{ef}}=\dfrac{p_\phi^2}{2ml^2\sin^2\theta}-mgl\cos\theta\).</p>
+        <p>\(V_{\text{ef}}'(\theta_0)=0\) dá \(\dot\phi^2=\dfrac{g}{l\cos\theta_0}\).</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>3.3 · Queda no centro</h4></div>
+      <p>Potencial atrativo \(V=-\gamma/r^2\), com \(\gamma&gt;0\). Escreva \(V_{\text{ef}}\). Para que valores de \(J\) a partícula pode cair no centro? Existe órbita circular estável?</p>
+      <details><summary>Dica</summary><div class="in"><p>Os dois termos de \(V_{\text{ef}}\) têm a mesma forma \(1/r^2\). Junte os coeficientes e olhe o sinal.</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(V_{\text{ef}}=\Big(\dfrac{J^2}{2m}-\gamma\Big)\dfrac{1}{r^2}\).</p>
+        <p>Se \(J^2&gt;2m\gamma\), \(V_{\text{ef}}\) é uma barreira repulsiva: a partícula vem e vai embora. Se \(J^2&lt;2m\gamma\), \(V_{\text{ef}}\) puxa para \(r=0\): queda no centro. Não há órbita circular estável (\(V_{\text{ef}}\) não tem mínimo).</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l3">Desafio</span><h4>3.4 · O tempo em função de \(r\) (Lemos 1.20)</h4></div>
+      <p>No problema de Kepler (\(V=-\kappa/r\)), mostre que o tempo para ir de \(r_{\min}\) a \(r\) é</p>
+      \[t=\sqrt{\frac m2}\int_{r_{\min}}^{r}\frac{dr'}{\sqrt{E+\kappa/r'-l^2/2mr'^2}}.\]
+      <details><summary>Dica</summary><div class="in"><p>Isole \(\dot r\) na energia \(E=\tfrac12m\dot r^2+V_{\text{ef}}(r)\) e separe as variáveis.</p></div></details>
+      <details><summary>Resposta</summary><div class="in"><p>\(\dot r=\sqrt{\tfrac2m\big(E-V_{\text{ef}}\big)}\), logo \(dt=dr\Big/\sqrt{\tfrac2m(E-V_{\text{ef}})}\). Com \(V_{\text{ef}}=-\kappa/r+l^2/2mr^2\), tirar \(\sqrt{2/m}\) para fora dá a fórmula. O mesmo vale para qualquer problema reduzido a 1D.</p></div></details>
+    </div>
   </div>
 
   <div class="pager"><a href="#c2">← 2 · Simetria e conservação</a><a href="#c4">4 · Equilíbrio e estabilidade →</a></div>
@@ -635,6 +785,66 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
       </ul></div>
   </div>
 
+    <div class="block" id="c4-pratique">
+    <div class="label">Pratique · categoria 4</div>
+    <h3>Exercícios: equilíbrio e estabilidade</h3>
+    <p>A categoria que mais vale, então tem mais exercícios. Faça no papel; abra a dica só se travar, e a resposta só para conferir.</p>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l1">Aquecimento</span><h4>4.1 · Poço duplo</h4></div>
+      <p>\(V(x)=V_0\Big(\dfrac{x^4}{a^4}-\dfrac{2x^2}{a^2}\Big)\), com \(V_0&gt;0\). Ache os equilíbrios, diga quais são estáveis e a frequência das pequenas oscilações.</p>
+      <details><summary>Dica</summary><div class="in"><p>\(V'=\dfrac{4V_0x}{a^2}\Big(\dfrac{x^2}{a^2}-1\Big)\). Calcule \(V''\) em cada raiz.</p></div></details>
+      <details><summary>Resposta</summary><div class="in"><p>\(x=0\): \(V''=-4V_0/a^2&lt;0\), instável. \(x=\pm a\): \(V''=8V_0/a^2&gt;0\), estáveis, com \(\omega=\sqrt{8V_0/ma^2}\).</p></div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>4.2 · Conta num aro que gira</h4></div>
+      <p>Uma conta de massa \(m\) desliza num aro de raio \(R\) que gira com \(\Omega\) constante em torno do diâmetro vertical: \(L=\tfrac12mR^2(\dot\theta^2+\Omega^2\sin^2\theta)+mgR\cos\theta\) (\(\theta\) medido a partir do ponto mais baixo). Ache os equilíbrios e a estabilidade de cada um em função de \(\Omega\).</p>
+      <details><summary>Dica</summary><div class="in"><p>Não há \(t\) em \(L\): use \(h=\tfrac12mR^2\dot\theta^2+V_{\text{ef}}\) com \(V_{\text{ef}}=-\tfrac12mR^2\Omega^2\sin^2\theta-mgR\cos\theta\). \(V_{\text{ef}}'=mR\sin\theta\,(g-R\Omega^2\cos\theta)\).</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(\theta=0\): estável se \(\Omega^2&lt;g/R\), com \(\omega^2=g/R-\Omega^2\). \(\theta=\pi\): sempre instável.</p>
+        <p>Se \(\Omega^2&gt;g/R\), \(\theta=0\) fica instável e surgem dois equilíbrios novos, \(\cos\theta_*=\dfrac{g}{R\Omega^2}\), estáveis, com \(\omega^2=\Omega^2\sin^2\theta_*\). É uma bifurcação, como na Lista 3 Ex 6.</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>4.3 · Duas massas iguais e três molas (Lista 3 Ex 2)</h4></div>
+      <p>Massas \(m\) iguais, molas \(k\) nas paredes e \(\kappa\) entre elas. Frequências e modos. Depois resolva para \(x_1(0)=A\), \(x_2(0)=0\), velocidades nulas, e ache quando a oscilação passa toda para a massa 2 se \(\kappa\ll k\).</p>
+      <details><summary>Dica</summary><div class="in"><p>Com massas iguais os modos são \((1,1)\) e \((1,-1)\). Para os batimentos: \(\cos a+\cos b=2\cos\frac{a-b}2\cos\frac{a+b}2\).</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(\omega_1^2=k/m\), modo \((1,1)\); \(\omega_2^2=(k+2\kappa)/m\), modo \((1,-1)\).</p>
+        <p>\(x_1=A\cos\frac{(\omega_2-\omega_1)t}{2}\cos\frac{(\omega_1+\omega_2)t}{2}\), \(x_2=A\sin\frac{(\omega_2-\omega_1)t}{2}\sin\frac{(\omega_1+\omega_2)t}{2}\).</p>
+        <p>Transferência completa em \(t=\dfrac{\pi}{\omega_2-\omega_1}\approx\dfrac{\pi\sqrt{mk}}{\kappa}\).</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>4.4 · Molécula triatômica linear (Lista 3 Ex 4)</h4></div>
+      <p>Massas \(m\), \(M\), \(m\) numa reta, ligadas por duas molas \(k\). Frequências, modos, e o que é o modo de frequência zero.</p>
+      <details><summary>Dica</summary><div class="in"><p>\(K=k\begin{pmatrix}1&amp;-1&amp;0\\-1&amp;2&amp;-1\\0&amp;-1&amp;1\end{pmatrix}\). Um modo é \((1,0,-1)\): confira que ele já é autovetor.</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(\omega=0\), modo \((1,1,1)\): translação rígida, sem mola esticada.</p>
+        <p>\(\omega^2=k/m\), modo \((1,0,-1)\): o átomo central parado.</p>
+        <p>\(\omega^2=\dfrac km\Big(1+\dfrac{2m}{M}\Big)\), modo \(\big(1,-\tfrac{2m}{M},1\big)\): o centro de massa fica parado.</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>4.5 · Rotação em torno do eixo de maior momento</h4></div>
+      <p>O mesmo corpo da P1 Q3 (\(I_1=3I\), \(I_2=2I\), \(I_3=I\)), agora girando em torno do eixo 1: \((\omega_0+\varepsilon_1,\varepsilon_2,\varepsilon_3)\). Linearize e ache a frequência das perturbações.</p>
+      <details><summary>Dica</summary><div class="in"><p>Mesma receita da Q3: agora \(\varepsilon_1\) se desacopla, e sobram \(\varepsilon_2\), \(\varepsilon_3\).</p></div></details>
+      <details><summary>Resposta</summary><div class="in"><p>\(\dot\varepsilon_2=-\omega_0\varepsilon_3\) e \(\dot\varepsilon_3=\omega_0\varepsilon_2\), logo \(\ddot\varepsilon_2=-\omega_0^2\varepsilon_2\): estável, com frequência \(\omega_0\). Em geral, \(\Omega^2=\omega_0^2\dfrac{(I_1-I_2)(I_1-I_3)}{I_2I_3}\).</p></div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l3">Desafio</span><h4>4.6 · Pêndulo duplo (Lista 3 Ex 5)</h4></div>
+      <p>Duas massas \(m\) iguais, duas hastes \(l\) iguais, ângulos medidos da vertical. Na aproximação quadrática, ache as frequências e as razões \(\theta_2/\theta_1\).</p>
+      <details><summary>Dica</summary><div class="in"><p>\(M=ml^2\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}\), \(K=mgl\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix}\). Aqui \(M\) não é diagonal (Ex 5d pergunta por quê: a velocidade da segunda massa depende de \(\dot\theta_1\)).</p></div></details>
+      <details><summary>Resposta</summary><div class="in"><p>Com \(\lambda=\omega^2l/g\): \(\lambda^2-4\lambda+2=0\), \(\lambda=2\mp\sqrt2\). Modo lento: \(\theta_2/\theta_1=+\sqrt2\); modo rápido: \(\theta_2/\theta_1=-\sqrt2\).</p></div></details>
+    </div>
+    <p>Para ver a categoria 4 em movimento: o estudo de modos normais em <code>~/lab/studies/mechanics/04-normal-modes</code> simula a P1 Q6.</p>
+  </div>
+
   <div class="pager"><a href="#c3">← 3 · Reduzir a 1D</a><a href="#c5">5 · Espaço de fase →</a></div>
 </section>
 
@@ -679,6 +889,39 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
         <li>Leia a coluna "Por quê" enquanto copia: é o estudo da categoria 5.</li>
         <li>Confira cada resposta no <a href="resolucao-lista04.html" target="_blank" rel="noopener">gabarito rápido</a>.</li>
       </ul></div>
+  </div>
+
+    <div class="block" id="c5-pratique">
+    <div class="label">Pratique · categoria 5</div>
+    <h3>Exercícios: espaço de fase</h3>
+    <p>A Lista 4 inteira é treino desta categoria. Estes são extras, no mesmo estilo.</p>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l1">Aquecimento</span><h4>5.1 · Hamilton pelos parênteses</h4></div>
+      <p>Para \(H=\dfrac{p^2}{2m}+mgq\), calcule \(\PB qH\) e \(\PB pH\) e confira que dão as equações de Hamilton.</p>
+      <details><summary>Resposta</summary><div class="in"><p>\(\dot q=\PB qH=p/m\) e \(\dot p=\PB pH=-mg\), logo \(\ddot q=-g\).</p></div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>5.2 · Rotação no espaço de fase</h4></div>
+      <p>\(Q=q\cos\alpha-p\sin\alpha\), \(P=q\sin\alpha+p\cos\alpha\), com \(\alpha\) constante. É canônica? Como fica \(H=\tfrac12(p^2+q^2)\) nas novas variáveis?</p>
+      <details><summary>Dica</summary><div class="in"><p>Calcule \(\PB QP\) com as derivadas em \(q\) e \(p\).</p></div></details>
+      <details><summary>Resposta</summary><div class="in"><p>\(\PB QP=\cos^2\alpha+\sin^2\alpha=1\): canônica para todo \(\alpha\). \(K=\tfrac12(P^2+Q^2)\), a mesma forma: girar o plano de fase não muda o oscilador (com \(m=\omega=1\)).</p></div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>5.3 · Uma transformação menos óbvia</h4></div>
+      <p>Mostre que \(Q=\ln\dfrac{\sin p}{q}\), \(P=q\cot p\) é canônica.</p>
+      <details><summary>Dica</summary><div class="in"><p>\(\pd Qq=-\dfrac1q\), \(\pd Qp=\cot p\), \(\pd Pq=\cot p\), \(\pd Pp=-\dfrac{q}{\sin^2p}\).</p></div></details>
+      <details><summary>Resposta</summary><div class="in"><p>\(\PB QP=\dfrac{1}{\sin^2p}-\cot^2p=1\) (identidade \(1+\cot^2p=1/\sin^2p\)).</p></div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l3">Desafio</span><h4>5.4 · Hamilton–Jacobi com força constante</h4></div>
+      <p>\(H=\dfrac{p^2}{2m}-Fq\), com \(F\) constante. Resolva por Hamilton–Jacobi (\(S=W-Et\), \(\partial S/\partial E=\beta\)) e confira com o movimento uniformemente acelerado.</p>
+      <details><summary>Dica</summary><div class="in"><p>\(W=\int\sqrt{2m(E+Fq)}\,dq\). Derive em \(E\) dentro da integral antes de integrar.</p></div></details>
+      <details><summary>Resposta</summary><div class="in"><p>\(\pd WE=\dfrac{\sqrt{2m(E+Fq)}}{F}\), e \(\pd WE-t=\beta\) dá \(q(t)=\dfrac{F}{2m}(t+\beta)^2-\dfrac EF\): aceleração \(F/m\). É a Lista 4 Ex 5 com \(F=-mg\).</p></div></details>
+    </div>
   </div>
 
   <div class="pager"><a href="#c4">← 4 · Equilíbrio e estabilidade</a><a href="#rot">R · Rotações →</a></div>
@@ -766,6 +1009,39 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
         <li>As equações de Euler só valem nos eixos principais do corpo.</li>
         <li>Diga a convenção dos ângulos (\(ZXZ\) ou \(ZYZ\)) antes de escrever a matriz.</li>
       </ul></div>
+  </div>
+
+    <div class="block" id="rot-pratique">
+    <div class="label">Pratique · rotações</div>
+    <h3>Exercícios: rotações</h3>
+    <p>Faça no papel. Abra a dica só se travar, e a resposta só para conferir.</p>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l1">Aquecimento</span><h4>R.1 · Só precessão</h4></div>
+      <p>Com \(\theta\) constante e \(\dot\theta=\dot\psi=0\), use as fórmulas de \(\omega_1,\omega_2,\omega_3\) para achar \(|\vec\omega|\) e \(\omega_3\). Faz sentido?</p>
+      <details><summary>Resposta</summary><div class="in"><p>\(\omega_1=\dot\phi\sin\theta\sin\psi\), \(\omega_2=\dot\phi\sin\theta\cos\psi\), \(\omega_3=\dot\phi\cos\theta\), logo \(|\vec\omega|=|\dot\phi|\). Faz: o corpo só gira em torno do \(z\) fixo, e \(\omega_3\) é a projeção disso no eixo 3.</p></div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>R.2 · Corpo simétrico livre</h4></div>
+      <p>Sem torque, com \(I_1=I_2\neq I_3\). Mostre pelas equações de Euler que \(\omega_3\) é constante e que \((\omega_1,\omega_2)\) gira em torno do eixo 3 com frequência \(\Omega=\dfrac{I_3-I_1}{I_1}\,\omega_3\).</p>
+      <details><summary>Dica</summary><div class="in"><p>A terceira equação tem \(I_1-I_2=0\). Nas outras duas, chame \(\Omega\) a combinação constante que aparece e derive mais uma vez.</p></div></details>
+      <details><summary>Resposta</summary><div class="in"><p>\(I_3\dot\omega_3=0\). \(\dot\omega_1=-\Omega\omega_2\), \(\dot\omega_2=\Omega\omega_1\), logo \(\ddot\omega_1=-\Omega^2\omega_1\): \(\omega_\perp\) gira com \(\Omega\) no referencial do corpo. Na Terra, \(I_3\) é um pouco maior que \(I_1\), e isso dá a oscilação livre do polo (período de Euler, cerca de 305 dias).</p></div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>R.3 · O pião que dorme</h4></div>
+      <p>Pião pesado em pé, \(\theta=0\) (então \(p_\phi=p_\psi\)). Expanda \(V_{\text{ef}}\) até \(\theta^2\) e ache a condição de estabilidade.</p>
+      <details><summary>Dica</summary><div class="in"><p>Com \(p_\phi=p_\psi\): \(V_{\text{ef}}=\dfrac{p_\psi^2(1-\cos\theta)^2}{2I_\perp\sin^2\theta}+Mgb\cos\theta\). Use \(1-\cos\theta\approx\theta^2/2\) e \(\sin\theta\approx\theta\).</p></div></details>
+      <details><summary>Resposta</summary><div class="in"><p>\(V_{\text{ef}}\approx Mgb+\Big(\dfrac{p_\psi^2}{8I_\perp}-\dfrac{Mgb}{2}\Big)\theta^2\). Estável se \(p_\psi^2&gt;4I_\perp Mgb\), ou seja, \(I_3^2\omega_3^2&gt;4I_\perp Mgb\): o pião precisa girar rápido. Quando o atrito o desacelera abaixo disso, ele começa a cambalear.</p></div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l3">Desafio</span><h4>R.4 · Velocidade angular sem olhar (Lista 2 Ex 3)</h4></div>
+      <p>Feche a aba e deduza \(\omega_1,\omega_2,\omega_3\) em termos dos ângulos de Euler, partindo de \(\vec\omega=\dot\phi\,\hat z+\dot\theta\,\hat n+\dot\psi\,\hat e_3\). Depois escreva \(T\) para \(I_1=I_2\).</p>
+      <details><summary>Dica</summary><div class="in"><p>Escreva \(\hat z\) e \(\hat n\) no referencial do corpo: \(\hat n\) só sofre a rotação \(\psi\); \(\hat z\) é a terceira coluna da matriz \(A\).</p></div></details>
+      <details><summary>Resposta</summary><div class="in"><p>Está resolvido acima, em "Lista 2 Ex 3". Confira passo a passo.</p></div></details>
+    </div>
   </div>
 
   <div class="pager"><a href="#c5">← 5 · Espaço de fase</a><a href="#resumo">Resumo →</a></div>
