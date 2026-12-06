@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guia da Substitutiva</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -144,6 +145,10 @@ svg .ax,svg .c,svg .c2,svg .thin,svg .old,svg .new,svg .dash{vector-effect:non-s
 .tag.l1{color:var(--muted);background:var(--surface2)}
 .tag.l2{color:var(--accent);background:var(--accent-bg)}
 .tag.l3{color:var(--warn);background:var(--warn-bg)}
+.flow{font-size:.9rem;color:var(--muted);border-left:3px solid var(--accent);padding:4px 0 4px 12px}
+.flow .k{color:var(--fg)}
+.plan li label{cursor:pointer}
+.plan input:checked+label{color:var(--muted);text-decoration:line-through}
 </style>
 <script>
 if(!(window.MathJax&&window.MathJax.version))window.MathJax={
@@ -177,6 +182,28 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     <p>A P2 é a continuação da P1: a mesma física, escrita com \(H\) em vez de \(L\). Até as rotações usam os mesmos movimentos. A única coisa nova nelas é a cinemática: ângulos de Euler, velocidade angular e equações de Euler.</p>
   </div>
 
+  <div class="block" id="cadeia">
+    <div class="label">Como as partes conversam</div>
+    <h3>Uma questão de prova atravessa as categorias em ordem</h3>
+    <p>As categorias não são assuntos soltos: são os passos de uma mesma conta. Uma questão típica pede (a) a lagrangiana, (b) o que se conserva, (c) uma equação em uma variável e (d) um equilíbrio e sua frequência. A P1 Q2 e a P1 Q4 seguem exatamente essa ordem.</p>
+    <figure class="panel" style="max-width:560px">
+      <svg viewBox="0 0 340 262" role="img" aria-label="Cadeia das categorias: 1 montar L e H leva a 2 o que se conserva, que leva a 3 reduzir a 1D, que leva a 4 estabilidade. R alimenta a 1 com o T do corpo rígido; a 5 é a mesma ideia da 2 em hamiltoniano."><defs><marker id="pipeA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker></defs><rect class="new" x="10" y="8" width="190" height="44" rx="6"/><text class="fg" x="20" y="26">1 · Montar L e H</text><text x="20" y="42">T, V, L, p, H e as equações</text><rect class="new" x="10" y="74" width="190" height="44" rx="6"/><text class="fg" x="20" y="92">2 · O que se conserva</text><text x="20" y="108">q ausente → p; t ausente → h</text><rect class="new" x="10" y="140" width="190" height="44" rx="6"/><text class="fg" x="20" y="158">3 · Reduzir a 1D</text><text x="20" y="174">constantes → E = ½mẋ² + V<tspan font-size="7" dy="2">ef</tspan></text><rect class="new" x="10" y="206" width="190" height="44" rx="6"/><text class="fg" x="20" y="224">4 · Estabilidade</text><text x="20" y="240">V′ = 0, V″ &gt; 0, ω² = V″/m</text><path class="c" d="M105,52 L105,72" marker-end="url(#pipeA)"/><path class="c" d="M105,118 L105,138" marker-end="url(#pipeA)"/><path class="c" d="M105,184 L105,204" marker-end="url(#pipeA)"/><rect class="dash" x="226" y="8" width="108" height="44" rx="6"/><text class="fg" x="234" y="26">R · Rotações</text><text x="234" y="42">o T do corpo</text><path class="thin" d="M226,30 L203,30" marker-end="url(#pipeA)"/><rect class="dash" x="226" y="74" width="108" height="44" rx="6"/><text class="fg" x="234" y="92">5 · Fase</text><text x="234" y="108">a 2 ao extremo</text><path class="thin" d="M226,96 L203,96" marker-end="url(#pipeA)"/><text x="192" y="26" text-anchor="end">(a)</text><text x="192" y="92" text-anchor="end">(b)</text><text x="192" y="158" text-anchor="end">(c)</text><text x="192" y="224" text-anchor="end">(d)</text></svg>
+      <figcaption>Os itens (a) a (d) de uma questão típica. As rotações (R) só fornecem o \(T\) do corpo rígido; depois disso o pião é a mesma cadeia. A categoria 5 leva a ideia da 2 ao extremo: trocar de variáveis até todas as coordenadas serem cíclicas.</figcaption>
+    </figure>
+    <div class="table-box"><table>
+      <thead><tr><th>Problema</th><th>1 · L</th><th>2 · Conservação</th><th>3 · 1D</th><th>4 · Estabilidade</th></tr></thead>
+      <tbody>
+        <tr><td>Força central (P1 Q2, P2 Ex2)</td><td><a href="#c3" data-sec="c3-central">em polares</a></td><td><a href="#c2" data-sec="c2-q2">P1 Q2a: o plano</a></td><td><a href="#c3" data-sec="c3-central">P1 Q2b: \(V_{\text{ef}}(r)\)</a></td><td><a href="#c4" data-sec="c4-central">P1 Q2 c–d: órbita circular</a></td></tr>
+        <tr><td>Pião pesado (P1 Q4, Lista 2 Ex 7)</td><td><a href="#rot" data-sec="rot-omega">Lista 2 Ex 3: o \(T\)</a></td><td><a href="#c3" data-sec="c3-piao">\(p_\phi\), \(p_\psi\)</a></td><td><a href="#c3" data-sec="c3-piao">P1 Q4a: \(V_{\text{ef}}(\theta)\)</a></td><td><a href="#c4" data-sec="c4-piao">P1 Q4 b–d: precessão, nutação</a></td></tr>
+        <tr><td>Corpo livre (P1 Q3)</td><td><a href="#rot" data-sec="rot-euler">equações de Euler</a></td><td><a href="#c2" data-sec="c2-q3">P1 Q3a: \(E\) e \(L^2\)</a></td><td></td><td><a href="#c4" data-sec="c4-q3">P1 Q3 b–c: linearizar</a></td></tr>
+        <tr><td>Carga em campo \(B\) (P1 Q1)</td><td><a href="#c1" data-sec="c1-q1">P1 Q1a</a></td><td><a href="#c2" data-sec="c2-q1">P1 Q1 b–d: \(h=T\), calibre</a></td><td></td><td></td></tr>
+        <tr><td>Conta no aro girante</td><td><a href="#c2" data-sec="c2-aro">\(L\)</a></td><td><a href="#c2" data-sec="c2-aro">\(h\) se conserva, \(E\) não</a></td><td><a href="#c2" data-sec="c2-aro">\(V_{\text{ef}}(\theta)\)</a></td><td><a href="#c4" data-sec="c4-pratique">exercício 4.2</a></td></tr>
+        <tr><td>Paraboloide (Lemos 1.15)</td><td><a href="#c1" data-sec="c1-pratique">exercício 1.2</a></td><td><a href="#c2" data-sec="c2-pratique">exercício 2.6 (a)</a></td><td><a href="#c2" data-sec="c2-pratique">2.6 (b)</a></td><td><a href="#c2" data-sec="c2-pratique">2.6 (c): órbita circular</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">Um problema que você entendeu numa categoria vira o exemplo das seguintes. Siga uma linha inteira da tabela pelo menos uma vez.</p>
+  </div>
+
   <div class="block">
     <div class="label">O mapa</div>
     <h3>Cada item das provas e das listas, por categoria</h3>
@@ -184,7 +211,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
       <thead><tr><th>Categoria</th><th>O que você faz</th><th>Nas provas</th><th>Nas listas</th></tr></thead>
       <tbody>
         <tr><td><a href="#c1">1 · Montar L e H</a></td><td>\(T\), \(V\), \(L\); \(p=\partial L/\partial\dot q\); \(H=p\dot q-L\); equações de movimento; conferir com Newton</td><td>P1 Q1a, Q5a, Q6a<br>P2 Ex1 a–c, Ex2 a</td><td>L1 Ex 3, Lemos 1.12 e 1.15<br>L3 Ex 2a, 3a, 4a, 5a</td></tr>
-        <tr><td><a href="#c2">2 · Simetria e conservação</a></td><td>Coordenada cíclica, função energia \(h\), quando \(H=E\), \(\PB{F}{H}=0\), derivada total</td><td>P1 Q1 b–d, Q2a, Q3a<br>P2 Ex1 d, Ex2 b</td><td>L1 Ex 1c, Ex 2<br>L2 Ex 4, 5a, 6, 7 a–b</td></tr>
+        <tr><td><a href="#c2">2 · Simetria e conservação</a></td><td>Coordenada cíclica, Noether, função energia \(h\), quando \(h=E\), \(\PB{F}{H}=0\), derivada total</td><td>P1 Q1 b–d, Q2a, Q3a<br>P2 Ex1 d, Ex2 b</td><td>L1 Ex 1c, Ex 2<br>L2 Ex 4, 5a, 6, 7 a–b</td></tr>
         <tr><td><a href="#c3">3 · Reduzir a 1D</a></td><td>Trocar as velocidades cíclicas pelos momentos constantes na energia: \(V_{\text{ef}}\)</td><td>P1 Q2b, Q4a<br>P2 Ex2 c</td><td>L2 Ex 7c<br>Lemos 1.20</td></tr>
         <tr><td><a href="#c4">4 · Equilíbrio e estabilidade</a></td><td>\(V'=0\), \(V''&gt;0\), \(\omega^2=V''/m\); modos normais; linearizar</td><td>P1 Q2 c–d, Q3 b–c, Q4 b–d, Q5 b–d, Q6 b–d<br>P2 Ex2 d</td><td>Lista 3 inteira<br>L2 Ex 8c</td></tr>
         <tr><td><a href="#c5">5 · Espaço de fase</a></td><td>Parênteses de Poisson, transformações canônicas, função geratriz, Hamilton–Jacobi</td><td>P2 Ex3</td><td>Lista 4 inteira</td></tr>
@@ -195,23 +222,22 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
   </div>
 
   <div class="block" id="plano">
-    <div class="label">O plano até terça</div>
-    <h3>Fim de semana e segunda à noite</h3>
-    <div class="table-box"><table>
-      <thead><tr><th>Quando</th><th>O quê</th><th>Onde</th><th>Tempo</th></tr></thead>
-      <tbody>
-        <tr><td>Sábado</td><td>Categorias 1 a 3 pelo fio da força central: P2 Ex1, P2 Ex2 e P1 Q2. É quase tudo revisão.</td><td><a href="#c1">1</a>, <a href="#c2">2</a>, <a href="#c3">3</a></td><td class="nw">2h30</td></tr>
-        <tr><td>Sábado</td><td>Lista 4 no papel, Ex 1 a 3. É a categoria 5.</td><td><a href="#c5">5</a></td><td class="nw">2h30</td></tr>
-        <tr><td>Domingo</td><td>Rotações: Lista 2 Ex 2, 3 e 4.</td><td><a href="#rot">R</a></td><td class="nw">2h30</td></tr>
-        <tr><td>Domingo</td><td>Modos normais (P1 Q6, depois Q5) e linearização das equações de Euler (P1 Q3), e o pião (P1 Q4).</td><td><a href="#c4">4</a></td><td class="nw">3h</td></tr>
-        <tr><td>Domingo</td><td>Lista 4 no papel, Ex 4 a 6.</td><td><a href="#c5">5</a></td><td class="nw">2h30</td></tr>
-        <tr><td>Segunda</td><td>Revisar a Lista 4. Um problema por categoria em papel em branco. Ler o resumo.</td><td><a href="#resumo">Resumo</a></td><td class="nw">3h</td></tr>
-      </tbody>
-    </table></div>
+    <div class="label">O que falta até terça</div>
+    <h3>Em ordem de prioridade</h3>
+    <p>Marque o que terminar: as marcas ficam salvas neste navegador.</p>
+    <ul class="check plan">
+      <li><input type="checkbox" id="pl-c1"><label for="pl-c1"><span class="k">Categoria 1</span>: exercícios 1.1 a 1.4 (feitos no domingo).</label></li>
+      <li><input type="checkbox" id="pl-l4"><label for="pl-l4"><span class="k">Lista 4 no papel</span>, Ex 1 a 6: é entrega, nota garantida. Use o guia da Lista 04 (link na <a href="#c5">categoria 5</a>).</label></li>
+      <li><input type="checkbox" id="pl-c2"><label for="pl-c2"><span class="k">Categoria 2</span>: a tabela \(h\) × \(E\), o aro girante e os exercícios 2.1, 2.5 e 2.6.</label></li>
+      <li><input type="checkbox" id="pl-c3"><label for="pl-c3"><span class="k">Categoria 3</span>: P1 Q2b e o pião (P1 Q4a), depois 3.2.</label></li>
+      <li><input type="checkbox" id="pl-c4"><label for="pl-c4"><span class="k">Categoria 4</span>, a que mais vale: P1 Q6, Q5, Q3 b–c e Q4 b–d, depois 4.2 e 4.3.</label></li>
+      <li><input type="checkbox" id="pl-rot"><label for="pl-rot"><span class="k">Rotações</span>: \(\vec\omega\) nos ângulos de Euler (Lista 2 Ex 3) e R.2.</label></li>
+      <li><input type="checkbox" id="pl-fim"><label for="pl-fim"><span class="k">Segunda à noite</span>: um problema por categoria em papel em branco (uma linha da tabela acima) e o <a href="#resumo">Resumo</a>.</label></li>
+    </ul>
     <div class="grid2">
       <div class="card"><h4>Em cada categoria</h4>
         <ul class="tight">
-          <li>Leia o método (um cartão no topo).</li>
+          <li>Leia o topo: de onde a categoria vem, para onde leva, e o método.</li>
           <li>Tente o primeiro item resolvido sozinho, em papel. Só depois abra a resolução.</li>
           <li>A coluna da esquerda é o que vai no papel; a da direita é o porquê.</li>
           <li>No fim de cada categoria, a seção <span class="k">Pratique</span>: exercícios com dica e resposta escondidas.</li>
@@ -235,6 +261,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     <div class="label">Categoria 1</div>
     <h2>Montar L e H</h2>
     <p>Todo problema começa aqui, e quase todo item (a) é só isso. É também a parte mais segura da prova: não exige ideia, só cuidado.</p>
+    <p class="flow"><span class="k">Começa</span> no enunciado (e na aba <a href="#rot">R</a>, que dá o \(T\) do corpo rígido). · <span class="k">Leva a</span> <a href="#c2">2</a>: com \(L\) escrita, a pergunta seguinte é o que se conserva.</p>
     <div class="refs"><span class="ref">Lemos 1.4 p. 17</span><span class="ref">Lemos 1.6 p. 28</span><span class="ref">Lemos 7.1 p. 218</span><span class="ref">Landau §5, §40</span></div>
   </div>
 
@@ -258,7 +285,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     </div>
   </div>
 
-  <div class="block">
+  <div class="block" id="c1-q1">
     <div class="label">Item resolvido · P1 Q1a</div>
     <div class="card stmt"><p>Partícula de massa \(m\) e carga \(q\) no plano \(xy\), campo \(\vec B=B\hat z\), \(\vec A=\tfrac B2(-y,x,0)\), \(U=-q\vec A\cdot\dot{\vec r}\). Escreva \(\mathcal L\) e as equações de movimento; verifique que elas dão a força de Lorentz \(q\dot{\vec r}\times\vec B\).</p></div>
     <div class="shead"><span>O que escrever</span><span>Por quê</span></div>
@@ -306,6 +333,18 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
         <li>Lemos 1.15: partícula num paraboloide \(z=\rho^2/R\). Use \((\rho,\varphi)\) e o vínculo para eliminar \(z\).</li>
         <li>Lista 3, item (a) de cada exercício: a lagrangiana quadrática.</li>
       </ul></div>
+    <div class="card"><h4>Conferências rápidas: 30 segundos no fim de cada item</h4>
+      <ul class="tight">
+        <li><span class="k">Mexa uma coordenada de cada vez.</span> A posição anda para o lado certo? Na cunha, mexer só \(X\) não pode mudar a altura do bloco.</li>
+        <li><span class="k">\(L=T-V\)</span> troca o sinal de <i>todos</i> os termos de \(V\).</li>
+        <li><span class="k">\(\partial L/\partial q\)</span>: o \(V\) contém \(q\)? Então ele entra na derivada.</li>
+        <li><span class="k">Simplifique antes de derivar</span>: multiplique o \(\tfrac m2\) para dentro, \(\tfrac12\cdot2=1\).</li>
+        <li><span class="k">Unidades</span> de cada \(p\): massa × velocidade (massa × comprimento² ÷ tempo, se \(q\) é um ângulo).</li>
+        <li><span class="k">Massa efetiva.</span> Sem termos cruzados, escreva \(T=\sum_k\tfrac12a_k(q)\,\dot q_k^2\). Então \(p_k=a_k\dot q_k\) e, com vínculos fixos, \(H=\sum_k\dfrac{p_k^2}{2a_k}+V\).</li>
+        <li><span class="k">\(H=T+V\) só com vínculos fixos.</span> Com suporte móvel (1.3), faça \(H=\sum p\dot q-L\) inteiro. \(L\) nunca tem \(p\); \(H\) nunca tem \(\dot q\).</li>
+        <li><span class="k">Limites</span>: \(M\to\infty\), \(\alpha=90^\circ\), uma massa a zero. O resultado tem que virar um caso conhecido.</li>
+        <li><span class="k">Feche o ciclo</span>: \(\dot p=-\partial H/\partial q\) tem que bater com a equação de Lagrange.</li>
+      </ul></div>
   </div>
 
     <div class="block" id="c1-pratique">
@@ -331,7 +370,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
         <p>\(L=\tfrac12m\Big[\Big(1+\dfrac{4\rho^2}{R^2}\Big)\dot\rho^2+\rho^2\dot\varphi^2\Big]-\dfrac{mg\rho^2}{R}\)</p>
         <p>\(p_\rho=m\Big(1+\dfrac{4\rho^2}{R^2}\Big)\dot\rho\), \(p_\varphi=m\rho^2\dot\varphi\)</p>
         <p>\(H=\dfrac{p_\rho^2}{2m(1+4\rho^2/R^2)}+\dfrac{p_\varphi^2}{2m\rho^2}+\dfrac{mg\rho^2}{R}\)</p>
-        <p>Bônus (categoria 2): \(\varphi\) é cíclica, então \(\rho^2\dot\varphi\) é constante. É a lei das áreas para a projeção no plano \(xy\) que o Lemos pede.</p>
+        <p>Bônus (categoria 2): \(\varphi\) é cíclica, então \(\rho^2\dot\varphi\) é constante. É a lei das áreas para a projeção no plano \(xy\) que o Lemos pede. O <a href="#c2" data-sec="c2-pratique">exercício 2.6</a> continua daqui.</p>
       </div></details>
     </div>
 
@@ -350,7 +389,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     <div class="card ex">
       <div class="chead"><span class="tag l3">Desafio</span><h4>1.4 · Bloco na cunha móvel (Lemos 1.12, Lista 1)</h4></div>
       <p>Um bloco de massa \(m\) desliza sem atrito numa cunha de massa \(M\) e ângulo \(\alpha\), que por sua vez desliza sem atrito no chão. Tudo parte do repouso. Ache a aceleração da cunha e a do bloco em relação à cunha.</p>
-      <details><summary>Dica</summary><div class="in"><p>Coordenadas: posição \(X\) da cunha e distância \(s\) do bloco ao longo da rampa. Posição do bloco: \((X+s\cos\alpha,\,-s\sin\alpha)\). \(X\) é cíclica: \(p_X\) é constante, igual a zero.</p></div></details>
+      <details><summary>Dica</summary><div class="in"><p>Coordenadas: posição \(X\) da cunha e distância \(s\) do bloco ao longo da rampa. Posição do bloco: \((X+s\cos\alpha,\,-s\sin\alpha)\). \(X\) é cíclica: \(p_X\) é constante, e vale zero porque tudo parte do repouso.</p></div></details>
       <details><summary>Resposta</summary><div class="in">
         <p>\(L=\tfrac12(M+m)\dot X^2+m\cos\alpha\,\dot X\dot s+\tfrac12m\dot s^2+mgs\sin\alpha\)</p>
         <p>\(\ddot s=\dfrac{(M+m)\,g\sin\alpha}{M+m\sin^2\alpha}\) (bloco em relação à cunha) e \(\ddot X=-\dfrac{m\,g\sin\alpha\cos\alpha}{M+m\sin^2\alpha}\) (a cunha recua).</p>
@@ -367,43 +406,108 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
   <div class="block">
     <div class="label">Categoria 2</div>
     <h2>Simetria e conservação</h2>
-    <p>Depois de montar \(L\) ou \(H\), a pergunta seguinte é sempre a mesma: o que se conserva, e por quê? Cada resposta vem de uma ferramenta desta lista.</p>
-    <div class="refs"><span class="ref">Lemos 2.5 p. 65</span><span class="ref">Lemos 2.6 p. 71</span><span class="ref">Lemos 2.7 p. 73</span><span class="ref">Landau §2, §6, §7, §9, §42</span></div>
+    <p>Uma ideia só: <span class="k">toda simetria contínua da lagrangiana dá uma grandeza conservada</span> (teorema de Noether, <i>Noether's theorem</i>). Se deslocar o sistema de um certo jeito não muda \(L\), alguma combinação de \(q\) e \(\dot q\) fica constante durante todo o movimento.</p>
+    <p>Na prova isso aparece de dois jeitos. Como pergunta direta: “o que se conserva?”, “mostre que \(X\) se conserva”. E como ferramenta: cada constante tira uma velocidade da energia, e é assim que se reduz o problema a 1D na categoria 3.</p>
+    <p class="flow"><span class="k">Vem de</span> <a href="#c1">1</a>: precisa de \(L\) ou \(H\) escrita. · <span class="k">Leva a</span> <a href="#c3">3</a>, onde cada constante tira uma velocidade da energia, e <a href="#c5">5</a>, que procura variáveis em que todas as coordenadas são cíclicas.</p>
+    <div class="refs"><span class="ref">Lemos 2.5 p. 65</span><span class="ref">Lemos 2.6 p. 71</span><span class="ref">Lemos 2.7 p. 73</span><span class="ref">Landau §6, §7, §9, §42</span></div>
   </div>
 
   <div class="block">
-    <div class="card"><h4>As ferramentas</h4>
+    <div class="label">O mapa da categoria</div>
+    <h3>Cada simetria, sua constante</h3>
+    <div class="table-box"><table>
+      <thead><tr><th>Simetria: o que não muda \(L\)</th><th>Sinal em \(L\)</th><th>Constante</th><th>Onde aparece</th></tr></thead>
+      <tbody>
+        <tr><td>Translação ao longo de \(x\)</td><td>\(x\) não aparece</td><td>\(p_x\), o momento linear</td><td>Cunha móvel (1.4); dois corpos (2.5)</td></tr>
+        <tr><td>Rotação em torno de \(z\)</td><td>\(\varphi\) não aparece</td><td>\(p_\varphi\), o momento angular \(L_z\) (o canônico, se houver campo magnético)</td><td>Força central, paraboloide (1.2), P1 Q1c, pião (\(p_\varphi\), \(p_\psi\))</td></tr>
+        <tr><td>Translação no tempo</td><td>\(t\) não aparece</td><td>\(h=\sum_k\dot q_kp_k-L\), que é o valor de \(H\). É a energia só às vezes.</td><td>Quase todo problema sem motor externo</td></tr>
+        <tr><td>Simetria escondida</td><td>Nenhuma coordenada some; \(\PB FH=0\)</td><td>A própria \(F\)</td><td>\(E\) e \(L^2\) nas equações de Euler (P1 Q3a); a constante \(K\) do oscilador (2.7)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <div class="card"><h4>O método: estas perguntas, nesta ordem</h4>
       <ol class="tight">
-        <li><span class="k">Coordenada cíclica</span> (<i>cyclic</i>): se \(q_k\) não aparece em \(L\) (ou em \(H\)), então \(p_k\) é constante. Diga a simetria: \(\varphi\) ausente é simetria de rotação, e \(p_\varphi\) é momento angular.</li>
-        <li><span class="k">Energia</span>: se \(\partial L/\partial t=0\), a função energia \(h=\sum_k\dot q_k\,\partial L/\partial\dot q_k-L\) é constante. Em hamiltoniano: \(dH/dt=\partial H/\partial t\).</li>
-        <li><span class="k">\(h=T+V\)?</span> Só quando \(T\) é quadrática nas velocidades e \(V\) não depende delas. Regra geral abaixo.</li>
-        <li><span class="k">Parênteses de Poisson</span>: \(\dd Ft=\PB FH+\pd Ft\). \(\PB FH=0\) sem \(t\) explícito: \(F\) se conserva.</li>
-        <li><span class="k">Conta direta</span>: derive a quantidade no tempo e use as equações de movimento (é o que se faz com as equações de Euler).</li>
-        <li><span class="k">Derivada total</span>: \(L'=L+\dd{F(q,t)}{t}\) dá as mesmas equações de movimento.</li>
+        <li><span class="k">Escreva \(L\) nas coordenadas da simetria</span>: polares ou esféricas se há rotação, centro de massa se há translação. Em cartesianas a rotação fica escondida (\(x\) e \(y\) aparecem, \(\varphi\) não).</li>
+        <li><span class="k">Alguma \(q_k\) não aparece?</span> Então \(p_k=\pd{L}{\dot q_k}\) é constante. Escreva \(p_k\) e diga a simetria em palavras: “\(\varphi\) é cíclica, simetria de rotação, \(p_\varphi\) é o momento angular”.</li>
+        <li><span class="k">\(t\) não aparece em \(L\)?</span> Então \(h=\sum_k\dot q_kp_k-L\) é constante.</li>
+        <li><span class="k">\(h\) é a energia?</span> Separe \(L\) pelo grau em \(\dot q\) e use \(h=L_2-L_0\). Só dá \(T+V\) se \(L_2=T\) e \(L_0=-V\): vínculos fixos e \(V\) sem velocidade.</li>
+        <li><span class="k">Outra grandeza \(F\)?</span> Calcule \(\PB FH\), ou derive \(F\) no tempo e troque as derivadas pelas equações de movimento.</li>
+        <li><span class="k">O valor</span> de cada constante vem das condições iniciais: “parte do repouso” dá \(p=0\). Depois, use as constantes para tirar velocidades da energia (categoria 3).</li>
       </ol></div>
   </div>
 
   <div class="block">
-    <div class="concept m card"><div class="chead"><span class="tag m">Matemática</span><h4>Teorema de Euler e a regra \(h=L_2-L_0\) (Lista 1, Ex 2)</h4></div>
-      <p>Se \(f\) é homogênea de grau \(n\) nas velocidades, \(\sum_k\dot q_k\,\partial f/\partial\dot q_k=nf\). Separe a lagrangiana pelo grau em \(\dot q\): \(L=L_2+L_1+L_0\). Então</p>
-      \[h=\sum_k\dot q_k\pd{L}{\dot q_k}-L=(2L_2+L_1)-(L_2+L_1+L_0)=L_2-L_0.\]
-      <p>O termo linear \(L_1\) some sempre. Com \(L=T-V\) e vínculos fixos, \(L_2=T\) e \(L_0=-V\), e \(h=T+V\). Na Lista 1 é o mesmo raciocínio: \(2T=\sum\dot q_k\,\partial L/\partial\dot q_k\) e \(T+V=2T-L\).</p>
+    <div class="concept f card"><div class="chead"><span class="tag f">Física</span><h4>Por que funciona: cada prova cabe em uma linha</h4></div>
+      <p><span class="k">Coordenada cíclica</span> (Lemos, Teorema 2.5.1). A equação de Lagrange de \(q_k\) é \(\dot p_k=\partial L/\partial q_k\). Se \(q_k\) não aparece em \(L\), o lado direito é zero:</p>
+      \[\pd{L}{q_k}=0\ \Rightarrow\ \dd{p_k}{t}=0.\]
+      <p><span class="k">Energia</span> (Lemos, Teorema 2.6.1). A função energia \(h\) (<i>energy function</i>, ou integral de Jacobi) obedece</p>
+      \[\dd{h}{t}=-\pd{L}{t}.\]
+      <p>A prova é a Lista 1 Ex 2, resolvida logo abaixo.</p>
+      <p><span class="k">Em hamiltoniano</span> é a mesma coisa: \(\dot p_k=-\partial H/\partial q_k\), e para qualquer \(F(q,p,t)\)</p>
+      \[\dd{F}{t}=\PB{F}{H}+\pd{F}{t},\qquad \dd{H}{t}=\pd{H}{t}\quad\text{(porque }\PB HH=0\text{)}.\]
     </div>
   </div>
 
   <div class="block">
-    <div class="label">Item resolvido · P1 Q2a</div>
-    <div class="card stmt"><p>Potencial central \(V(r)\). Mostre que a partícula se move em um plano.</p></div>
+    <div class="concept m card"><div class="chead"><span class="tag m">Matemática</span><h4>Teorema de Euler e a regra \(h=L_2-L_0\) (Lista 1 Ex 2, item 2)</h4></div>
+      <p>Se \(f\) é homogênea de grau \(n\) nas velocidades, \(f(\lambda\dot q)=\lambda^nf(\dot q)\). Derive em \(\lambda\) e ponha \(\lambda=1\):</p>
+      \[\sum_k\dot q_k\pd{f}{\dot q_k}=nf.\]
+      <p>Separe a lagrangiana pelo grau em \(\dot q\): \(L=L_2+L_1+L_0\). Então</p>
+      \[h=\sum_k\dot q_k\pd{L}{\dot q_k}-L=(2L_2+L_1)-(L_2+L_1+L_0)=L_2-L_0.\]
+      <p>O termo linear \(L_1\) some sempre. Com \(L=T-V\) e vínculos fixos, \(L_2=T\) e \(L_0=-V\), e \(h=T+V\).</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label">Item resolvido · Lista 1 Ex 2, itens 3 e 4</div>
+    <div class="card stmt"><p>Usando as equações de Lagrange, mostre que \(\dd{L}{t}=\dd{}{t}\Big(\sum_k\pd{L}{\dot q_k}\dot q_k\Big)\) quando \(L\) não depende explicitamente de \(t\). Juntando com \(2T=\sum_k\dot q_k\,\partial L/\partial\dot q_k\) (item 2) e \(T+V=2T-L\), mostre que \(\dd{}{t}(T+V)=0\).</p></div>
+    <div class="shead"><span>O que escrever</span><span>Por quê</span></div>
     <div class="item card">
       <ol class="steps">
-        <li><div class="w">\(\vec F=f(r)\,\hat r\ \Rightarrow\ \vec\tau=\vec r\times\vec F=0\)</div><div class="y">A força central é paralela a \(\vec r\).</div></li>
-        <li><div class="w">\(\dd{\vec J}{t}=\vec\tau=0\): \(\vec J=\vec r\times\vec p\) é constante.</div><div class="y">Vetor inteiro constante: direção e módulo.</div></li>
-        <li><div class="w">\(\vec r\cdot\vec J=\vec r\cdot(\vec r\times\vec p)=0\)</div><div class="y">\(\vec r\) é sempre perpendicular ao vetor fixo \(\vec J\): fica no plano perpendicular a \(\vec J\) que passa pela origem.</div></li>
+        <li><div class="w">\(\dd Lt=\sum_k\Big(\pd{L}{q_k}\dot q_k+\pd{L}{\dot q_k}\ddot q_k\Big)+\pd Lt\)</div><div class="y">Regra da cadeia: \(L\) muda no tempo através de \(q\), de \(\dot q\) e, talvez, explicitamente.</div></li>
+        <li><div class="w">\(=\sum_k\Big(\dd{}{t}\Big(\pd{L}{\dot q_k}\Big)\dot q_k+\pd{L}{\dot q_k}\ddot q_k\Big)+\pd Lt\)</div><div class="y">Troque \(\partial L/\partial q_k\) pela equação de Lagrange.</div></li>
+        <li><div class="w">\(=\dd{}{t}\Big(\sum_k\pd{L}{\dot q_k}\dot q_k\Big)+\pd Lt\)</div><div class="y">Regra do produto ao contrário: \(f'g+fg'=(fg)'\).</div></li>
+        <li><div class="w">\(\dd{}{t}\Big(\sum_k\dot q_k\pd{L}{\dot q_k}-L\Big)=-\pd Lt\), ou seja, \(\dd ht=-\pd Lt\)</div><div class="y">Passe \(dL/dt\) para o outro lado. Com \(\partial L/\partial t=0\), é o item 3.</div></li>
+        <li><div class="w">\(T+V=2T-L=\sum_k\dot q_k\pd{L}{\dot q_k}-L=h\ \Rightarrow\ \dd{}{t}(T+V)=0\)</div><div class="y">\(2T-(T-V)=T+V\). O item 2 troca \(2T\) pela soma, e isso exige \(T\) quadrática homogênea, ou seja, vínculos fixos.</div></li>
       </ol>
     </div>
   </div>
 
   <div class="block">
+    <div class="label">A pergunta que mais derruba</div>
+    <h3>\(h\) se conserva? \(h\) é a energia? São duas perguntas</h3>
+    <p>A primeira depende só de \(t\) aparecer explicitamente em \(L\). A segunda depende dos graus em \(\dot q\). As quatro combinações acontecem:</p>
+    <div class="table-box"><table>
+      <thead><tr><th></th><th>\(h=T+V\)</th><th>\(h\neq T+V\)</th></tr></thead>
+      <tbody>
+        <tr><td class="k">\(\partial L/\partial t=0\): \(h\) se conserva</td><td>Pêndulo, Kepler, cunha (1.4), paraboloide (1.2). A energia se conserva.</td><td>Conta no aro girante (abaixo) ou no bastão girante (2.1c). \(h\) se conserva, \(E\) não: o motor que mantém a rotação realiza trabalho.</td></tr>
+        <tr><td class="k">\(\partial L/\partial t\neq0\): \(h\) não se conserva</td><td>Oscilador com força externa: \(L=\tfrac12m\dot x^2-\tfrac12kx^2+F(t)\,x\). Aqui \(h=E\), e \(F(t)\) muda \(E\).</td><td>Pêndulo com suporte oscilante (1.3). Nenhuma energia se conserva.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><span class="h">O teste é \(\partial L/\partial t\), não “tem uma parte que se move”</span><p>O aro gira, e mesmo assim \(h\) se conserva: o vínculo depende de \(t\), mas \(L\) não. No pêndulo com suporte oscilante, \(t\) aparece explicitamente em \(L\) (pelo \(\sin\omega t\)), e aí nada se conserva.</p></div>
+  </div>
+
+  <div class="block" id="c2-aro">
+    <div class="label">Item resolvido · conta no aro girante</div>
+    <div class="card stmt"><p>Uma conta de massa \(m\) desliza sem atrito num aro de raio \(R\), que gira com velocidade angular \(\Omega\) constante em torno do seu diâmetro vertical. Use o ângulo \(\theta\) medido a partir do ponto mais baixo do aro. (a) Escreva \(L\). (b) O que se conserva? (c) A energia \(T+V\) se conserva?</p></div>
+    <div class="shead"><span>O que escrever</span><span>Por quê</span></div>
+    <div class="item card">
+      <ol class="steps">
+        <li><div class="w">\(\vec r=R\,(\sin\theta\cos\Omega t,\ \sin\theta\sin\Omega t,\ -\cos\theta)\)</div><div class="y">Esféricas com raio \(R\) fixo e \(\varphi=\Omega t\) imposto pelo motor. Sobra um grau de liberdade, \(\theta\).</div></li>
+        <li><div class="w">\(v^2=R^2\dot\theta^2+R^2\Omega^2\sin^2\theta\)</div><div class="y">Em esféricas, \(v^2=\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\varphi^2\), com \(\dot r=0\) e \(\dot\varphi=\Omega\).</div></li>
+        <li><div class="w">\(L=\tfrac12mR^2\dot\theta^2+\tfrac12mR^2\Omega^2\sin^2\theta+mgR\cos\theta\)</div><div class="y">\(V=mgz=-mgR\cos\theta\), e \(L=T-V\).</div></li>
+        <li><div class="w">\(L_2=\tfrac12mR^2\dot\theta^2,\quad L_1=0,\quad L_0=\tfrac12mR^2\Omega^2\sin^2\theta+mgR\cos\theta\)</div><div class="y">Separe pelo grau em \(\dot\theta\). O termo da rotação, \(\tfrac12mR^2\Omega^2\sin^2\theta\), é de grau zero.</div></li>
+        <li><div class="w">(b) \(t\) não aparece: \(h=L_2-L_0=\tfrac12mR^2\dot\theta^2-\tfrac12mR^2\Omega^2\sin^2\theta-mgR\cos\theta\) é constante.</div><div class="y">O vínculo depende de \(t\), mas \(L\) não. É isso que conta.</div></li>
+        <li><div class="w">\(E=T+V=h+mR^2\Omega^2\sin^2\theta\)</div><div class="y">\(E\) e \(h\) diferem por um termo que muda quando \(\theta\) muda. Como \(h\) é constante, \(E\) não pode ser.</div></li>
+        <li><div class="w">(c) Não. O motor exerce torque para manter \(\Omega\) quando a conta sobe ou desce.</div><div class="y">Subindo, a conta se afasta do eixo e seu momento angular em torno dele, \(m(R\sin\theta)^2\Omega\), cresce. Quem fornece esse momento angular (e a energia) é o motor.</div></li>
+      </ol>
+    </div>
+    <p>Ponte para as categorias 3 e 4: \(h=\tfrac12mR^2\dot\theta^2+V_{\text{ef}}(\theta)\), com \(V_{\text{ef}}=-\tfrac12mR^2\Omega^2\sin^2\theta-mgR\cos\theta\). \(V_{\text{ef}}'=mR\sin\theta\,(g-R\Omega^2\cos\theta)=0\) dá \(\theta=0\) ou \(\cos\theta_0=g/(R\Omega^2)\), que só existe se \(\Omega^2&gt;g/R\). Acima dessa rotação, a conta sobe e fica parada fora do fundo. A estabilidade de cada equilíbrio é o <a href="#c4" data-sec="c4-pratique">exercício 4.2</a>.</p>
+  </div>
+
+  <div class="block" id="c2-q1">
     <div class="label">Itens resolvidos · P1 Q1 b–d (continuação da categoria 1)</div>
     <div class="item card">
       <h4>(b) A função energia é \(T\)</h4>
@@ -434,7 +538,20 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     </div>
   </div>
 
-  <div class="block">
+  <div class="block" id="c2-q2">
+    <div class="label">Item resolvido · P1 Q2a</div>
+    <div class="card stmt"><p>Potencial central \(V(r)\). Mostre que a partícula se move em um plano.</p></div>
+    <div class="item card">
+      <ol class="steps">
+        <li><div class="w">\(\vec F=f(r)\,\hat r\ \Rightarrow\ \vec\tau=\vec r\times\vec F=0\)</div><div class="y">A força central é paralela a \(\vec r\).</div></li>
+        <li><div class="w">\(\dd{\vec J}{t}=\vec\tau=0\): \(\vec J=\vec r\times\vec p\) é constante.</div><div class="y">Vetor inteiro constante: direção e módulo.</div></li>
+        <li><div class="w">\(\vec r\cdot\vec J=\vec r\cdot(\vec r\times\vec p)=0\)</div><div class="y">\(\vec r\) é sempre perpendicular ao vetor fixo \(\vec J\): fica no plano perpendicular a \(\vec J\) que passa pela origem.</div></li>
+      </ol>
+    </div>
+    <p>Em linguagem de simetria: \(V(r)\) não muda por <span class="k">nenhuma</span> rotação, então as três componentes de \(\vec J\) se conservam. Em esféricas só \(\varphi\) aparece como cíclica (\(p_\varphi=J_z\)); as outras duas componentes são simetrias que nenhuma coordenada mostra.</p>
+  </div>
+
+  <div class="block" id="c2-q3">
     <div class="label">Item resolvido · P1 Q3a (Lista 2 Ex 4)</div>
     <div class="card stmt"><p>Equações de Euler \(I_i\dot\omega_i=(I_j-I_k)\omega_j\omega_k\), com \((i,j,k)\) cíclicos. Mostre que \(E=\tfrac12\sum_iI_i\omega_i^2\) e \(L^2=\sum_iI_i^2\omega_i^2\) se conservam. Os \(I_i\omega_i\) são constantes?</p></div>
     <div class="item card">
@@ -448,15 +565,39 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
   </div>
 
   <div class="block">
+    <div class="concept f card"><div class="chead"><span class="tag f">Física</span><h4>Teorema de Noether: quando nenhuma coordenada é cíclica</h4></div>
+      <p>Às vezes a simetria existe, mas nenhuma coordenada some de \(L\): rotação em cartesianas, translação de dois corpos. O teorema de Noether dá a constante direto. Na versão mais simples: se \(L\) não muda (em primeira ordem em \(\epsilon\)) quando</p>
+      \[q_k\ \to\ q_k+\epsilon\,\psi_k(q),\]
+      <p>então \(I=\sum_kp_k\,\psi_k\) é constante. A prova usa só Lagrange:</p>
+      \[0=\delta L=\epsilon\sum_k\Big(\pd{L}{q_k}\psi_k+\pd{L}{\dot q_k}\dot\psi_k\Big)=\epsilon\sum_k\big(\dot p_k\psi_k+p_k\dot\psi_k\big)=\epsilon\,\dd It.\]
+      <p><span class="k">Exemplo.</span> Rotação de um ângulo \(\epsilon\) no plano, em cartesianas: \(x\to x-\epsilon y\), \(y\to y+\epsilon x\). Então \(\psi_x=-y\), \(\psi_y=x\) e</p>
+      \[I=-y\,p_x+x\,p_y=L_z.\]
+      <p>A coordenada cíclica é o caso \(\psi=(0,\dots,1,\dots,0)\), que dá \(I=p_k\). O Lemos (Teorema 2.7.1, p. 74) também desloca o tempo, \(t\to t+\epsilon X\), e a constante fica \(C=\sum_ip_i(\dot q_iX-\psi_i)-LX\). Com \(X=0\) volta \(-I\) (o sinal não importa); com \(X=1\) e \(\psi=0\), \(C=h\). A conservação da energia também é Noether.</p>
+    </div>
+  </div>
+
+  <div class="block">
     <div class="warn"><span class="h">Armadilhas</span>
       <ul class="tight">
         <li>Cíclica não é constante: \(\varphi\) muda; quem fica constante é \(p_\varphi\).</li>
-        <li>\(h\) conservada não quer dizer \(h=E\). Confira os graus em \(\dot q\) (bastão girando, campo magnético).</li>
+        <li>Conservada não quer dizer zero. O valor vem das condições iniciais: na cunha (1.4), \(p_X=0\) porque tudo parte do repouso.</li>
+        <li>“\(T\) depende do tempo, então \(H\) não se conserva” está errado: \(T\) muda durante qualquer movimento. O critério é a dependência <span class="k">explícita</span>, \(\partial L/\partial t\) ou \(\partial H/\partial t\).</li>
+        <li>\(h\) conservada não quer dizer \(h=E\). Confira os graus em \(\dot q\) (aro girante, campo magnético).</li>
+        <li>Momento canônico não é \(m\vec v\) quando há termo linear \(L_1\): na P1 Q1c, \(p_\varphi\) se conserva e \(L_z\) não.</li>
+        <li>Uma simetria pode não aparecer como coordenada cíclica na sua escolha de coordenadas. Troque de coordenadas ou use Noether.</li>
         <li>Momento angular em relação a outro ponto \(\vec a\) (Lista 1, Ex 1c): \(\dd{}{t}\big[(\vec r-\vec a)\times\vec p\big]=-\vec a\times\vec F\neq0\). Só se conserva em relação ao centro de força.</li>
+      </ul></div>
+    <div class="card"><h4>Parecidos para treinar</h4>
+      <ul class="tight">
+        <li>Lista 1 Ex 1c: momento angular em relação à origem e a um ponto \(\vec a\).</li>
+        <li>Lista 1 Ex 2: a prova completa de que \(T+V\) se conserva (itens 1 a 4).</li>
+        <li>Lista 2 Ex 4 a 6: as constantes das equações de Euler por conta direta, e a geometria das duas superfícies (exercício 2.2).</li>
+        <li>Lista 2 Ex 7 a–b: pião simétrico, \(\varphi\) e \(\psi\) cíclicas, \(p_\varphi\) e \(p_\psi\). Continua na categoria 3.</li>
+        <li>Lemos Exemplo 1.17 (p. 24): conta num bastão que gira no plano horizontal. Compare \(h\) com \(E\).</li>
       </ul></div>
   </div>
 
-    <div class="block" id="c2-pratique">
+  <div class="block" id="c2-pratique">
     <div class="label">Pratique · categoria 2</div>
     <h3>Exercícios: simetria e conservação</h3>
     <p>Faça no papel. Abra a dica só se travar, e a resposta só para conferir.</p>
@@ -478,7 +619,17 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     </div>
 
     <div class="card ex">
-      <div class="chead"><span class="tag l2">Nível prova</span><h4>2.2 · Momento angular por parênteses de Poisson</h4></div>
+      <div class="chead"><span class="tag l1">Aquecimento</span><h4>2.2 · Uma conta direta (Lista 2 Ex 5a)</h4></div>
+      <p>O corpo rígido assimétrico, em variáveis adimensionais, obedece \(\dot x_0=-x_1x_2\), \(\dot x_1=x_0x_2\), \(\dot x_2=-x_0x_1\). Mostre que \(x_0^2+x_1^2\) e \(x_1^2+x_2^2\) são constantes. Não há lagrangiana à vista nem coordenada cíclica: só a conta direta.</p>
+      <details><summary>Dica</summary><div class="in"><p>Derive cada soma no tempo e troque cada \(\dot x_i\) pela sua equação.</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>\(\dd{}{t}(x_0^2+x_1^2)=2x_0(-x_1x_2)+2x_1(x_0x_2)=0\) e \(\dd{}{t}(x_1^2+x_2^2)=2x_1(x_0x_2)+2x_2(-x_0x_1)=0\).</p>
+        <p>Cada constante é um cilindro no espaço \((x_0,x_1,x_2)\), e a trajetória fica na interseção dos dois (Lista 2 Ex 6). É a mesma geometria da energia e de \(L^2\) nas equações de Euler (P1 Q3a).</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>2.3 · Momento angular por parênteses de Poisson</h4></div>
       <p>Oscilador isotrópico em 2D: \(H=\dfrac{p_x^2+p_y^2}{2m}+\tfrac12m\omega^2(x^2+y^2)\). Mostre com \(\PB{L_z}{H}\) que \(L_z=xp_y-yp_x\) se conserva.</p>
       <details><summary>Dica</summary><div class="in"><p>Use \(\PB{AB}{H}=\PB AH\,B+A\,\PB BH\) e \(\PB xH=p_x/m\), \(\PB{p_x}H=-m\omega^2x\) (e o mesmo para \(y\)).</p></div></details>
       <details><summary>Resposta</summary><div class="in">
@@ -488,7 +639,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     </div>
 
     <div class="card ex">
-      <div class="chead"><span class="tag l2">Nível prova</span><h4>2.3 · Duas lagrangianas, a mesma física</h4></div>
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>2.4 · Duas lagrangianas, a mesma física</h4></div>
       <p>Compare \(L_1=\tfrac12m\dot q^2-\tfrac12kq^2\) e \(L_2=L_1+\lambda q\dot q\), com \(\lambda\) constante. Elas dão a mesma equação de movimento? E o mesmo momento canônico?</p>
       <details><summary>Dica</summary><div class="in"><p>\(\lambda q\dot q\) é a derivada total de alguma função de \(q\).</p></div></details>
       <details><summary>Resposta</summary><div class="in">
@@ -498,15 +649,35 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     </div>
 
     <div class="card ex">
-      <div class="chead"><span class="tag l3">Desafio</span><h4>2.4 · Uma constante escondida</h4></div>
-      <p>No mesmo oscilador de 2.2, mostre que \(K=\dfrac{p_xp_y}{m}+m\omega^2xy\) também se conserva. Nenhuma coordenada é cíclica para ela: de onde vem?</p>
-      <details><summary>Dica</summary><div class="in"><p>Mesma conta de 2.2. Os termos se cancelam aos pares.</p></div></details>
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>2.5 · Noether sem coordenada cíclica</h4></div>
+      <p>Duas partículas numa reta, ligadas por uma mola: \(L=\tfrac12m_1\dot x_1^2+\tfrac12m_2\dot x_2^2-\tfrac12k(x_1-x_2-\ell)^2\). Nem \(x_1\) nem \(x_2\) é cíclica. (a) Ache uma constante pelo teorema de Noether. (b) Em que coordenadas a simetria vira uma coordenada cíclica?</p>
+      <details><summary>Dica</summary><div class="in"><p>Desloque as duas partículas juntas: \(x_1\to x_1+\epsilon\), \(x_2\to x_2+\epsilon\). O que acontece com \(L\)?</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>(a) \(L\) não muda, porque só depende de \(x_1-x_2\) e das velocidades. Com \(\psi_1=\psi_2=1\): \(I=p_1+p_2=m_1\dot x_1+m_2\dot x_2\), o momento total.</p>
+        <p>(b) Centro de massa \(X=\dfrac{m_1x_1+m_2x_2}{m_1+m_2}\) e separação \(u=x_1-x_2\): \(L=\tfrac12(m_1+m_2)\dot X^2+\tfrac12\mu\dot u^2-\tfrac12k(u-\ell)^2\), com \(\mu=\dfrac{m_1m_2}{m_1+m_2}\). \(X\) é cíclica. É a cunha (1.4) com outra roupa.</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l2">Nível prova</span><h4>2.6 · As constantes do paraboloide</h4></div>
+      <p>Volte à partícula no paraboloide \(z=\rho^2/R\) (1.2). (a) Quais são as duas constantes do movimento? (b) Use \(p_\varphi\) para escrever a energia só com \(\rho\) e \(\dot\rho\). (c) Ache o raio \(\rho_0\) da órbita circular e mostre que a velocidade angular nela não depende de \(\rho_0\).</p>
+      <details><summary>Dica</summary><div class="in"><p>\(\dot\varphi=p_\varphi/(m\rho^2)\). A órbita circular é o mínimo do potencial efetivo.</p></div></details>
+      <details><summary>Resposta</summary><div class="in">
+        <p>(a) \(\varphi\) é cíclica: \(p_\varphi=m\rho^2\dot\varphi\). Sem \(t\) e com vínculo fixo: \(E=T+V\).</p>
+        <p>(b) \(E=\tfrac12m\Big(1+\dfrac{4\rho^2}{R^2}\Big)\dot\rho^2+V_{\text{ef}}(\rho)\), com \(V_{\text{ef}}=\dfrac{p_\varphi^2}{2m\rho^2}+\dfrac{mg\rho^2}{R}\).</p>
+        <p>(c) \(V_{\text{ef}}'=0\): \(\dfrac{p_\varphi^2}{m\rho_0^3}=\dfrac{2mg\rho_0}{R}\), ou seja, \(\rho_0^4=\dfrac{p_\varphi^2R}{2m^2g}\). Então \(\dot\varphi^2=\dfrac{p_\varphi^2}{m^2\rho_0^4}=\dfrac{2g}{R}\): toda órbita circular gira com o mesmo \(\dot\varphi=\sqrt{2g/R}\), qualquer que seja o raio.</p>
+      </div></details>
+    </div>
+
+    <div class="card ex">
+      <div class="chead"><span class="tag l3">Desafio</span><h4>2.7 · Uma constante escondida</h4></div>
+      <p>No mesmo oscilador de 2.3, mostre que \(K=\dfrac{p_xp_y}{m}+m\omega^2xy\) também se conserva. Nenhuma coordenada é cíclica para ela: de onde vem?</p>
+      <details><summary>Dica</summary><div class="in"><p>Mesma conta de 2.3. Os termos se cancelam aos pares.</p></div></details>
       <details><summary>Resposta</summary><div class="in">
         <p>\(\PB{K}{H}=-\omega^2(xp_y+yp_x)+\omega^2(yp_x+xp_y)=0\).</p>
         <p>É uma simetria escondida, que não é uma rotação no espaço comum. Ela é o motivo de toda órbita do oscilador isotrópico ser fechada (uma elipse), como o vetor de Runge–Lenz no problema de Kepler.</p>
       </div></details>
     </div>
-    <p>Também treine: Lista 1, Ex 1c (momento angular em relação a um ponto \(\vec a\)) e Ex 2 (teorema de Euler, \(2T=\sum\dot q\,\partial L/\partial\dot q\)).</p>
   </div>
 
   <div class="pager"><a href="#c1">← 1 · Montar L e H</a><a href="#c3">3 · Reduzir a 1D →</a></div>
@@ -519,6 +690,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     <div class="label">Categoria 3</div>
     <h2>Reduzir a 1D: o potencial efetivo</h2>
     <p>Quando a categoria 2 dá momentos constantes, eles viram números. Sobra uma coordenada só, e a energia fica com a forma de uma partícula em 1D: \(E=\tfrac12m_{\text{ef}}\dot x^2+V_{\text{ef}}(x)\). Força central e pião são o mesmo truque.</p>
+    <p class="flow"><span class="k">Vem de</span> <a href="#c2">2</a>: as constantes do movimento. · <span class="k">Leva a</span> <a href="#c4">4</a>: o mínimo de \(V_{\text{ef}}\) é uma órbita circular ou uma precessão regular, e \(V_{\text{ef}}''\) dá a frequência em torno dele.</p>
     <div class="refs"><span class="ref">Lemos 1.7 p. 31</span><span class="ref">Lemos 4.9 p. 139</span><span class="ref">Landau §14, §15, §35</span></div>
   </div>
 
@@ -530,9 +702,13 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
         <li>Substitua na <span class="k">energia</span> (ou na hamiltoniana), nunca na lagrangiana.</li>
         <li>Escreva \(E=\tfrac12m_{\text{ef}}\dot x^2+V_{\text{ef}}(x)\) e leia o movimento no gráfico de \(V_{\text{ef}}\): pontos de retorno, órbitas presas, órbita circular.</li>
       </ol></div>
+    <div class="concept f card"><div class="chead"><span class="tag f">Física</span><h4>Por que substituir na energia, e não em \(L\)</h4></div>
+      <p>\(\tfrac12mr^2\dot\varphi^2\) é energia cinética. Na energia ela vira \(+J^2/2mr^2\): uma barreira que empurra para fora, junto com \(V\). Na lagrangiana \(L=T-V\) ela também entra com \(+\), mas o potencial entra com \(-\). Se você trocar \(\dot\varphi\) por \(J/mr^2\) em \(L\) e ler o resultado como \(T-V_{\text{ef}}\), a barreira sai com o sinal errado, atrativa.</p>
+      <p>O motivo: com \(J\) fixo, \(\dot\varphi=J/mr^2\) depende de \(r\), e a equação de Lagrange de \(r\) foi deduzida com \(\dot\varphi\) independente. O jeito certo de eliminar uma coordenada cíclica dentro da lagrangiana é a routhiana \(R=L-p_\varphi\dot\varphi=\tfrac12m\dot r^2-V_{\text{ef}}\) (Landau §41). Na prova, use a energia: é mais curto.</p>
+    </div>
   </div>
 
-  <div class="block">
+  <div class="block" id="c3-central">
     <div class="label">Item resolvido · P1 Q2b</div>
     <div class="card stmt"><p>\(V(r)=-\dfrac\alpha r+\dfrac{\gamma}{2r^2}\), com \(\alpha,\gamma&gt;0\) e momento angular \(J\neq0\). Lagrangiana, coordenada cíclica e potencial efetivo radial.</p></div>
     <div class="shead"><span>O que escrever</span><span>Por quê</span></div>
@@ -546,12 +722,12 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     </div>
     <p>A P2 Ex2 c é a mesma conta em hamiltoniano: com \(p_\varphi=J\) constante, \(H_{\text{ef}}=\dfrac{p_r^2}{2m}+\dfrac{J^2}{2mr^2}+V(r)\). A Lemos 1.20 também: de \(E=\tfrac12m\dot r^2+V_{\text{ef}}\) sai \(dt=dr\big/\sqrt{\tfrac2m(E-V_{\text{ef}})}\), e integrando, \(t(r)\).</p>
     <figure class="panel" style="max-width:420px">
-      <svg class="sm" viewBox="0 0 240 190" role="img" aria-label="Potencial efetivo com um mínimo em r zero"><line class="ax" x1="24" y1="85" x2="230" y2="85"/><line class="ax" x1="24" y1="178" x2="24" y2="10"/><text x="230" y="79" text-anchor="end">r</text><text x="28" y="16">V</text><path class="old" d="M62.3,165.4 L62.3,165.4 L62.3,165.4 L62.4,165.3 L62.4,165.2 L62.5,165.1 L62.5,164.9 L62.6,164.8 L62.7,164.6 L62.8,164.4 L62.9,164.1 L63.1,163.8 L63.2,163.5 L63.4,163.2 L63.6,162.9 L63.7,162.5 L63.9,162.1 L64.1,161.7 L64.4,161.3 L64.6,160.8 L64.9,160.4 L65.1,159.9 L65.4,159.4 L65.7,158.9 L66.0,158.4 L66.3,157.8 L66.6,157.3 L67.0,156.7 L67.3,156.1 L67.7,155.5 L68.1,154.9 L68.5,154.3 L68.9,153.7 L69.3,153.0 L69.7,152.4 L70.1,151.7 L70.6,151.1 L71.1,150.4 L71.6,149.8 L72.0,149.1 L72.6,148.4 L73.1,147.8 L73.6,147.1 L74.1,146.4 L74.7,145.7 L75.3,145.1 L75.9,144.4 L76.5,143.7 L77.1,143.0 L77.7,142.4 L78.3,141.7 L79.0,141.0 L79.6,140.4 L80.3,139.7 L81.0,139.0 L81.7,138.4 L82.4,137.7 L83.1,137.1 L83.9,136.5 L84.6,135.8 L85.4,135.2 L86.1,134.6 L86.9,133.9 L87.7,133.3 L88.6,132.7 L89.4,132.1 L90.2,131.5 L91.1,130.9 L91.9,130.3 L92.8,129.8 L93.7,129.2 L94.6,128.6 L95.5,128.1 L96.5,127.5 L97.4,127.0 L98.4,126.4 L99.3,125.9 L100.3,125.4 L101.3,124.8 L102.3,124.3 L103.3,123.8 L104.4,123.3 L105.4,122.8 L106.5,122.4 L107.5,121.9 L108.6,121.4 L109.7,120.9 L110.8,120.5 L111.9,120.0 L113.1,119.6 L114.2,119.1 L115.4,118.7 L116.6,118.3 L117.7,117.9 L118.9,117.4 L120.1,117.0 L121.4,116.6 L122.6,116.2 L123.9,115.8 L125.1,115.5 L126.4,115.1 L127.7,114.7 L129.0,114.3 L130.3,114.0 L131.6,113.6 L133.0,113.3 L134.3,112.9 L135.7,112.6 L137.1,112.2 L138.5,111.9 L139.9,111.6 L141.3,111.3 L142.7,110.9 L144.1,110.6 L145.6,110.3 L147.1,110.0 L148.6,109.7 L150.0,109.4 L151.6,109.1 L153.1,108.9 L154.6,108.6 L156.1,108.3 L157.7,108.0 L159.3,107.8 L160.9,107.5 L162.5,107.2 L164.1,107.0 L165.7,106.7 L167.3,106.5 L169.0,106.2 L170.6,106.0 L172.3,105.8 L174.0,105.5 L175.7,105.3 L177.4,105.1 L179.1,104.9 L180.9,104.6 L182.6,104.4 L184.4,104.2 L186.1,104.0 L187.9,103.8 L189.7,103.6 L191.6,103.4 L193.4,103.2 L195.2,103.0 L197.1,102.8 L198.9,102.6 L200.8,102.4 L202.7,102.2 L204.6,102.1 L206.5,101.9 L208.5,101.7 L210.4,101.5 L212.4,101.4 L214.3,101.2 L216.3,101.0 L218.3,100.9 L220.3,100.7 L222.3,100.5 L224.4,100.4 L226.4,100.2"/><path class="old" d="M54.4,11.5 L54.4,11.5 L54.4,11.6 L54.4,11.8 L54.5,12.0 L54.5,12.3 L54.6,12.7 L54.7,13.1 L54.8,13.5 L54.9,14.1 L55.0,14.6 L55.2,15.3 L55.3,16.0 L55.5,16.7 L55.7,17.5 L55.9,18.3 L56.1,19.2 L56.3,20.1 L56.5,21.0 L56.8,22.0 L57.1,23.0 L57.3,24.0 L57.6,25.0 L57.9,26.1 L58.2,27.2 L58.6,28.3 L58.9,29.4 L59.3,30.5 L59.6,31.6 L60.0,32.8 L60.4,33.9 L60.8,35.0 L61.2,36.2 L61.7,37.3 L62.1,38.4 L62.6,39.5 L63.1,40.6 L63.6,41.7 L64.1,42.8 L64.6,43.9 L65.1,44.9 L65.7,46.0 L66.2,47.0 L66.8,48.0 L67.4,49.0 L68.0,50.0 L68.6,50.9 L69.2,51.8 L69.8,52.8 L70.5,53.7 L71.2,54.5 L71.8,55.4 L72.5,56.2 L73.2,57.1 L74.0,57.9 L74.7,58.6 L75.4,59.4 L76.2,60.1 L77.0,60.8 L77.8,61.6 L78.6,62.2 L79.4,62.9 L80.2,63.5 L81.0,64.2 L81.9,64.8 L82.8,65.4 L83.6,65.9 L84.5,66.5 L85.4,67.0 L86.4,67.6 L87.3,68.1 L88.2,68.6 L89.2,69.1 L90.2,69.5 L91.2,70.0 L92.2,70.4 L93.2,70.8 L94.2,71.3 L95.2,71.7 L96.3,72.0 L97.4,72.4 L98.5,72.8 L99.5,73.1 L100.7,73.5 L101.8,73.8 L102.9,74.1 L104.1,74.4 L105.2,74.7 L106.4,75.0 L107.6,75.3 L108.8,75.6 L110.0,75.8 L111.2,76.1 L112.5,76.3 L113.7,76.6 L115.0,76.8 L116.3,77.0 L117.6,77.3 L118.9,77.5 L120.2,77.7 L121.6,77.9 L122.9,78.1 L124.3,78.3 L125.7,78.4 L127.0,78.6 L128.5,78.8 L129.9,79.0 L131.3,79.1 L132.7,79.3 L134.2,79.4 L135.7,79.6 L137.2,79.7 L138.7,79.8 L140.2,80.0 L141.7,80.1 L143.2,80.2 L144.8,80.4 L146.4,80.5 L147.9,80.6 L149.5,80.7 L151.1,80.8 L152.8,80.9 L154.4,81.0 L156.0,81.1 L157.7,81.2 L159.4,81.3 L161.1,81.4 L162.8,81.5 L164.5,81.6 L166.2,81.6 L167.9,81.7 L169.7,81.8 L171.5,81.9 L173.2,82.0 L175.0,82.0 L176.8,82.1 L178.7,82.2 L180.5,82.2 L182.3,82.3 L184.2,82.4 L186.1,82.4 L188.0,82.5 L189.9,82.5 L191.8,82.6 L193.7,82.6 L195.7,82.7 L197.6,82.8 L199.6,82.8 L201.6,82.9 L203.6,82.9 L205.6,82.9 L207.6,83.0 L209.6,83.0 L211.7,83.1 L213.7,83.1 L215.8,83.2 L217.9,83.2 L220.0,83.2 L222.1,83.3 L224.3,83.3 L226.4,83.3"/><path class="c" d="M39.9,11.5 L39.9,11.6 L40.0,11.8 L40.0,12.2 L40.0,12.8 L40.0,13.5 L40.1,14.4 L40.1,15.4 L40.2,16.6 L40.3,17.9 L40.3,19.4 L40.4,21.0 L40.5,22.6 L40.6,24.4 L40.7,26.3 L40.8,28.3 L40.9,30.4 L41.1,32.6 L41.2,34.8 L41.3,37.1 L41.5,39.4 L41.6,41.8 L41.8,44.2 L42.0,46.6 L42.2,49.1 L42.3,51.6 L42.5,54.0 L42.7,56.5 L43.0,58.9 L43.2,61.4 L43.4,63.8 L43.6,66.2 L43.9,68.5 L44.1,70.8 L44.4,73.1 L44.7,75.3 L44.9,77.5 L45.2,79.6 L45.5,81.7 L45.8,83.7 L46.1,85.6 L46.4,87.5 L46.7,89.4 L47.1,91.1 L47.4,92.9 L47.7,94.5 L48.1,96.1 L48.4,97.6 L48.8,99.1 L49.2,100.5 L49.6,101.8 L50.0,103.1 L50.4,104.3 L50.8,105.5 L51.2,106.6 L51.6,107.6 L52.0,108.6 L52.5,109.6 L52.9,110.4 L53.3,111.3 L53.8,112.1 L54.3,112.8 L54.7,113.5 L55.2,114.1 L55.7,114.8 L56.2,115.3 L56.7,115.8 L57.2,116.3 L57.8,116.8 L58.3,117.2 L58.8,117.6 L59.4,117.9 L59.9,118.2 L60.5,118.5 L61.0,118.8 L61.6,119.0 L62.2,119.2 L62.8,119.4 L63.4,119.5 L64.0,119.6 L64.6,119.8 L65.2,119.8 L65.8,119.9 L66.5,120.0 L67.1,120.0 L67.8,120.0 L68.4,120.0 L69.1,120.0 L69.8,119.9 L70.5,119.9 L71.1,119.8 L71.8,119.8 L72.5,119.7 L73.3,119.6 L74.0,119.5 L74.7,119.4 L75.4,119.3 L76.2,119.1 L76.9,119.0 L77.7,118.9 L78.5,118.7 L79.2,118.6 L80.0,118.4 L80.8,118.2 L81.6,118.0 L82.4,117.9 L83.2,117.7 L84.0,117.5 L84.9,117.3 L85.7,117.1 L86.6,116.9 L87.4,116.7 L88.3,116.5 L89.1,116.3 L90.0,116.1 L90.9,115.9 L91.8,115.7 L92.7,115.5 L93.6,115.3 L94.5,115.1 L95.4,114.8 L96.3,114.6 L97.3,114.4 L98.2,114.2 L99.2,114.0 L100.1,113.8 L101.1,113.5 L102.1,113.3 L103.1,113.1 L104.0,112.9 L105.0,112.7 L106.1,112.5 L107.1,112.3 L108.1,112.0 L109.1,111.8 L110.2,111.6 L111.2,111.4 L112.2,111.2 L113.3,111.0 L114.4,110.8 L115.4,110.6 L116.5,110.4 L117.6,110.2 L118.7,110.0 L119.8,109.8 L120.9,109.6 L122.1,109.4 L123.2,109.2 L124.3,109.0 L125.5,108.8 L126.6,108.6 L127.8,108.4 L128.9,108.2 L130.1,108.0 L131.3,107.8 L132.5,107.6 L133.7,107.4 L134.9,107.3 L136.1,107.1 L137.3,106.9 L138.6,106.7 L139.8,106.5 L141.0,106.4 L142.3,106.2 L143.6,106.0 L144.8,105.9 L146.1,105.7 L147.4,105.5 L148.7,105.3 L150.0,105.2 L151.3,105.0 L152.6,104.9 L153.9,104.7 L155.2,104.5 L156.6,104.4 L157.9,104.2 L159.3,104.1 L160.6,103.9 L162.0,103.8 L163.4,103.6 L164.8,103.5 L166.2,103.3 L167.5,103.2 L169.0,103.0 L170.4,102.9 L171.8,102.7 L173.2,102.6 L174.7,102.5 L176.1,102.3 L177.6,102.2 L179.0,102.0 L180.5,101.9 L182.0,101.8 L183.4,101.7 L184.9,101.5 L186.4,101.4 L187.9,101.3 L189.5,101.1 L191.0,101.0 L192.5,100.9 L194.0,100.8 L195.6,100.6 L197.1,100.5 L198.7,100.4 L200.3,100.3 L201.8,100.2 L203.4,100.1 L205.0,99.9 L206.6,99.8 L208.2,99.7 L209.8,99.6 L211.5,99.5 L213.1,99.4 L214.7,99.3 L216.4,99.2 L218.0,99.1 L219.7,99.0 L221.3,98.9 L223.0,98.8 L224.7,98.7 L226.4,98.6"/><line class="c2" x1="51.0" y1="106.0" x2="143.7" y2="106.0"/><circle class="dot2" cx="51.0" cy="106.0" r="2.5"/><circle class="dot2" cx="143.7" cy="106.0" r="2.5"/><text x="31" y="109.0">E₁</text><line class="dash" x1="68.0" y1="85" x2="68.0" y2="120.0"/><circle class="dot" cx="68.0" cy="120.0" r="3.5"/><text x="68.0" y="80" text-anchor="middle">r₀</text><text x="73.0" y="131.0">E₀</text><text x="100" y="66">ℓ²/2mr²</text><text class="fg" x="190" y="96">V<tspan font-size="6">ef</tspan></text><text x="112" y="134">−α/r</text></svg>
+      <svg class="sm" viewBox="0 0 240 190" role="img" aria-label="Potencial efetivo com um mínimo em r zero"><line class="ax" x1="24" y1="85" x2="230" y2="85"/><line class="ax" x1="24" y1="178" x2="24" y2="10"/><text x="230" y="79" text-anchor="end">r</text><text x="28" y="16">V</text><path class="old" d="M62.3,165.4 L62.3,165.4 L62.3,165.4 L62.4,165.3 L62.4,165.2 L62.5,165.1 L62.5,164.9 L62.6,164.8 L62.7,164.6 L62.8,164.4 L62.9,164.1 L63.1,163.8 L63.2,163.5 L63.4,163.2 L63.6,162.9 L63.7,162.5 L63.9,162.1 L64.1,161.7 L64.4,161.3 L64.6,160.8 L64.9,160.4 L65.1,159.9 L65.4,159.4 L65.7,158.9 L66.0,158.4 L66.3,157.8 L66.6,157.3 L67.0,156.7 L67.3,156.1 L67.7,155.5 L68.1,154.9 L68.5,154.3 L68.9,153.7 L69.3,153.0 L69.7,152.4 L70.1,151.7 L70.6,151.1 L71.1,150.4 L71.6,149.8 L72.0,149.1 L72.6,148.4 L73.1,147.8 L73.6,147.1 L74.1,146.4 L74.7,145.7 L75.3,145.1 L75.9,144.4 L76.5,143.7 L77.1,143.0 L77.7,142.4 L78.3,141.7 L79.0,141.0 L79.6,140.4 L80.3,139.7 L81.0,139.0 L81.7,138.4 L82.4,137.7 L83.1,137.1 L83.9,136.5 L84.6,135.8 L85.4,135.2 L86.1,134.6 L86.9,133.9 L87.7,133.3 L88.6,132.7 L89.4,132.1 L90.2,131.5 L91.1,130.9 L91.9,130.3 L92.8,129.8 L93.7,129.2 L94.6,128.6 L95.5,128.1 L96.5,127.5 L97.4,127.0 L98.4,126.4 L99.3,125.9 L100.3,125.4 L101.3,124.8 L102.3,124.3 L103.3,123.8 L104.4,123.3 L105.4,122.8 L106.5,122.4 L107.5,121.9 L108.6,121.4 L109.7,120.9 L110.8,120.5 L111.9,120.0 L113.1,119.6 L114.2,119.1 L115.4,118.7 L116.6,118.3 L117.7,117.9 L118.9,117.4 L120.1,117.0 L121.4,116.6 L122.6,116.2 L123.9,115.8 L125.1,115.5 L126.4,115.1 L127.7,114.7 L129.0,114.3 L130.3,114.0 L131.6,113.6 L133.0,113.3 L134.3,112.9 L135.7,112.6 L137.1,112.2 L138.5,111.9 L139.9,111.6 L141.3,111.3 L142.7,110.9 L144.1,110.6 L145.6,110.3 L147.1,110.0 L148.6,109.7 L150.0,109.4 L151.6,109.1 L153.1,108.9 L154.6,108.6 L156.1,108.3 L157.7,108.0 L159.3,107.8 L160.9,107.5 L162.5,107.2 L164.1,107.0 L165.7,106.7 L167.3,106.5 L169.0,106.2 L170.6,106.0 L172.3,105.8 L174.0,105.5 L175.7,105.3 L177.4,105.1 L179.1,104.9 L180.9,104.6 L182.6,104.4 L184.4,104.2 L186.1,104.0 L187.9,103.8 L189.7,103.6 L191.6,103.4 L193.4,103.2 L195.2,103.0 L197.1,102.8 L198.9,102.6 L200.8,102.4 L202.7,102.2 L204.6,102.1 L206.5,101.9 L208.5,101.7 L210.4,101.5 L212.4,101.4 L214.3,101.2 L216.3,101.0 L218.3,100.9 L220.3,100.7 L222.3,100.5 L224.4,100.4 L226.4,100.2"/><path class="old" d="M54.4,11.5 L54.4,11.5 L54.4,11.6 L54.4,11.8 L54.5,12.0 L54.5,12.3 L54.6,12.7 L54.7,13.1 L54.8,13.5 L54.9,14.1 L55.0,14.6 L55.2,15.3 L55.3,16.0 L55.5,16.7 L55.7,17.5 L55.9,18.3 L56.1,19.2 L56.3,20.1 L56.5,21.0 L56.8,22.0 L57.1,23.0 L57.3,24.0 L57.6,25.0 L57.9,26.1 L58.2,27.2 L58.6,28.3 L58.9,29.4 L59.3,30.5 L59.6,31.6 L60.0,32.8 L60.4,33.9 L60.8,35.0 L61.2,36.2 L61.7,37.3 L62.1,38.4 L62.6,39.5 L63.1,40.6 L63.6,41.7 L64.1,42.8 L64.6,43.9 L65.1,44.9 L65.7,46.0 L66.2,47.0 L66.8,48.0 L67.4,49.0 L68.0,50.0 L68.6,50.9 L69.2,51.8 L69.8,52.8 L70.5,53.7 L71.2,54.5 L71.8,55.4 L72.5,56.2 L73.2,57.1 L74.0,57.9 L74.7,58.6 L75.4,59.4 L76.2,60.1 L77.0,60.8 L77.8,61.6 L78.6,62.2 L79.4,62.9 L80.2,63.5 L81.0,64.2 L81.9,64.8 L82.8,65.4 L83.6,65.9 L84.5,66.5 L85.4,67.0 L86.4,67.6 L87.3,68.1 L88.2,68.6 L89.2,69.1 L90.2,69.5 L91.2,70.0 L92.2,70.4 L93.2,70.8 L94.2,71.3 L95.2,71.7 L96.3,72.0 L97.4,72.4 L98.5,72.8 L99.5,73.1 L100.7,73.5 L101.8,73.8 L102.9,74.1 L104.1,74.4 L105.2,74.7 L106.4,75.0 L107.6,75.3 L108.8,75.6 L110.0,75.8 L111.2,76.1 L112.5,76.3 L113.7,76.6 L115.0,76.8 L116.3,77.0 L117.6,77.3 L118.9,77.5 L120.2,77.7 L121.6,77.9 L122.9,78.1 L124.3,78.3 L125.7,78.4 L127.0,78.6 L128.5,78.8 L129.9,79.0 L131.3,79.1 L132.7,79.3 L134.2,79.4 L135.7,79.6 L137.2,79.7 L138.7,79.8 L140.2,80.0 L141.7,80.1 L143.2,80.2 L144.8,80.4 L146.4,80.5 L147.9,80.6 L149.5,80.7 L151.1,80.8 L152.8,80.9 L154.4,81.0 L156.0,81.1 L157.7,81.2 L159.4,81.3 L161.1,81.4 L162.8,81.5 L164.5,81.6 L166.2,81.6 L167.9,81.7 L169.7,81.8 L171.5,81.9 L173.2,82.0 L175.0,82.0 L176.8,82.1 L178.7,82.2 L180.5,82.2 L182.3,82.3 L184.2,82.4 L186.1,82.4 L188.0,82.5 L189.9,82.5 L191.8,82.6 L193.7,82.6 L195.7,82.7 L197.6,82.8 L199.6,82.8 L201.6,82.9 L203.6,82.9 L205.6,82.9 L207.6,83.0 L209.6,83.0 L211.7,83.1 L213.7,83.1 L215.8,83.2 L217.9,83.2 L220.0,83.2 L222.1,83.3 L224.3,83.3 L226.4,83.3"/><path class="c" d="M39.9,11.5 L39.9,11.6 L40.0,11.8 L40.0,12.2 L40.0,12.8 L40.0,13.5 L40.1,14.4 L40.1,15.4 L40.2,16.6 L40.3,17.9 L40.3,19.4 L40.4,21.0 L40.5,22.6 L40.6,24.4 L40.7,26.3 L40.8,28.3 L40.9,30.4 L41.1,32.6 L41.2,34.8 L41.3,37.1 L41.5,39.4 L41.6,41.8 L41.8,44.2 L42.0,46.6 L42.2,49.1 L42.3,51.6 L42.5,54.0 L42.7,56.5 L43.0,58.9 L43.2,61.4 L43.4,63.8 L43.6,66.2 L43.9,68.5 L44.1,70.8 L44.4,73.1 L44.7,75.3 L44.9,77.5 L45.2,79.6 L45.5,81.7 L45.8,83.7 L46.1,85.6 L46.4,87.5 L46.7,89.4 L47.1,91.1 L47.4,92.9 L47.7,94.5 L48.1,96.1 L48.4,97.6 L48.8,99.1 L49.2,100.5 L49.6,101.8 L50.0,103.1 L50.4,104.3 L50.8,105.5 L51.2,106.6 L51.6,107.6 L52.0,108.6 L52.5,109.6 L52.9,110.4 L53.3,111.3 L53.8,112.1 L54.3,112.8 L54.7,113.5 L55.2,114.1 L55.7,114.8 L56.2,115.3 L56.7,115.8 L57.2,116.3 L57.8,116.8 L58.3,117.2 L58.8,117.6 L59.4,117.9 L59.9,118.2 L60.5,118.5 L61.0,118.8 L61.6,119.0 L62.2,119.2 L62.8,119.4 L63.4,119.5 L64.0,119.6 L64.6,119.8 L65.2,119.8 L65.8,119.9 L66.5,120.0 L67.1,120.0 L67.8,120.0 L68.4,120.0 L69.1,120.0 L69.8,119.9 L70.5,119.9 L71.1,119.8 L71.8,119.8 L72.5,119.7 L73.3,119.6 L74.0,119.5 L74.7,119.4 L75.4,119.3 L76.2,119.1 L76.9,119.0 L77.7,118.9 L78.5,118.7 L79.2,118.6 L80.0,118.4 L80.8,118.2 L81.6,118.0 L82.4,117.9 L83.2,117.7 L84.0,117.5 L84.9,117.3 L85.7,117.1 L86.6,116.9 L87.4,116.7 L88.3,116.5 L89.1,116.3 L90.0,116.1 L90.9,115.9 L91.8,115.7 L92.7,115.5 L93.6,115.3 L94.5,115.1 L95.4,114.8 L96.3,114.6 L97.3,114.4 L98.2,114.2 L99.2,114.0 L100.1,113.8 L101.1,113.5 L102.1,113.3 L103.1,113.1 L104.0,112.9 L105.0,112.7 L106.1,112.5 L107.1,112.3 L108.1,112.0 L109.1,111.8 L110.2,111.6 L111.2,111.4 L112.2,111.2 L113.3,111.0 L114.4,110.8 L115.4,110.6 L116.5,110.4 L117.6,110.2 L118.7,110.0 L119.8,109.8 L120.9,109.6 L122.1,109.4 L123.2,109.2 L124.3,109.0 L125.5,108.8 L126.6,108.6 L127.8,108.4 L128.9,108.2 L130.1,108.0 L131.3,107.8 L132.5,107.6 L133.7,107.4 L134.9,107.3 L136.1,107.1 L137.3,106.9 L138.6,106.7 L139.8,106.5 L141.0,106.4 L142.3,106.2 L143.6,106.0 L144.8,105.9 L146.1,105.7 L147.4,105.5 L148.7,105.3 L150.0,105.2 L151.3,105.0 L152.6,104.9 L153.9,104.7 L155.2,104.5 L156.6,104.4 L157.9,104.2 L159.3,104.1 L160.6,103.9 L162.0,103.8 L163.4,103.6 L164.8,103.5 L166.2,103.3 L167.5,103.2 L169.0,103.0 L170.4,102.9 L171.8,102.7 L173.2,102.6 L174.7,102.5 L176.1,102.3 L177.6,102.2 L179.0,102.0 L180.5,101.9 L182.0,101.8 L183.4,101.7 L184.9,101.5 L186.4,101.4 L187.9,101.3 L189.5,101.1 L191.0,101.0 L192.5,100.9 L194.0,100.8 L195.6,100.6 L197.1,100.5 L198.7,100.4 L200.3,100.3 L201.8,100.2 L203.4,100.1 L205.0,99.9 L206.6,99.8 L208.2,99.7 L209.8,99.6 L211.5,99.5 L213.1,99.4 L214.7,99.3 L216.4,99.2 L218.0,99.1 L219.7,99.0 L221.3,98.9 L223.0,98.8 L224.7,98.7 L226.4,98.6"/><line class="c2" x1="51.0" y1="106.0" x2="143.7" y2="106.0"/><circle class="dot2" cx="51.0" cy="106.0" r="2.5"/><circle class="dot2" cx="143.7" cy="106.0" r="2.5"/><text x="31" y="109.0">E₁</text><line class="dash" x1="68.0" y1="85" x2="68.0" y2="120.0"/><circle class="dot" cx="68.0" cy="120.0" r="3.5"/><text x="68.0" y="80" text-anchor="middle">r₀</text><text x="73.0" y="131.0">E₀</text><text x="100" y="66">J²/2mr²</text><text class="fg" x="190" y="96">V<tspan font-size="6">ef</tspan></text><text x="112" y="134">−α/r</text></svg>
       <figcaption>\(V_{\text{ef}}\) (azul) é a soma da barreira centrífuga com a atração. O mínimo é a órbita circular \(r_0\) (categoria 4). Com \(E_1&lt;0\), \(r\) oscila entre os dois pontos de retorno.</figcaption>
     </figure>
   </div>
 
-  <div class="block">
+  <div class="block" id="c3-piao">
     <div class="label">Item resolvido · P1 Q4a (Lista 2 Ex 7)</div>
     <div class="card stmt"><p>Pião simétrico pesado com ponto fixo:</p>\[\mathcal L=\tfrac{I_\perp}{2}(\dot\theta^2+\dot\phi^2\sin^2\theta)+\tfrac{I_3}{2}(\dot\psi+\dot\phi\cos\theta)^2-Mgb\cos\theta\]<p>Momentos conservados \(p_\phi\), \(p_\psi\); equação de energia efetiva para \(\theta\).</p></div>
     <div class="item card">
@@ -609,11 +785,12 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
 
     <div class="card ex">
       <div class="chead"><span class="tag l3">Desafio</span><h4>3.4 · O tempo em função de \(r\) (Lemos 1.20)</h4></div>
-      <p>No problema de Kepler (\(V=-\kappa/r\)), mostre que o tempo para ir de \(r_{\min}\) a \(r\) é</p>
+      <p>No problema de Kepler (\(V=-\kappa/r\)), mostre que o tempo para ir de \(r_{\min}\) a \(r\) é (o Lemos chama o momento angular de \(l\))</p>
       \[t=\sqrt{\frac m2}\int_{r_{\min}}^{r}\frac{dr'}{\sqrt{E+\kappa/r'-l^2/2mr'^2}}.\]
       <details><summary>Dica</summary><div class="in"><p>Isole \(\dot r\) na energia \(E=\tfrac12m\dot r^2+V_{\text{ef}}(r)\) e separe as variáveis.</p></div></details>
       <details><summary>Resposta</summary><div class="in"><p>\(\dot r=\sqrt{\tfrac2m\big(E-V_{\text{ef}}\big)}\), logo \(dt=dr\Big/\sqrt{\tfrac2m(E-V_{\text{ef}})}\). Com \(V_{\text{ef}}=-\kappa/r+l^2/2mr^2\), tirar \(\sqrt{2/m}\) para fora dá a fórmula. O mesmo vale para qualquer problema reduzido a 1D.</p></div></details>
     </div>
+    <p>Também é categoria 3: o <a href="#c2" data-sec="c2-pratique">exercício 2.6</a> (paraboloide) e o <a href="#c2" data-sec="c2-aro">aro girante</a>, onde a massa efetiva e o potencial efetivo aparecem do mesmo jeito.</p>
   </div>
 
   <div class="pager"><a href="#c2">← 2 · Simetria e conservação</a><a href="#c4">4 · Equilíbrio e estabilidade →</a></div>
@@ -625,6 +802,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     <div class="label">Categoria 4 · a que mais vale</div>
     <h2>Equilíbrio, estabilidade e pequenas oscilações</h2>
     <p>Uma ideia só, em três tamanhos: em 1D é a segunda derivada do potencial; em várias coordenadas é uma matriz (modos normais); para equações que não vêm de um potencial, é linearizar.</p>
+    <p class="flow"><span class="k">Vem de</span> <a href="#c3">3</a> (\(V_{\text{ef}}\)), direto de <a href="#c1">1</a> (\(T\) e \(V\) de vários graus de liberdade) ou das equações de Euler (<a href="#rot">R</a>). · <span class="k">É o fim da cadeia</span>: uma frequência ou uma taxa de crescimento.</p>
     <div class="refs"><span class="ref">Lemos 5.1 p. 149</span><span class="ref">Lemos 5.3 p. 161</span><span class="ref">Lemos 5.4–5.5 pp. 163–165</span><span class="ref">Lemos 4.8 p. 131</span><span class="ref">Landau §21, §23, §37</span></div>
   </div>
 
@@ -648,7 +826,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
       <p>Substitua equilíbrio \(+\ \varepsilon\), jogue fora os produtos \(\varepsilon\varepsilon\), e combine até ter \(\ddot\varepsilon=\lambda\varepsilon\). \(\lambda&lt;0\): oscila com \(\omega=\sqrt{-\lambda}\). \(\lambda&gt;0\): cresce como \(e^{\sqrt\lambda\,t}\), instável.</p></div>
   </div>
 
-  <div class="block">
+  <div class="block" id="c4-central">
     <div class="label">Itens resolvidos · P1 Q2 c–d (e P2 Ex2 d)</div>
     <div class="card stmt"><p>Com \(V_{\text{ef}}=-\dfrac\alpha r+\dfrac{J^2+m\gamma}{2mr^2}\) (categoria 3): raio \(r_0\) da órbita circular, estabilidade, frequência das oscilações radiais.</p></div>
     <div class="shead"><span>O que escrever</span><span>Por quê</span></div>
@@ -720,7 +898,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     </div>
   </div>
 
-  <div class="block">
+  <div class="block" id="c4-q3">
     <div class="label">Itens resolvidos · P1 Q3 b–c (rotação livre)</div>
     <div class="card stmt"><p>\(I_1=3I\), \(I_2=2I\), \(I_3=I\). Linearize em torno da rotação pelo eixo 2, \((\varepsilon_1,\omega_0+\varepsilon_2,\varepsilon_3)\), e depois pelo eixo 3, \((\varepsilon_1,\varepsilon_2,\omega_0+\varepsilon_3)\). No enunciado está "\(\omega_0\epsilon_3\)": é um erro de digitação de \(\omega_0+\epsilon_3\).</p></div>
     <div class="item card">
@@ -742,7 +920,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     </div>
   </div>
 
-  <div class="block">
+  <div class="block" id="c4-piao">
     <div class="label">Itens resolvidos · P1 Q4 b–d (pião)</div>
     <div class="item card">
       <h4>(b) Precessão regular: \(\theta=\theta_0\), \(\dot\phi=\Omega_p\)</h4>
@@ -800,7 +978,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     <div class="card ex">
       <div class="chead"><span class="tag l2">Nível prova</span><h4>4.2 · Conta num aro que gira</h4></div>
       <p>Uma conta de massa \(m\) desliza num aro de raio \(R\) que gira com \(\Omega\) constante em torno do diâmetro vertical: \(L=\tfrac12mR^2(\dot\theta^2+\Omega^2\sin^2\theta)+mgR\cos\theta\) (\(\theta\) medido a partir do ponto mais baixo). Ache os equilíbrios e a estabilidade de cada um em função de \(\Omega\).</p>
-      <details><summary>Dica</summary><div class="in"><p>Não há \(t\) em \(L\): use \(h=\tfrac12mR^2\dot\theta^2+V_{\text{ef}}\) com \(V_{\text{ef}}=-\tfrac12mR^2\Omega^2\sin^2\theta-mgR\cos\theta\). \(V_{\text{ef}}'=mR\sin\theta\,(g-R\Omega^2\cos\theta)\).</p></div></details>
+      <details><summary>Dica</summary><div class="in"><p>É o aro do <a href="#c2" data-sec="c2-aro">item resolvido da categoria 2</a>. Não há \(t\) em \(L\): use \(h=\tfrac12mR^2\dot\theta^2+V_{\text{ef}}\) com \(V_{\text{ef}}=-\tfrac12mR^2\Omega^2\sin^2\theta-mgR\cos\theta\). \(V_{\text{ef}}'=mR\sin\theta\,(g-R\Omega^2\cos\theta)\).</p></div></details>
       <details><summary>Resposta</summary><div class="in">
         <p>\(\theta=0\): estável se \(\Omega^2&lt;g/R\), com \(\omega^2=g/R-\Omega^2\). \(\theta=\pi\): sempre instável.</p>
         <p>Se \(\Omega^2&gt;g/R\), \(\theta=0\) fica instável e surgem dois equilíbrios novos, \(\cos\theta_*=\dfrac{g}{R\Omega^2}\), estáveis, com \(\omega^2=\Omega^2\sin^2\theta_*\). É uma bifurcação, como na Lista 3 Ex 6.</p>
@@ -853,6 +1031,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
   <div class="block">
     <div class="label">Categoria 5</div>
     <h2>Espaço de fase: Poisson, transformações canônicas, Hamilton–Jacobi</h2>
+    <p class="flow"><span class="k">Vem de</span> <a href="#c1">1</a> (\(H\)) e <a href="#c2">2</a> (coordenada cíclica \(\Rightarrow\) momento constante). · <span class="k">A ideia</span>: a categoria 2 levada ao extremo. Uma transformação canônica procura variáveis em que \(Q\) é cíclica; Hamilton–Jacobi procura uma em que a nova hamiltoniana é zero e tudo é constante.</p>
     <p>Esta categoria já tem um guia inteiro: o <a href="guia-lista04.html" target="_blank" rel="noopener">Guia da Lista 04</a>, com cada exercício resolvido e as abas Revisão P2 e Resumo P2. Aqui fica só o mapa e como usar aquele guia para a entrega de terça.</p>
     <div class="refs"><span class="ref">Lemos cap. 8 e 9</span><span class="ref">Landau §42, §45, §47</span></div>
   </div>
@@ -934,6 +1113,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     <div class="label">Complemento R · Lista 2</div>
     <h2>Rotações: a cinemática que falta</h2>
     <p>Rotação de corpo rígido tem uma parte nova (descrever a orientação e a velocidade angular) e uma parte velha (depois de ter \(L\), as categorias 2 a 4 fazem o resto). Esta aba cobre só a parte nova, que é o miolo da Lista 2.</p>
+    <p class="flow"><span class="k">Alimenta</span> <a href="#c1">1</a> (o \(T\) do pião), <a href="#c2">2</a> (\(E\) e \(L^2\) nas equações de Euler) e <a href="#c4">4</a> (eixo intermediário, nutação).</p>
     <div class="refs"><span class="ref">Lemos 3.3 p. 95</span><span class="ref">Lemos 3.4 p. 96</span><span class="ref">Lemos 4.8 p. 131</span><span class="ref">Lemos 4.9 p. 139</span><span class="ref">Landau §35–37</span></div>
   </div>
 
@@ -954,7 +1134,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
       <p>Com o eixo 3 alinhado a \(z\), a primeira e a terceira rotações são em torno do mesmo eixo. Só a soma \(\phi+\psi\) (ou a diferença, em \(\theta=\pi\)) tem significado: a parametrização é singular, como a longitude no polo. É o <i>gimbal lock</i>, e é por isso que aparece \(\sin^2\theta\) no denominador do \(V_{\text{ef}}\) do pião.</p></div>
   </div>
 
-  <div class="block">
+  <div class="block" id="rot-omega">
     <div class="label">Lista 2 Ex 3 · velocidade angular e energia</div>
     <div class="shead"><span>O que escrever</span><span>Por quê</span></div>
     <div class="item card">
@@ -969,7 +1149,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     <p>Lista 2 Ex 9: com \(I_1\neq I_2\), \(\omega_1^2\) e \(\omega_2^2\) entram com pesos diferentes e o \(\psi\) não se cancela. Então \(\psi\) deixa de ser cíclica, sobra só \(\phi\) (e a energia), e com gravidade o problema não se reduz a uma equação em \(\theta\). Por isso o pião assimétrico precisa de integração numérica.</p>
   </div>
 
-  <div class="block">
+  <div class="block" id="rot-euler">
     <div class="label">Lista 2 Ex 4 · equações de Euler</div>
     <div class="card">
       <p>A derivada de um vetor no referencial inercial é a derivada no referencial do corpo mais \(\vec\omega\times\):</p>
@@ -1061,17 +1241,21 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
         <li>\(L=T-V\) (ou \(T-U\)); \(\dd{}{t}\pd{L}{\dot q}-\pd Lq=0\).</li>
         <li>\(p=\pd{L}{\dot q}\); \(H=p\dot q-L\) em \(q\) e \(p\); \(\dot q=\pd Hp\), \(\dot p=-\pd Hq\).</li>
         <li>Carga em campo: \(L=\tfrac12mv^2+q\vec A\cdot\vec v-q\phi\), \(H=(\vec p-q\vec A)^2/2m+q\phi\).</li>
+        <li>Atalho: \(T=\sum\tfrac12a_k\dot q_k^2\) dá \(p_k=a_k\dot q_k\) e, com vínculos fixos, \(H=\sum p_k^2/2a_k+V\).</li>
+        <li>Confira: unidades de \(p\), limites, mexer uma coordenada de cada vez.</li>
       </ol></div>
     <div class="card"><h4>2 · Simetria e conservação</h4>
       <ol class="tight">
-        <li>\(q_k\) ausente: \(p_k\) constante (diga a simetria).</li>
-        <li>\(t\) ausente: \(h=\sum\dot q\,\partial L/\partial\dot q-L=L_2-L_0\) constante; \(h=T+V\) só se \(L_1=0\) e \(T\) quadrática.</li>
+        <li>\(q_k\) ausente: \(p_k\) constante (diga a simetria). O valor vem das condições iniciais.</li>
+        <li>\(t\) ausente: \(h=\sum\dot q\,\partial L/\partial\dot q-L=L_2-L_0\) constante, porque \(dh/dt=-\partial L/\partial t\).</li>
+        <li>\(h=T+V\) só com vínculos fixos e \(V\) sem velocidade. Aro girante: \(h\) se conserva, \(E\) não.</li>
+        <li>Noether: \(L\) invariante por \(q_k\to q_k+\epsilon\psi_k\) \(\Rightarrow\) \(\sum_kp_k\psi_k\) constante.</li>
         <li>\(\dd Ft=\PB FH+\pd Ft\). Força central: \(\vec\tau=0\Rightarrow\vec J\) constante \(\Rightarrow\) plano.</li>
         <li>\(L+dF(q,t)/dt\) dá as mesmas equações (calibre).</li>
       </ol></div>
     <div class="card"><h4>3 · Reduzir a 1D</h4>
       <ol class="tight">
-        <li>Momento constante \(\to\) velocidade cíclica \(\to\) substitua na energia.</li>
+        <li>Momento constante \(\to\) velocidade cíclica \(\to\) substitua na energia, nunca em \(L\).</li>
         <li>Central: \(V_{\text{ef}}=V(r)+\dfrac{J^2}{2mr^2}\).</li>
         <li>Pião: \(V_{\text{ef}}=\dfrac{(p_\phi-p_\psi\cos\theta)^2}{2I_\perp\sin^2\theta}+Mgb\cos\theta\).</li>
       </ol></div>
@@ -1165,6 +1349,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
       if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
     if(location.hash.slice(1)!==id){try{location.hash=id;}catch(e){}}
+    pendingSec=opts.sec||null;
     if(opts.sec){var t=document.getElementById(opts.sec);if(t){t.scrollIntoView();save();return;}}
     if(typeof opts.y==='number'){restoreY=opts.y;window.scrollTo(0,opts.y);}else{restoreY=null;window.scrollTo(0,0);}
     save();
@@ -1177,6 +1362,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     MathJax.startup.promise.then(function(){return MathJax.typesetPromise(els);}).then(function(){
       els.forEach(fixWide);
       if(restoreY!==null){window.scrollTo(0,restoreY);restoreY=null;}
+      if(pendingSec){var s=document.getElementById(pendingSec);pendingSec=null;if(s&&!s.closest('section[hidden]'))s.scrollIntoView();}
     }).catch(function(e){console.warn(e);});
   };
   window.__mjxReady=function(){flush();};
@@ -1214,6 +1400,16 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     try{hot.ready(start);}catch(e){start({});}
     setTimeout(function(){if(!started)start({});},1500);
   }else{start((hot&&hot.data)||{});}
+})();
+</script>
+<script>
+(function(){
+  var KEY='guia-substitutiva-plano', saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  document.querySelectorAll('.plan input[type=checkbox]').forEach(function(b){
+    if(saved[b.id])b.checked=true;
+    b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}});
+  });
 })();
 </script>
 
