@@ -147,8 +147,26 @@ svg .ax,svg .c,svg .c2,svg .thin,svg .old,svg .new,svg .dash{vector-effect:non-s
 .tag.l3{color:var(--warn);background:var(--warn-bg)}
 .flow{font-size:.9rem;color:var(--muted);border-left:3px solid var(--accent);padding:4px 0 4px 12px}
 .flow .k{color:var(--fg)}
-.plan li label{cursor:pointer}
+.sess{gap:6px}
+.meta{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.plan{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.plan li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:9px 0;border-top:1px dashed var(--line);margin:0}
+.plan li:first-child{border-top:none}
+.plan input{margin-top:4px;width:17px;height:17px;accent-color:var(--phys)}
+.plan input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.plan label{cursor:pointer}
 .plan input:checked+label{color:var(--muted);text-decoration:line-through}
+.plan .dur{font-family:var(--mono);font-size:.74rem;color:var(--muted);white-space:nowrap;padding-top:3px}
+.plan .go{grid-column:2/4;font-size:.86rem;color:var(--muted)}
+.next{background:var(--accent-bg);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.next .h{color:var(--accent);font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.next .nx-title{font-size:1.02rem}
+.next .nx-go{font-size:.88rem}
+.next button{align-self:flex-start;font:inherit;font-size:.86rem;padding:4px 14px;border-radius:999px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.next button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prog .bar{flex:1 1 180px;height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.prog .bar span{display:block;height:100%;width:0;background:var(--phys)}
 </style>
 <script>
 if(!(window.MathJax&&window.MathJax.version))window.MathJax={
@@ -174,6 +192,65 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
 <main class="gut"><div class="inner">
 
 <section class="view" id="inicio">
+
+  <div class="block" id="plano">
+    <div class="label">Plano até a prova</div>
+    <h2>Domingo à noite até terça de manhã</h2>
+    <div class="next" id="next" aria-live="polite"><span class="h">Próximo passo</span><span class="meta nx-sess"></span><div class="nx-title"></div><div class="nx-go"></div><button type="button" id="nx-done">Feito ✓</button></div>
+    <div class="prog"><div class="bar"><span id="prog-bar"></span></div><span class="meta" id="prog-txt"></span></div>
+    <p class="cap">Um bloco por caixa. As marcas ficam salvas neste navegador. Os tempos são estimativas: se atrasar, siga as regras no fim do plano.</p>
+  <div class="card sess"><div class="chead"><h4>Domingo à noite</h4><span class="tag l2">foco · 3 h</span></div>
+    <p class="cap">A categoria 1 já está feita (exercícios 1.1 a 1.4).</p>
+    <ul class="plan">
+      <li data-min="20" data-sess="Domingo à noite"><input type="checkbox" id="p-1"><label for="p-1"><span class="k">Categoria 2</span>: o método e a tabela h&nbsp;×&nbsp;E</label><span class="dur">20 min</span><div class="go"><a href="#c2">topo da categoria 2</a> · <a href="#c2" data-sec="c2-hxe">tabela h&nbsp;×&nbsp;E</a></div></li>
+      <li data-min="40" data-sess="Domingo à noite"><input type="checkbox" id="p-2"><label for="p-2"><span class="k">Aro girante</span> sozinho no papel, depois confira</label><span class="dur">40 min</span><div class="go"><a href="#c2" data-sec="c2-aro">item resolvido</a></div></li>
+      <li data-min="45" data-sess="Domingo à noite"><input type="checkbox" id="p-3"><label for="p-3"><span class="k">P1 Q1 b–d, Q2a e Q3a</span>: tente cada um antes de abrir a solução</label><span class="dur">45 min</span><div class="go"><a href="#c2" data-sec="c2-q1">Q1 b–d</a> · <a href="#c2" data-sec="c2-q2">Q2a</a> · <a href="#c2" data-sec="c2-q3">Q3a</a></div></li>
+      <li data-min="55" data-sess="Domingo à noite"><input type="checkbox" id="p-4"><label for="p-4"><span class="k">Exercícios 2.1, 2.5 e 2.6</span></label><span class="dur">55 min</span><div class="go"><a href="#c2" data-sec="c2-pratique">Pratique · categoria 2</a></div></li>
+    </ul></div>
+  <div class="card sess"><div class="chead"><h4>Segunda de manhã</h4><span class="tag l2">foco máximo · 4 h</span></div>
+    <p class="cap">Se sobrou energia no domingo e você já fez a P1 Q2b, comece pela Q4a.</p>
+    <ul class="plan">
+      <li data-min="75" data-sess="Segunda de manhã"><input type="checkbox" id="p-5"><label for="p-5"><span class="k">Categoria 3</span>: P1 Q2b, P1 Q4a (o pião), 3.1 e 3.2</label><span class="dur">1–1,5 h</span><div class="go"><a href="#c3" data-sec="c3-central">Q2b</a> · <a href="#c3" data-sec="c3-piao">Q4a</a> · <a href="#c3" data-sec="c3-pratique">exercícios</a></div></li>
+      <li data-min="60" data-sess="Segunda de manhã"><input type="checkbox" id="p-6"><label for="p-6"><span class="k">Categoria 4 em 1D</span>: o método, P1 Q2 c–d, 4.1 e 4.2</label><span class="dur">1 h</span><div class="go"><a href="#c4">método</a> · <a href="#c4" data-sec="c4-central">Q2 c–d</a> · <a href="#c4" data-sec="c4-pratique">exercícios</a></div></li>
+      <li data-min="90" data-sess="Segunda de manhã"><input type="checkbox" id="p-7"><label for="p-7"><span class="k">Modos normais</span>: P1 Q6, depois comece a Q5</label><span class="dur">1,5 h</span><div class="go"><a href="#c4" data-sec="c4-q6">Q6</a> · <a href="#c4" data-sec="c4-q5">Q5</a></div></li>
+    </ul></div>
+  <div class="card sess"><div class="chead"><h4>Segunda à tarde</h4><span class="tag l1">atenção dividida · 3 h</span></div>
+    <p class="cap">Lista 4 já feita? Leia as soluções de <a href="#c4" data-sec="c4-q3">P1 Q3 b–c</a> e <a href="#c4" data-sec="c4-piao">Q4 b–d</a>, que deixam a noite mais curta, e marque os dois blocos.</p>
+    <ul class="plan">
+      <li data-min="90" data-sess="Segunda à tarde"><input type="checkbox" id="p-8"><label for="p-8"><span class="k">Lista 4 no papel, Ex 1 a 3</span>: copie a coluna “O que escrever” e leia o “Por quê” ao lado</label><span class="dur">1,5 h</span><div class="go"><a href="guia-lista04.html" target="_blank" rel="noopener">guia da Lista 04</a> · <a href="resolucao-lista04.html" target="_blank" rel="noopener">gabarito</a></div></li>
+      <li data-min="90" data-sess="Segunda à tarde"><input type="checkbox" id="p-9"><label for="p-9"><span class="k">Lista 4, Ex 4 a 6</span>, e confira tudo no gabarito</label><span class="dur">1,5 h</span><div class="go"><a href="guia-lista04.html" target="_blank" rel="noopener">guia da Lista 04</a> · <a href="resolucao-lista04.html" target="_blank" rel="noopener">gabarito</a></div></li>
+    </ul></div>
+  <div class="card sess"><div class="chead"><h4>Segunda à noite</h4><span class="tag l2">foco · 3 h</span></div>
+    <p class="cap">Pare até umas 23h: na terça tem trabalho à tarde e a prova à noite, e dormir vale mais que um problema a mais.</p>
+    <ul class="plan">
+      <li data-min="90" data-sess="Segunda à noite"><input type="checkbox" id="p-10"><label for="p-10"><span class="k">Termine a categoria 4</span>: Q5, Q3 b–c (linearizar) e Q4 b–d (precessão, nutação)</label><span class="dur">1,5 h</span><div class="go"><a href="#c4" data-sec="c4-q5">Q5</a> · <a href="#c4" data-sec="c4-q3">Q3 b–c</a> · <a href="#c4" data-sec="c4-piao">Q4 b–d</a></div></li>
+      <li data-min="90" data-sess="Segunda à noite"><input type="checkbox" id="p-11"><label for="p-11"><span class="k">Simulado</span>: a P1, uma questão de cada par, cronometrada, com o guia fechado</label><span class="dur">1,5 h</span><div class="go">Use as fotos da P1.</div></li>
+    </ul></div>
+  <div class="card sess"><div class="chead"><h4>Terça de manhã</h4><span class="tag l1">revisão · até 10h30</span></div>
+    <p class="cap">Nada novo: só revisão.</p>
+    <ul class="plan">
+      <li data-min="60" data-sess="Terça de manhã"><input type="checkbox" id="p-12"><label for="p-12"><span class="k">Corrija o simulado</span> com o guia e refaça só o que errou</label><span class="dur">1 h</span><div class="go"><a href="#inicio" data-sec="cadeia">onde está cada questão da P1</a></div></li>
+      <li data-min="45" data-sess="Terça de manhã"><input type="checkbox" id="p-13"><label for="p-13"><span class="k">Passada na P2</span>: os três exercícios da aba Revisão P2</label><span class="dur">45 min</span><div class="go"><a href="guia-lista04.html" target="_blank" rel="noopener">guia da Lista 04</a></div></li>
+      <li data-min="30" data-sess="Terça de manhã"><input type="checkbox" id="p-14"><label for="p-14"><span class="k">Resumo</span> e as conferências rápidas; separe a Lista 4 para entregar</label><span class="dur">30 min</span><div class="go"><a href="#resumo">Resumo</a> · <a href="#c1" data-sec="c1-checks">conferências rápidas</a></div></li>
+    </ul></div>
+    <div class="grid2">
+      <div class="card"><h4>Se um bloco atrasar</h4>
+        <ul class="tight">
+          <li>Corte os exercícios extras daquela categoria, não a categoria seguinte.</li>
+          <li>Os últimos a cortar: P1 Q2 c–d, Q6 e Q5, na categoria 4.</li>
+          <li>A aba R (rotações) só se sobrar tempo. A P1 Q3 e a Q4 continuam no plano: o enunciado já dá as equações.</li>
+          <li>Blocos de 45 a 50 min, com 5 a 10 min de pausa.</li>
+        </ul></div>
+      <div class="card"><h4>Em cada categoria</h4>
+        <ul class="tight">
+          <li>Leia o topo: de onde a categoria vem, para onde leva, e o método.</li>
+          <li>Tente o primeiro item resolvido sozinho, em papel. Só depois abra a resolução.</li>
+          <li>A coluna da esquerda é o que vai no papel; a da direita é o porquê.</li>
+          <li>No fim de cada categoria, a seção <span class="k">Pratique</span>: exercícios com dica e resposta escondidas.</li>
+        </ul></div>
+    </div>
+    <div class="warn"><span class="h">Pergunte ao professor</span><p>Confirme a data, e se a prova vai deixar escolher entre questões, como a P1 fez (um problema de cada par). Se deixar, você pode se apoiar nas suas categorias mais fortes.</p></div>
+  </div>
 
   <div class="block">
     <div class="label">Início · como usar este guia</div>
@@ -219,37 +296,6 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
       </tbody>
     </table></div>
     <div class="note"><span class="h">Onde estão os pontos</span><p>A categoria 4 aparece em 14 dos 24 itens da P1. É sempre a mesma ideia: achar o equilíbrio, tomar a segunda derivada e ler uma frequência (ou uma taxa de crescimento). Se o tempo apertar, proteja essa categoria.</p></div>
-  </div>
-
-  <div class="block" id="plano">
-    <div class="label">O que falta até terça</div>
-    <h3>Em ordem de prioridade</h3>
-    <p>Marque o que terminar: as marcas ficam salvas neste navegador.</p>
-    <ul class="check plan">
-      <li><input type="checkbox" id="pl-c1"><label for="pl-c1"><span class="k">Categoria 1</span>: exercícios 1.1 a 1.4 (feitos no domingo).</label></li>
-      <li><input type="checkbox" id="pl-l4"><label for="pl-l4"><span class="k">Lista 4 no papel</span>, Ex 1 a 6: é entrega, nota garantida. Use o guia da Lista 04 (link na <a href="#c5">categoria 5</a>).</label></li>
-      <li><input type="checkbox" id="pl-c2"><label for="pl-c2"><span class="k">Categoria 2</span>: a tabela \(h\) × \(E\), o aro girante e os exercícios 2.1, 2.5 e 2.6.</label></li>
-      <li><input type="checkbox" id="pl-c3"><label for="pl-c3"><span class="k">Categoria 3</span>: P1 Q2b e o pião (P1 Q4a), depois 3.2.</label></li>
-      <li><input type="checkbox" id="pl-c4"><label for="pl-c4"><span class="k">Categoria 4</span>, a que mais vale: P1 Q6, Q5, Q3 b–c e Q4 b–d, depois 4.2 e 4.3.</label></li>
-      <li><input type="checkbox" id="pl-rot"><label for="pl-rot"><span class="k">Rotações</span>: \(\vec\omega\) nos ângulos de Euler (Lista 2 Ex 3) e R.2.</label></li>
-      <li><input type="checkbox" id="pl-fim"><label for="pl-fim"><span class="k">Segunda à noite</span>: um problema por categoria em papel em branco (uma linha da tabela acima) e o <a href="#resumo">Resumo</a>.</label></li>
-    </ul>
-    <div class="grid2">
-      <div class="card"><h4>Em cada categoria</h4>
-        <ul class="tight">
-          <li>Leia o topo: de onde a categoria vem, para onde leva, e o método.</li>
-          <li>Tente o primeiro item resolvido sozinho, em papel. Só depois abra a resolução.</li>
-          <li>A coluna da esquerda é o que vai no papel; a da direita é o porquê.</li>
-          <li>No fim de cada categoria, a seção <span class="k">Pratique</span>: exercícios com dica e resposta escondidas.</li>
-        </ul></div>
-      <div class="card"><h4>Se o tempo apertar</h4>
-        <ul class="tight">
-          <li>Primeiro a Lista 4 completa: é entrega, vale nota certa.</li>
-          <li>Depois a categoria 4, onde estão mais pontos.</li>
-          <li>As rotações por último, mas não zere: a lagrangiana do pião (P1 Q4a) é a categoria 3 com outras letras.</li>
-        </ul></div>
-    </div>
-    <div class="warn"><span class="h">Pergunte ao professor</span><p>Confirme a data, e se a prova vai deixar escolher entre questões, como a P1 fez (um problema de cada par). Se deixar, você pode se apoiar nas suas categorias mais fortes.</p></div>
   </div>
 
   <div class="pager"><span></span><a href="#c1">1 · Montar L e H →</a></div>
@@ -333,7 +379,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
         <li>Lemos 1.15: partícula num paraboloide \(z=\rho^2/R\). Use \((\rho,\varphi)\) e o vínculo para eliminar \(z\).</li>
         <li>Lista 3, item (a) de cada exercício: a lagrangiana quadrática.</li>
       </ul></div>
-    <div class="card"><h4>Conferências rápidas: 30 segundos no fim de cada item</h4>
+    <div class="card" id="c1-checks"><h4>Conferências rápidas: 30 segundos no fim de cada item</h4>
       <ul class="tight">
         <li><span class="k">Mexa uma coordenada de cada vez.</span> A posição anda para o lado certo? Na cunha, mexer só \(X\) não pode mudar a altura do bloco.</li>
         <li><span class="k">\(L=T-V\)</span> troca o sinal de <i>todos</i> os termos de \(V\).</li>
@@ -475,7 +521,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     </div>
   </div>
 
-  <div class="block">
+  <div class="block" id="c2-hxe">
     <div class="label">A pergunta que mais derruba</div>
     <h3>\(h\) se conserva? \(h\) é a energia? São duas perguntas</h3>
     <p>A primeira depende só de \(t\) aparecer explicitamente em \(L\). A segunda depende dos graus em \(\dot q\). As quatro combinações acontecem:</p>
@@ -840,7 +886,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     <p>Com \(\gamma=0\) é a P2 Ex2 d: \(r_0=p_\varphi^2/m\alpha\). Para ir além: a frequência angular é \(\dot\varphi=J/mr_0^2\) e \(\omega_r/\dot\varphi=\sqrt{1+m\gamma/J^2}\). Com \(\gamma=0\) a razão é 1 e a órbita fecha (Kepler); com \(\gamma\neq0\) a órbita perturbada precessa.</p>
   </div>
 
-  <div class="block">
+  <div class="block" id="c4-q6">
     <div class="label">Item resolvido · P1 Q6 (Lista 3 Ex 2 é o mesmo tipo)</div>
     <div class="card stmt"><p>Parede, massa \(m\), massa \(2m\), parede; molas \(k\), \(k\), \(2k\), relaxadas no equilíbrio. Deslocamentos \(x_1\), \(x_2\).</p></div>
     <figure class="panel" style="max-width:520px">
@@ -883,7 +929,7 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
     </div>
   </div>
 
-  <div class="block">
+  <div class="block" id="c4-q5">
     <div class="label">Item resolvido · P1 Q5 (Lista 3 Ex 3 é parecido)</div>
     <div class="card stmt"><p>Dois pêndulos de comprimento \(l\), massas \(m\) e \(2m\), ligados por uma mola \(k\) horizontal de comprimento natural igual à distância \(d\) entre os suportes. Pequenas oscilações.</p></div>
     <div class="item card">
@@ -1404,12 +1450,45 @@ if(!(window.MathJax&&window.MathJax.version))window.MathJax={
 </script>
 <script>
 (function(){
-  var KEY='guia-substitutiva-plano', saved={};
+  var KEY='guia-substitutiva-plano2', saved={};
   try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
-  document.querySelectorAll('.plan input[type=checkbox]').forEach(function(b){
+  var items=[].slice.call(document.querySelectorAll('.plan li'));
+  if(!items.length)return;
+  var total=items.reduce(function(s,li){return s+(+li.getAttribute('data-min')||0);},0);
+  var nx=document.getElementById('next');
+  function hours(m){return (Math.round(m/6)/10).toString().replace('.',',')+' h';}
+  function render(){
+    var done=0,mins=0,next=null;
+    items.forEach(function(li){
+      var b=li.querySelector('input');
+      if(b.checked){done++;mins+=+li.getAttribute('data-min')||0;}else if(!next)next=li;
+    });
+    document.getElementById('prog-bar').style.width=(100*mins/total)+'%';
+    document.getElementById('prog-txt').textContent=done+' de '+items.length+' blocos · '+hours(mins)+' de '+hours(total);
+    var btn=nx.querySelector('button');
+    if(next){
+      nx.querySelector('.nx-sess').textContent=next.getAttribute('data-sess')+' · '+next.querySelector('.dur').textContent;
+      nx.querySelector('.nx-title').innerHTML=next.querySelector('label').innerHTML;
+      nx.querySelector('.nx-go').innerHTML=next.querySelector('.go').innerHTML;
+      nx.setAttribute('data-target',next.querySelector('input').id);
+      btn.hidden=false;
+    }else{
+      nx.querySelector('.nx-sess').textContent='';
+      nx.querySelector('.nx-title').textContent='Tudo feito. Boa prova!';
+      nx.querySelector('.nx-go').innerHTML='';
+      btn.hidden=true;
+    }
+  }
+  items.forEach(function(li){
+    var b=li.querySelector('input');
     if(saved[b.id])b.checked=true;
-    b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}});
+    b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}render();});
   });
+  nx.querySelector('button').addEventListener('click',function(){
+    var b=document.getElementById(nx.getAttribute('data-target'));
+    if(b){b.checked=true;b.dispatchEvent(new Event('change'));}
+  });
+  render();
 })();
 </script>
 
